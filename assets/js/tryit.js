@@ -2,6 +2,14 @@
    recording (assets/audio) to the part a student picks. */
 (function () {
   "use strict";
+  // an answer disables the button that was pressed, which would drop keyboard focus to the top of the page;
+  // focus moves to what the answer revealed instead, without jumping the screen
+  function focusOn(el) {
+    if (!el) return;
+    if (!el.hasAttribute("tabindex") && !/^(BUTTON|A|INPUT)$/.test(el.tagName)) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
+
 
   document.querySelectorAll("[data-tryit]").forEach(function (box) {
     var questions = Array.prototype.slice.call(box.querySelectorAll("[data-q]"));
@@ -30,11 +38,13 @@
             answered += 1;
             if (!wrong) firstTry += 1;
             say();
+            focusOn(why || q);
           } else {
             wrong += 1;
             b.disabled = true;
             b.classList.add("is-wrong");
             if (hint) hint.hidden = false;
+            focusOn(hint && !hint.hidden ? hint : q.querySelector(".tryit-opt:not(:disabled)"));
           }
         });
       });

@@ -39,7 +39,15 @@
     return { before: card.sentence.slice(0, at), after: card.sentence.slice(at + card.blank.length) };
   }
 
-  function picker(root, mode, onPick) {
+  // A screen that replaces the one a student was on would drop keyboard focus to the top of the page;
+  // focus goes to the new screen's first thing instead, without jumping the screen
+  function focusOn(el) {
+    if (!el) return;
+    if (!el.hasAttribute("tabindex") && !/^(BUTTON|A|INPUT)$/.test(el.tagName)) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
+
+  function picker(root, mode, onPick, moved) {
     clear(root);
     root.appendChild(h("ul", { class: "deck-list" }, DECKS.map(function (d) {
       var meta;
@@ -48,6 +56,7 @@
       return h("li", null, h("button", { type: "button", class: "deck-btn", onclick: function () { onPick(d); } },
         h("span", { class: "deck-name" }, d.title), h("span", { class: "deck-meta" }, meta)));
     })));
+    if (moved) focusOn(root.querySelector(".deck-btn"));
   }
 
   /* ---------- Flashcards ---------- */
@@ -60,7 +69,7 @@
       var queue = shuffle(deck.cards.filter(function (c) { return learned.indexOf(c.word) < 0; }));
       draw();
 
-      function leave() { picker(root, "cards", start); }
+      function leave() { picker(root, "cards", start, true); }
       function reset() { save(LEARNED + deck.id, []); start(deck); }
 
       function back(card) {
@@ -151,7 +160,7 @@
         return bar;
       }
 
-      function leave() { picker(root, "quiz", start); }
+      function leave() { picker(root, "quiz", start, true); }
 
       function ask() {
         clear(root);
@@ -181,6 +190,8 @@
               tries++;
               b.disabled = true;
               b.classList.add("is-wrong");
+              // the hint is read out by the live region; focus stays among the choices that are left
+              focusOn(list.querySelector("button:not(:disabled)"));
               clear(feedback);
               feedback.appendChild(h("p", { class: "q-hint" }, h("b", null, "Not quite. "), "Hint: " + (deck.kind === "word" ? card.meaning : "it " + card.does + ".") + " Try another."));
             }
@@ -191,9 +202,11 @@
           h("button", { type: "button", class: "btn-quiet", onclick: leave }, "All decks"),
           h("span", null, "Question " + (at + 1) + " of " + round.length)));
         root.appendChild(strip());
-        root.appendChild(h("p", { class: "q-sentence" }, parts.before, blank, parts.after));
+        var sentence = h("p", { class: "q-sentence" }, parts.before, blank, parts.after);
+        root.appendChild(sentence);
         root.appendChild(list);
         root.appendChild(feedback);
+        focusOn(sentence);
       }
 
       function finish() {
@@ -221,6 +234,7 @@
             h("button", { type: "button", class: "btn", onclick: function () { start(deck); } }, "Another round"),
             h("a", { class: "btn-quiet", href: "vocab-cards.html" }, "Flashcards"),
             h("button", { type: "button", class: "btn-quiet", onclick: leave }, "All decks"))));
+        focusOn(root.querySelector(".q-done h2"));
       }
     }
   }

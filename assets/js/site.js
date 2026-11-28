@@ -498,11 +498,13 @@
   swipe(document);
 
   /* ---------- The menu: three lines at the top left, and every hub in a list that pops up ---------- */
+  // An item can carry its own pages (Text types and its six guides), shown as one short row under it, so each guide
+  // is two taps from any page: the menu, then the guide.
   // Pointing at the icon opens it, leaving closes it. A tap or a click opens it and keeps it open until the next tap,
   // so it also works with a finger or the keyboard. Escape, or a tap anywhere else, closes it.
   var MENU = [
     ["Junior", [["S.3 Grammar", "s3-grammar.html"], ["S.3 Vocab", "vocab.html"], ["S.3 Weekly challenge", "s3-challenge.html"]]],
-    ["Senior · Paper 2 Writing", [["Part A", "part-a.html"], ["Part B", "part-b.html"], ["Toolkit", "toolkit.html"], ["Text types", "text-types.html"], ["Past questions", "questions.html"]]],
+    ["Senior · Paper 2 Writing", [["Part A", "part-a.html"], ["Part B", "part-b.html"], ["Toolkit", "toolkit.html"], ["Text types", "text-types.html", [["Article", "text-types-article.html"], ["Letter", "text-types-letter.html"], ["Speech", "text-types-speech.html"], ["Proposal", "text-types-proposal.html"], ["Report", "text-types-report.html"], ["Story", "text-types-story.html"]]], ["Past questions", "questions.html"]]],
     ["Senior · Paper 3", [["Part B2 Integrated Skills", "paper-3.html"]]],
     ["Senior · S.4", [["S.4 Grammar", "grammar.html"], ["S.4 Weekly challenge", "challenge.html"]]],
     ["Senior · Before the exam", [["Cut-offs", "cutoffs.html"], ["Final reminders", "final.html"]]]
@@ -545,6 +547,17 @@
       group[1].forEach(function (item) {
         var li = document.createElement("li");
         li.appendChild(link(item[0], item[1]));
+        if (item[2]) {
+          var sub = document.createElement("ul");
+          sub.className = "menu-sub";
+          sub.setAttribute("aria-label", item[0]);
+          item[2].forEach(function (child) {
+            var subItem = document.createElement("li");
+            subItem.appendChild(link(child[0], child[1]));
+            sub.appendChild(subItem);
+          });
+          li.appendChild(sub);
+        }
         list.appendChild(li);
       });
       section.appendChild(head);

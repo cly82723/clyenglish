@@ -4,6 +4,14 @@
    distractors they fell for. Nothing is saved: a set is short enough to do again. */
 (function () {
   "use strict";
+  // an answer disables the button that was pressed, which would drop keyboard focus to the top of the page;
+  // focus moves to what the answer revealed instead, without jumping the screen
+  function focusOn(el) {
+    if (!el) return;
+    if (!el.hasAttribute("tabindex") && !/^(BUTTON|A|INPUT)$/.test(el.tagName)) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
+
 
   var sets = window.CLY_B2_SORT;
   var box = document.querySelector("[data-b2-sort]");
@@ -50,6 +58,7 @@
       var points = set.items.filter(function (i) { return i.point; }).length;
       score.textContent = right + " of " + set.items.length + " right. This task holds " + points + " content points.";
       check.hidden = true;
+      focusOn(score);
     });
 
     var title = h("h3", { class: "lesson-name", tabindex: "-1", text: "Practice: find the content points" });

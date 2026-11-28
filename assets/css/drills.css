@@ -114,6 +114,6 @@
 .pq-phase small { display: block; font-weight: 600; color: var(--ink-soft); }
 .pq-time { margin: 0; font: 800 1.5rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .pq-timer .btn-quiet { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
-@media (min-width: 760px) { .pq-timer { left: 50%; right: auto; width: min(640px, calc(100vw - 32px)); transform: translateX(-50%); } }
+@media (min-width: 760px) { .pq-timer { left: 50%; right: auto; width: min(640px, calc(100% - 32px)); transform: translateX(-50%); } }
 body.pq-timing { padding-bottom: 110px; }
 @media print { .pq-tools, .pq-points, .pq-timer { display: none !important; } }

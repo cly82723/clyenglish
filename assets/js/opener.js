@@ -71,7 +71,7 @@
       // a section can use its own words: Final lap's pairs are right and wrong, not stronger and weaker
       verdict.textContent = right
         ? (box.getAttribute("data-right") || "Yes, that is the stronger one.")
-        : (box.getAttribute("data-wrong") || "An easy one to pick. The other is stronger, and here is why.");
+        : (box.getAttribute("data-wrong") || "Many students pick this one. The other one is stronger. Here is why.");
       reveal.hidden = false;
       if (skip) skip.parentNode.hidden = true;
       if (gates) unlock(lesson);
@@ -81,10 +81,19 @@
       }
     }
 
+    // The button a student pressed is disabled or hidden by their answer, which would drop keyboard focus to
+    // the top of the page; focus moves to what comes next instead, without jumping the screen
+    function moveFocus(el) {
+      if (!el) return;
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+      el.focus({ preventScroll: true });
+    }
+
     choices.forEach(function (c) {
       c.addEventListener("click", function () {
         save(PREFIX + id, { pick: c.getAttribute("data-tag"), ok: c.hasAttribute("data-ok") });
         show(c, true);
+        moveFocus(verdict);
       });
     });
     if (skip) {
@@ -92,6 +101,7 @@
         save(PREFIX + id, { skip: true });
         box.hidden = true;
         unlock(lesson);
+        moveFocus(lesson);
       });
     }
 

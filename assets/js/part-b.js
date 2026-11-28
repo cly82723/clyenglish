@@ -1,6 +1,14 @@
 /* CLY English — Part B: one text type at a time, and the CREI labelling drill */
 (function () {
   "use strict";
+  // an answer disables the button that was pressed, which would drop keyboard focus to the top of the page;
+  // focus moves to what the answer revealed instead, without jumping the screen
+  function focusOn(el) {
+    if (!el) return;
+    if (!el.hasAttribute("tabindex") && !/^(BUTTON|A|INPUT)$/.test(el.tagName)) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
+
 
   /* ---------- Picker: buttons choose which text type (or topic) is shown ---------- */
   // Links to a text type (part-b.html#story, or a ladder inside it) still land on it: site.js announces
@@ -233,6 +241,7 @@
       state.note.textContent = "Exact: now the reader can see it.";
       state.buttons.forEach(function (x) { x.disabled = true; });
       state.li.classList.add("solved");
+      focusOn(state.note);
       count();
     }
 
