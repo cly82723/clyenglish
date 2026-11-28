@@ -23,7 +23,7 @@
 .pair { margin: 8px 0 0; }
 .pair s { color: var(--ink-soft); text-decoration-color: var(--avoid); text-decoration-thickness: 2px; }
 .pair b { font-weight: 700; }
-.pair .lv { font-size: 0.7rem; min-width: 2.4em; margin-right: 6px; vertical-align: 2px; }
+.pair .lv { font-size: 0.75rem; min-width: 2.4em; margin-right: 6px; vertical-align: 2px; }
 .essentials .more { display: inline-flex; align-items: center; min-height: 44px; font: 600 1rem/1.2 var(--font-display); }
 .essentials-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 0; }
 

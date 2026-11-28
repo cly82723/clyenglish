@@ -733,6 +733,16 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
 .figure > p:first-child { margin: 0 0 6px; }
 .figure svg { display: block; width: 100%; height: auto; min-width: 520px; font-family: var(--font-display); }
 .figure .narrow { min-width: 0; }
+/* a diagram wider than a phone scrolls sideways: a soft shadow marks the side with more to see, and a line says so
+   (site.js adds .is-scroll and the line only when the diagram really is wider than its column) */
+.figure.is-scroll {
+  background:
+    linear-gradient(to right, var(--paper) 40%, rgb(255 255 255 / 0)) left / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 40%, rgb(255 255 255 / 0)) right / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(16 38 59 / 0.2), rgb(16 38 59 / 0)) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(16 38 59 / 0.2), rgb(16 38 59 / 0)) right / 12px 100% no-repeat scroll;
+}
+.figure-hint { margin: -16px 0 24px; font-size: 0.875rem; color: var(--ink-soft); }
 .figure .axis { stroke: var(--ink-soft); stroke-width: 2; fill: none; }
 .figure .now { stroke: var(--sky); stroke-width: 2; stroke-dasharray: 4 3; }
 .figure .ink { fill: var(--ink); }
@@ -1853,7 +1863,11 @@ s.dg-tile.dg-helper { text-decoration-thickness: 2px; opacity: 0.8; }
 /* The S.3 practice cloze: the box stays in reach below the page's own sticky contents button. */
 .practice-bar { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 12px; padding: 8px 0; background: var(--paper); border-bottom: 1px solid var(--ink); }
 .practice-bar p { margin: 0; font: 600 1rem/1.3 var(--font-display); font-variant-numeric: tabular-nums; }
-@media (max-width: 760px) { .practice-bar { top: 72px; } }
+/* on a phone it sits below a sticky contents button, where the page has one; otherwise at the top, so no text shows
+   above it. A blank that gets focus, or a link that jumps down, stops below the bar instead of under it. */
+@media (max-width: 760px) { body:has(.index) .practice-bar { top: 72px; } }
+html:has(.practice-bar) { scroll-padding-top: 76px; }
+@media (max-width: 760px) { html:has(.index):has(.practice-bar) { scroll-padding-top: 148px; } }
 /* The tenses table stacks on a phone, so the example is never cut off. */
 @media (max-width: 760px) {
   .tenses-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
