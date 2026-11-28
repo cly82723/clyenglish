@@ -501,8 +501,8 @@
       [[80, first, "1"], [220, second, "2"]].map(function (p) {
         return s("g", null, s("circle", { cx: p[0], cy: "42", r: "7", class: "copper" }), s("text", { x: p[0], y: "24", "text-anchor": "middle", class: "ink", style: "font-size:13px" }, p[2] + ". " + p[1]));
       }),
-      s("text", { x: "10", y: "68", class: "soft", style: "font-size:11px" }, "earlier"),
-      s("text", { x: "290", y: "68", class: "soft", "text-anchor": "end", style: "font-size:11px" }, "later"));
+      s("text", { x: "10", y: "68", class: "soft", style: "font-size:13px" }, "earlier"),
+      s("text", { x: "290", y: "68", class: "soft", "text-anchor": "end", style: "font-size:13px" }, "later"));
   }
 
   function MeaningPairs() {

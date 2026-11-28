@@ -628,6 +628,37 @@
   window.addEventListener("hashchange", openFoldFor);
   openFoldFor();
 
+  /* ---------- Diagrams wider than the screen say they scroll ---------- */
+  // grammar.js and s3-grammar.js draw diagrams at a readable size (520px at least), so on a phone they scroll
+  // sideways inside .figure. A diagram that does not fit gets .is-scroll (a shadow on the hidden side) and a line
+  // under it; both go again when the diagram fits, say on an iPad turned sideways. Diagrams are drawn when a lesson
+  // opens, so new ones are watched as they arrive.
+  if (window.ResizeObserver) {
+    var FIGURE_SLACK = 4;   // px of overflow that is only rounding
+    var fits = new ResizeObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var fig = entry.target, wide = fig.scrollWidth > fig.clientWidth + FIGURE_SLACK;
+        fig.classList.toggle("is-scroll", wide);
+        var next = fig.nextElementSibling;
+        var hint = next && next.classList.contains("figure-hint") ? next : null;
+        if (wide && !hint) {
+          hint = document.createElement("p");
+          hint.className = "figure-hint";
+          hint.textContent = "Swipe the diagram sideways to see all of it.";
+          fig.parentNode.insertBefore(hint, fig.nextSibling);
+        } else if (!wide && hint) hint.remove();
+      });
+    });
+    var watchFigures = function (root) {
+      if (root.classList && root.classList.contains("figure")) fits.observe(root);
+      if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll(".figure"), function (f) { fits.observe(f); });
+    };
+    watchFigures(document);
+    new MutationObserver(function (records) {
+      records.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, function (n) { if (n.nodeType === 1) watchFigures(n); }); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   // transitions wait until the page has settled, so tabs the script marks as open do not fade in on load
   requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove("preload"); }); });
 })();
