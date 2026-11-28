@@ -5,7 +5,7 @@
    To add a drill: copy one, keep the kind, and give it a past question from past-questions/ where it has one. */
 window.CLY_DRILLS = {
   // where a student's drill goes for Mr Yau's feedback; empty means the Send button is hidden and only Copy shows
-  feedbackEmail: "",
+  feedbackEmail: "kc_cly@kings.edu.hk",
   kinds: {
     opening: { label: "Write an opening", minutes: 8, ask: "Write the first paragraph only: three or four sentences." },
     develop: { label: "Develop one point", minutes: 8, ask: "Turn the point into one full paragraph: the point, why, a Hong Kong example, and a line back to the question." },
@@ -30,7 +30,7 @@ window.CLY_DRILLS = {
       task: "Parents with fewer children can give each child more attention.",
       models: [
         { label: "Solid", why: "Point, reason, example, link: every move is there.", text: "First, parents with fewer children can give each child more attention. Working parents in Hong Kong often have only an hour or two with their family each evening, and that time is easier to share between one child than five. A father who is not rushing between three sets of homework can actually listen to his daughter talk about her day. In this way, a smaller family can be a closer one." },
-        { label: "Stronger", why: "A concrete picture carries the reason, and the last line turns it back to 'more desirable now'.", text: "Attention, not money, is what a modern family is shortest of. In a city where many parents leave home at eight and return after seven, the evening is the only time a family has together. Shared between five children, those two hours become a queue; given to one or two, they become a conversation. That is why a smaller family suits today's Hong Kong far better than it suited the farming villages of a century ago, where children grew up working side by side with their parents all day." }
+        { label: "Stronger", why: "A concrete picture carries the reason, and the last line turns it back to 'more desirable now'.", text: "Attention, more than money, is what a modern family lacks most. In a city where many parents leave home at eight and return after seven, the evening is the only time a family has together. Shared between five children, those two hours become a queue; given to one or two, they become a conversation. That is why a smaller family suits today's Hong Kong far better than it suited the farming villages of a century ago, where children grew up working side by side with their parents all day." }
       ],
       checks: ["My first sentence states the point.", "I explained why, not just what.", "My example is specific to Hong Kong.", "My last sentence links back to the question."]
     },
@@ -52,7 +52,7 @@ window.CLY_DRILLS = {
       task: "More and more people are spending long periods in coffee shops and fast-food restaurants for activities such as tutoring sessions. Write a letter to the editor to express your opinion on this issue.",
       models: [
         { label: "Solid", why: "Describes the trend briefly, then states the writer's view in one sentence.", text: "Dear Editor,\n\nOn any weekday evening, the fast-food restaurant near my school is full of tutors, students and open textbooks. These restaurants have become Hong Kong's cheapest study rooms. While I understand why, I believe that people who stay for hours should respect the needs of the business and other customers." },
-        { label: "Stronger", why: "Shows both sides in the opening scene, so the balanced view feels earned.", text: "Dear Editor,\n\nAt seven o'clock last Thursday, a tutor and her student had held the best table in a busy Mong Kok café for three hours, sharing one cup of tea. Behind them, a family of four waited with their trays. Your recent article asked whether such long stays should be allowed. In a city with tiny flats and few public study spaces, I understand why people come, but cafés are businesses, not libraries, and both sides need a fair deal." }
+        { label: "Stronger", why: "Shows both sides in the opening scene, so the balanced view feels earned.", text: "Dear Editor,\n\nAt seven o'clock last Thursday, a tutor and her student had held the best table in a busy Mong Kok café for three hours, sharing one cup of tea. Behind them, a family of four waited with their trays. Scenes like this are now common across the city. In a city with tiny flats and few public study spaces, I understand why people come, but cafés are businesses, not libraries, and both sides need a fair deal." }
       ],
       checks: ["I did not copy the question's words.", "A reader knows the issue even without the question.", "My opinion is clear.", "The tone is polite and formal enough for a newspaper."]
     },
@@ -60,12 +60,12 @@ window.CLY_DRILLS = {
       kind: "develop", id: "dev-2023-retire",
       title: "Why older people want to keep working",
       source: { label: "2023 Part B, Q7", href: "past-questions/2023-part-b.html#y2023-q7" },
-      task: "Many people in their 60s want to keep working because work gives them a sense of purpose.",
+      task: "This is a news article for the Hong Kong Daily. Point: many people in their 60s want the option to keep working because work gives them a sense of purpose.",
       models: [
-        { label: "Solid", why: "The reason is explained, and the example is a real kind of Hong Kong worker.", text: "Many people in their 60s want to keep working because work gives them a sense of purpose. After forty years of getting up for a job, a sudden empty diary can feel like being told they are no longer useful. A retired primary school teacher, for example, may still have the energy and skill to tutor or train younger colleagues. For people like her, retiring at 65 means losing a role, not gaining a rest." },
-        { label: "Stronger", why: "Uses contrast (rest vs role) and a specific detail to make the reason memorable.", text: "For many people in their 60s, a job is less about the salary than about being needed. Ask a 66-year-old minibus driver why he still starts work at six, and he is likely to talk about his regular passengers rather than his pay. Work gives shape to the week and a place in the community. Take it away at 65, and some people lose not just an income but a reason to get up in the morning." }
+        { label: "Solid", why: "Written as news: it reports the survey, quotes a named person, and keeps the writer's own opinion out.", text: "Many of those surveyed said they wanted the option to keep working because work gives them a sense of purpose. Chan Wai-keung, a 63-year-old minibus driver in Sha Tin, is one of them. \"My passengers know me, and I know their stops,\" he told the Hong Kong Daily. \"If I stopped at 65, I would just sit at home.\" For workers like Mr Chan, retiring at 65 can mean losing a role rather than gaining a rest." },
+        { label: "Stronger", why: "A clear topic sentence, a named source with an age and a role, a wider view, and a link to the article's other side: the young people who want to retire early.", text: "For many people in their 60s, the reason to stay on is not the salary but being needed. Wong Mei-ling, 66, retired from a primary school last year and now trains new teachers three mornings a week. \"After forty years, an empty diary felt like being told I was no longer useful,\" she said. Social workers say her story is common, and that the option to work part-time after 65 helps older people stay active and connected. It is a very different picture from that of the young professionals who hope to stop working by 40." }
       ],
-      checks: ["My first sentence states the point.", "I explained why, not just what.", "My example is specific.", "My last sentence links back to the question."]
+      checks: ["My first sentence states the point.", "I reported, not argued: there is no \"I think\" in a news article.", "I quoted a named person and gave their age or job.", "My last line links to the article's other view: young people who want to retire early."]
     },
     {
       kind: "fix", id: "fix-trip",
@@ -73,7 +73,7 @@ window.CLY_DRILLS = {
       source: null,
       task: "The trip was very good and fun. We went to many place and saw many thing. The weather was good. Everyone was very happy. I think we should go again because it was good.",
       models: [
-        { label: "Solid", why: "Specific places and details replace \"good\", \"fun\" and \"many things\".", text: "The trip to Lantau Island was a great success. We visited the Big Buddha in the morning and hiked part of the Lantau Trail in the afternoon. The clear weather meant we could see all the way to Macau from the top. Since so many students enjoyed the day, I recommend that we organise a similar trip next year." },
+        { label: "Solid", why: "Specific places and details replace \"good\", \"fun\" and \"many things\".", text: "The trip to Lantau Island was a great success. We visited the Big Buddha in the morning and hiked part of the Lantau Trail in the afternoon. The clear weather meant we could see the airport and the open sea from the top. Since so many students enjoyed the day, I recommend that we organise a similar trip next year." },
         { label: "Stronger", why: "Every sentence carries a fact, and the recommendation gives a reason a teacher can act on.", text: "The class trip to Lantau Island gave many students their first view of Hong Kong from above. After climbing the 268 steps to the Big Buddha, we followed a section of the Lantau Trail, where the clear sky let us pick out the Hong Kong–Zhuhai–Macao Bridge. Several students who rarely speak in class led the group on the way down. A similar trip next year would give a new class the same chance to see their classmates, and their city, differently." }
       ],
       checks: ["I replaced every \"good\", \"fun\" and \"many things\" with something specific.", "Plurals are correct (places, things).", "Each sentence adds new information.", "The last sentence gives a reason, not just a feeling."]
@@ -95,7 +95,7 @@ window.CLY_DRILLS = {
       source: { label: "2025 Part B, Q4", href: "past-questions/2025-part-b.html#y2025-q4" },
       task: "In group work, some members do much less than others.",
       models: [
-        { label: "Solid", why: "Names the problem, explains the effect, and adds a fix the essay can use.", text: "One common challenge of group work is that some members do much less than others. When a task belongs to everyone, it can feel as if it belongs to no one, so a few people end up doing most of the work. In a marketing team, for example, two colleagues may write the whole proposal while a third only adds his name. Giving each member a clear, named task from the start makes this much harder to happen." },
+        { label: "Solid", why: "Names the problem, explains the effect, and adds a fix the essay can use.", text: "One common challenge of group work is that some members do much less than others. When a task belongs to everyone, it can feel as if it belongs to no one, so a few people end up doing most of the work. In a marketing team, for example, two colleagues may write the whole proposal while a third only adds his name. Giving each member a clear, named task from the start makes it far harder for anyone to do nothing." },
         { label: "Stronger", why: "A precise phrase (\"hide in the crowd\") explains the cause, and the effect on the hard workers is shown.", text: "The most familiar problem in any team is the member who hides in the crowd. When a report has five names on it, each person can assume someone else will check the figures, so often nobody does. Over time the most reliable colleagues stop volunteering, because they know the extra work will land on them. A simple fix is to put one name next to each part of the task, so that every contribution, and every gap, is visible." }
       ],
       checks: ["My first sentence states the point.", "I explained why it happens.", "My example is specific.", "I linked the point to the essay's question (challenges and suggestions)."]
@@ -115,12 +115,12 @@ window.CLY_DRILLS = {
       kind: "opening", id: "open-2022-fourday",
       title: "A letter about a four-day school week",
       source: { label: "2022 Part B, Q9", href: "past-questions/2022-part-b.html#y2022-q9" },
-      task: "The School Management is considering a four-day school week, with each day one hour longer. You are a member of the Parent-Teacher Association. Write a letter to the School Management giving your views.",
+      task: "The School Management is considering a four-day school week, with each school day one hour longer. You are a member of the Parent-Teacher Association (PTA). Write a letter to the President of the PTA stating your opinion either for or against a four-day school week.",
       models: [
-        { label: "Solid", why: "Says who is writing and why, then gives a clear view.", text: "Dear Members of the School Management,\n\nI am writing on behalf of the Parent-Teacher Association about the proposal to change to a four-day school week. We have discussed the idea with many parents. While we can see some benefits, we have serious concerns about the effect of longer days on younger students." },
-        { label: "Stronger", why: "Shows the writer has listened to parents and sets up the reasons the letter will give.", text: "Dear Members of the School Management,\n\nThank you for asking the Parent-Teacher Association for its views on a four-day school week. Over the past two weeks we have spoken to more than sixty parents, and their replies were surprisingly consistent: a free Friday sounds attractive, but a school day that ends at five does not. This letter explains why we cannot support the proposal in its current form, and suggests a change that could make it work." }
+        { label: "Solid", why: "Says who is writing, to whom and why, then takes one side, as the question asks.", text: "Dear Mrs Lam,\n\nI am writing as a member of the PTA, and as the parent of a Secondary 2 student, to give my view on the School Management's plan for a four-day school week. Although a free Friday sounds attractive, I am against the change, and I hope the PTA will tell the School Management so." },
+        { label: "Stronger", why: "Writes to the President in a real situation, takes a side in the second sentence, and gives a first reason from the writer's own family.", text: "Dear Mrs Lam,\n\nAt our last meeting you asked PTA members for their views on the four-day school week before the Association replies to the School Management. Mine is simple: I am against it. My son already leaves home at a quarter past seven and comes back exhausted at five. Adding an hour to every one of those days would cost him more than a free Friday could ever give back." }
       ],
-      checks: ["The reader knows who I am and why I am writing.", "My view is clear.", "The tone is formal and polite.", "I did not copy the question's words."]
+      checks: ["I wrote to the PTA President, not to the School Management.", "I chose one side, for or against, as the question asks.", "The tone is polite, and right for a parent writing to another parent.", "I did not copy the question's words."]
     },
     {
       kind: "develop", id: "dev-2024-viral",
