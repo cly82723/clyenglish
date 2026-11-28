@@ -88,7 +88,7 @@ A classmate who types someone else's email gets nowhere without access to that i
 S.3 has its own Sheet and web app, so nothing you do there can affect S.4. Do Steps 1 to 4 again, with these differences:
 
 - Name the sheet `CLY S.3 English League`, and paste the files from this folder as they are now.
-- In the **Season** tab, type `2026-11-02` next to "Season start" and `2027-01-10` next to "Season end".
+- In the **Season** tab, type `2026-11-02` next to "Season start" and `2027-07-15` next to "Season end" (the same as S.4).
 - Name the deployment `CLY S.3 League v1`, and send me its Web app URL. It goes into `s3-challenge.html`.
 - In the **Challenges** tab, paste `C:\Users\CaL\cly-league-bank\s3\challenges.tsv` (open it in Notepad, Ctrl+A, Ctrl+C). Set the first row's Status to `approved` and the other four to `backup`.
 - In the **Students** tab, paste the S.3 class list. Until then nobody can sign in.

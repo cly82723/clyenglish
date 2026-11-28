@@ -31,7 +31,7 @@
   var WEB_APP = S.webApp;
   var TOKEN_KEY = S.tokenKey;
   var OFFLINE = "Can't reach the league. Check your internet connection and try again.";
-  var GARBLED = "The league didn't answer properly. Please try again in a minute.";
+  var GARBLED = "The league is not answering. Please try again in a minute.";
 
   // ---------- The real league ----------
 

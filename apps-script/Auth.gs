@@ -11,6 +11,10 @@ function sendCode(user, body, nowMs) {
   if (cache.get("wait:" + email)) throw new UserError("A code was sent less than a minute ago. Please check your inbox and spam folder.");
   var sentThisHour = Number(cache.get("hour:" + email) || 0);
   if (sentThisHour >= CONFIG.CODES_PER_HOUR) throw new UserError("Too many codes asked for. Please try again in an hour.");
+  // Anyone can ask for a code for any email on the class list, so a cap across everyone stops one person
+  // using up the day's email allowance and locking the whole school out of signing in
+  var sentAll = Number(cache.get("hour:all") || 0);
+  if (sentAll >= CONFIG.CODES_PER_HOUR_ALL) throw new UserError("Lots of students are signing in right now. Please try again in a few minutes.");
   if (MailApp.getRemainingDailyQuota() < 1) throw new UserError("No more codes can be sent today. Please try again tomorrow.");
   var code = randomCode();
   MailApp.sendEmail({ to: email, name: "CLY English", subject: "Your CLY English sign-in code: " + code,
@@ -18,6 +22,7 @@ function sendCode(user, body, nowMs) {
   cache.put("code:" + email, JSON.stringify({ code: code, tries: 0, expires: nowMs + CONFIG.CODE_TTL_S * 1000 }), CONFIG.CODE_TTL_S);
   cache.put("wait:" + email, "1", CONFIG.RESEND_WAIT_S);
   cache.put("hour:" + email, String(sentThisHour + 1), 3600);
+  cache.put("hour:all", String(sentAll + 1), 3600);
   return { sent: true, email: email };
 }
 
@@ -42,8 +47,12 @@ function verifyCode(user, body, nowMs) {
   return { token: token, label: studentKey(findStudent(email)) };
 }
 
-function signOut(user) {
-  deleteRowAt("Sessions", user.sessionRow);
+// The session's row is found again here, inside the lock: the row number read before the lock can be stale
+// if someone else signed out in between, and deleting it would sign out a different student.
+function signOut(user, body) {
+  var hash = hashOf(String(body && body.token || ""));
+  var session = readRows("Sessions").filter(function (r) { return r["Token hash"] === hash; })[0];
+  if (session) deleteRowAt("Sessions", session._row);
   return { signedOut: true };
 }
 

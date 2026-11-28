@@ -6,7 +6,7 @@
 
 .wd { margin: 48px 0 0; padding: 20px 16px 18px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); }
 .wd[hidden] { display: none; }
-.wd-kicker { margin: 0 0 4px; font: 700 0.8125rem/1.3 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky); }
+.wd-kicker { margin: 0 0 4px; font: 700 0.8125rem/1.3 var(--font-display); color: var(--sky); }
 .wd h2 { margin: 0; font-size: var(--step-2); line-height: 1.15; }
 .wd h2:focus { outline: none; }
 .wd-source { margin: 6px 0 0; font-size: 0.9375rem; color: var(--ink-soft); }
@@ -39,9 +39,11 @@
 .wd-model-text { margin: 0 0 8px; }
 .wd-model-why { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); }
 .wd-checks-label { margin-top: 16px; }
-.wd-checks { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.wd-checks { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 0; }
 .wd-checks li { display: flex; align-items: flex-start; gap: 10px; }
-.wd-checks input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--leaf); }
+/* the whole line is the tap target, not only the box: at least 44px tall on a phone */
+.wd-checks input { flex: none; width: 24px; height: 24px; margin: 10px 0 0; accent-color: var(--leaf); }
+.wd-checks label { flex: 1; min-height: 44px; padding: 10px 0; cursor: pointer; }
 
 /* sending it to Mr Yau */
 .wd-feedback { margin: 18px 0 0; }
@@ -112,6 +114,6 @@
 .pq-phase small { display: block; font-weight: 600; color: var(--ink-soft); }
 .pq-time { margin: 0; font: 800 1.5rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .pq-timer .btn-quiet { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
-@media (min-width: 760px) { .pq-timer { left: 50%; right: auto; width: min(640px, calc(100vw - 32px)); transform: translateX(-50%); } }
+@media (min-width: 760px) { .pq-timer { left: 50%; right: auto; width: min(640px, calc(100% - 32px)); transform: translateX(-50%); } }
 body.pq-timing { padding-bottom: 110px; }
 @media print { .pq-tools, .pq-points, .pq-timer { display: none !important; } }

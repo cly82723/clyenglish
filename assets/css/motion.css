@@ -5,11 +5,11 @@
 :root {
   /* One light, above the reader's left shoulder: every shadow on the site falls down and a little to the right,
      by a fifth of its drop, and every highlight sits top left. Use these rather than writing a new shadow. */
-  --shadow-1: 1px 4px 12px rgb(16 38 59 / 0.2);    /* a small thing just above the paper: a button, the bag */
-  --shadow-2: 2px 8px 22px rgb(16 38 59 / 0.22);   /* a card or note floating over the page */
-  --shadow-3: 4px 18px 40px rgb(16 38 59 / 0.2);   /* a sheet or panel standing well clear of the desk */
-  --lift: 1px 6px 14px rgb(16 38 59 / 0.2);   /* the shadow of something held above the paper */
-  --sheen: rgb(255 255 255 / 0.32);           /* the light a held control catches on its top-left side */
+  --shadow-1: 1px 4px 12px rgb(var(--shade-rgb) / 0.2);    /* a small thing just above the paper: a button, the bag */
+  --shadow-2: 2px 8px 22px rgb(var(--shade-rgb) / 0.22);   /* a card or note floating over the page */
+  --shadow-3: 4px 18px 40px rgb(var(--shade-rgb) / 0.2);   /* a sheet or panel standing well clear of the desk */
+  --lift: 1px 6px 14px rgb(var(--shade-rgb) / 0.2);   /* the shadow of something held above the paper */
+  --sheen: rgb(var(--paper-rgb) / 0.32);           /* the light a held control catches on its top-left side */
   --dur-turn: 0.34s;                        /* a page turning */
   --ease-turn: cubic-bezier(0.32, 0.72, 0, 1);   /* a sheet with some weight: quick to lift, slow to settle */
   /* Springs, as Apple draws them: whatever a finger can touch settles on a spring, so it can be let go of and picked up
@@ -99,7 +99,7 @@ html[data-turn="morph"]::view-transition-old(sheet) { z-index: 1; animation: lit
     transition: transform 90ms ease-out, box-shadow 90ms ease-out;
   }
   /* lifted towards the light, it catches a sheen on its top-left side (a sticker has its own, which follows the pointer) */
-  .held.held.held.held:not(.sticker) { background-image: linear-gradient(135deg, var(--sheen), rgb(255 255 255 / 0) 55%); }
+  .held.held.held.held:not(.sticker) { background-image: linear-gradient(135deg, var(--sheen), rgb(var(--paper-rgb) / 0) 55%); }
   /* wide rows tilt less, or they look like they lurch */
   :is(.choice, .pager a, .resume a).held.held.held.held {
     transform: perspective(900px) translateY(-2px) rotateX(calc(var(--ty, 0) * -1.5deg)) rotateY(calc(var(--tx, 0) * 1deg)) scale(0.985);
@@ -153,12 +153,12 @@ html[data-turn="morph"]::view-transition-old(sheet) { z-index: 1; animation: lit
 /* a sticker still to earn is a dashed outline; an earned one keeps a pencil edge, so its white rim shows on white paper */
 .sticker:not(.earned) .sticker-art { border: 1.5px dashed var(--ring); }
 .sticker.earned .sticker-art { box-shadow: 0 0 0 1px var(--edge); }
-.sticker.gold .sticker-art { box-shadow: 0 0 0 1px #b98a1c; }
+.sticker.gold .sticker-art { box-shadow: 0 0 0 1px var(--gold-edge); }
 .sticker[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
 /* the light it catches while it is picked up */
 .sticker.earned::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at calc(50% + var(--tx, 0) * 38%) calc(50% + var(--ty, 0) * 38%), rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 58%);
+  background: radial-gradient(circle at calc(50% + var(--tx, 0) * 38%) calc(50% + var(--ty, 0) * 38%), rgb(var(--paper-rgb) / 0.7), rgb(var(--paper-rgb) / 0) 58%);
   transition: opacity 0.2s var(--ease-colour);
 }
 .sticker-intro { margin: 14px 0 0; max-width: 60ch; }
@@ -169,7 +169,7 @@ html[data-turn="morph"]::view-transition-old(sheet) { z-index: 1; animation: lit
   .sticker.earned.held::after { opacity: 1; }
   .sticker.held.held.held.held {
     transform: perspective(300px) translateY(-5px) rotateX(calc(var(--ty, 0) * -9deg)) rotateY(calc(var(--tx, 0) * 9deg)) scale(1.08);
-    box-shadow: 2px 10px 18px rgb(16 38 59 / 0.26);
+    box-shadow: 2px 10px 18px rgb(var(--shade-rgb) / 0.26);
   }
 }
 
@@ -178,7 +178,7 @@ html[data-turn="morph"]::view-transition-old(sheet) { z-index: 1; animation: lit
 .sticker-toast {
   position: fixed; right: 16px; bottom: 16px; z-index: 20;
   display: flex; align-items: center; gap: 12px;
-  max-width: min(340px, calc(100vw - 32px)); padding: 10px 18px 10px 10px;
+  max-width: min(340px, calc(100% - 32px)); padding: 10px 18px 10px 10px;
   background: var(--paper); border: 1px solid var(--ink); border-radius: 14px;
   box-shadow: var(--shadow-2);
   font-family: var(--font-display);
@@ -190,7 +190,7 @@ html[data-turn="morph"]::view-transition-old(sheet) { z-index: 1; animation: lit
 .sticker-toast .sticker-art { flex: none; width: 52px; }
 .sticker-toast p { margin: 0; display: grid; line-height: 1.3; }
 .sticker-toast strong { font-weight: 800; }
-.sticker-toast a { font-weight: 600; }
+.sticker-toast a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
   .sticker-toast.show .sticker-art { animation: peel-in 0.65s var(--spring-bounce); }
   @keyframes peel-in { from { opacity: 0; transform: perspective(300px) rotateY(-35deg) rotate(-6deg) scale(0.75); } }
@@ -202,11 +202,11 @@ html[data-turn="morph"]::view-transition-old(sheet) { z-index: 1; animation: lit
 /* ---------- A badge zoomed in: the picture and its words, large, in a card over the dimmed page ---------- */
 
 .sticker-zoom { padding: 0; border: 0; background: none; color: var(--ink); max-width: none; max-height: none; overflow: visible; }
-.sticker-zoom::backdrop { background: rgb(16 38 59 / 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.sticker-zoom::backdrop { background: rgb(var(--shade-rgb) / 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .sticker-zoom-card {
   position: relative; box-sizing: border-box; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100svh - 32px); overflow: auto;
   display: grid; justify-items: center; gap: 12px; padding: 28px 20px 24px; text-align: center;
-  background: var(--paper); border: 1px solid var(--ink); border-radius: 18px; box-shadow: 4px 18px 40px rgb(16 38 59 / 0.35);
+  background: var(--paper); border: 1px solid var(--ink); border-radius: 18px; box-shadow: 4px 18px 40px rgb(var(--shade-rgb) / 0.35);
 }
 .sticker-zoom-close {
   appearance: none; position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; border-radius: 50%;
@@ -243,15 +243,15 @@ html.menu-open:not([data-lite]) :is(#main, .crumbs) { filter: blur(2px); }
 /* The corner note is a thin material over whatever is under it, as Apple draws a notification. */
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .sticker-toast {
-    background: rgb(255 255 255 / 0.8);
+    background: rgb(var(--paper-rgb) / 0.8);
     -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
-    border-color: rgb(29 42 58 / 0.22);
+    border-color: rgb(var(--ink-rgb) / 0.22);
   }
 }
 /* reduce transparency: the same surfaces, solid and with no blur */
 @media (prefers-reduced-transparency: reduce) {
   .cover-home, .sticker-toast { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .sticker-zoom::backdrop { background: rgb(16 38 59 / 0.7); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sticker-zoom::backdrop { background: rgb(var(--shade-rgb) / 0.7); -webkit-backdrop-filter: none; backdrop-filter: none; }
   html.menu-open :is(#main, .crumbs) { filter: none; }   /* no focus pull either */
 }
 /* more contrast: the edge is always drawn, and solid */

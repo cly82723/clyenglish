@@ -213,15 +213,15 @@ tr.you > td { background: var(--chest); }
 .stamp-card .streak { margin: 0; padding: 0; border: 0; background: none; font-weight: 500; }
 .stamp-card .streak.on strong { color: var(--leaf); }
 /* Your own row sits a little above the table, so it is the first thing you find. */
-.board-panel tr.you { position: relative; z-index: 1; filter: drop-shadow(0 3px 6px rgb(16 38 59 / 0.2)); }
+.board-panel tr.you { position: relative; z-index: 1; filter: drop-shadow(0 3px 6px rgb(var(--shade-rgb) / 0.2)); }
 /* ...and it is marked in fox orange, wherever it stands */
-.board-panel tr.you > td { background: #fdeadb; }
+.board-panel tr.you > td { background: var(--you-tint); }
 .board-panel .you-tag { background: var(--fox); color: var(--ink); }
 /* The podium: the top three places wear gold, silver and bronze. */
 .podium { display: inline-block; min-width: 3.2em; padding: 1px 10px; border-radius: 999px; text-align: center; font: 800 1rem/1.5 var(--font-display); color: var(--ink); }
-.step-1 .podium { background: #f6cb4c; }
-.step-2 .podium { background: #d4dbe4; }
-.step-3 .podium { background: #ecb487; }
+.step-1 .podium { background: var(--gold); }
+.step-2 .podium { background: var(--silver); }
+.step-3 .podium { background: var(--bronze); }
 /* your own fourth or fifth place is a medal too, in the league's own green */
 .medal:not(.podium) { display: inline-block; min-width: 3.2em; padding: 1px 10px; border-radius: 999px; text-align: center; font: 800 1rem/1.5 var(--font-display); color: var(--ink); background: var(--chest); box-shadow: inset 0 0 0 1.5px var(--leaf); }
 

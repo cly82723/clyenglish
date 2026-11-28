@@ -156,6 +156,33 @@ test("signing out, or being taken off the class list, ends the sign-in", () => {
   assert.match(s.call("ben@kings.edu.hk", "me").error, /sign in again/);
 });
 
+test("codes sent across the whole school are capped each hour, so nobody can use up the day's emails", () => {
+  const s = league();
+  ["amy", "ben", "cara"].forEach((name, i) => s.enrol(name + "@kings.edu.hk", "4C", 12 + i));
+  s.ctx.CONFIG.CODES_PER_HOUR_ALL = 2;
+  s.at("2026-11-03T10:00:00+08:00");
+  assert.ok(s.post({ action: "sendCode", email: "amy" }).ok);
+  assert.ok(s.post({ action: "sendCode", email: "ben" }).ok);
+  assert.match(s.post({ action: "sendCode", email: "cara" }).error, /Lots of students are signing in/);
+  assert.strictEqual(s.mail.length, 2);
+});
+
+test("signing out never signs out someone else, even when another sign-out moved the rows first", () => {
+  const s = league();
+  const tok = {};
+  ["amy", "ben", "cara"].forEach((name, i) => {
+    s.enrol(name + "@kings.edu.hk", "4C", 12 + i);
+    assert.ok(s.post({ action: "sendCode", email: name }).ok);
+    tok[name] = s.post({ action: "verifyCode", email: name, code: s.codeIn(s.mail[s.mail.length - 1]) }).data.token;
+  });
+  // doPost checks the token before it takes the lock, so Ben's row number is read while Amy's row is still there
+  const staleBen = s.ctx.verifiedUser(tok.ben);
+  assert.ok(s.post({ action: "signOut", token: tok.amy }).ok);
+  s.ctx.signOut(staleBen, { token: tok.ben });
+  assert.strictEqual(s.post({ action: "me", token: tok.ben }).signIn, true);
+  assert.ok(s.post({ action: "me", token: tok.cara }).ok, "Cara was signed out by Ben's sign-out");
+});
+
 test("start hides the answers and an attempt can only be submitted once", () => {
   const s = league();
   s.at("2026-11-03T10:00:00+08:00");

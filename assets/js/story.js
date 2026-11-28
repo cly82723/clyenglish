@@ -31,6 +31,7 @@
   var GHOST = 0.55;            // how visible it is while it crosses the words
   var GHOST_OVER = 0.1;        // the share of the packing it takes to turn see-through
   var BAG_CENTRE_PX = 44;      // the bag sits this far in from the bottom-left corner
+  var BAG_STAYS = 0.6;         // on a phone, screens scrolled past the packing before the bag goes too
   var BAG_MOUTH_PX = 92;       // ...and, grown for the packing, its mouth is this far above the bottom edge
   var AT_MOUTH = 0.24;         // the notebook's size as it reaches the mouth
   var INSIDE = 0.1;            // ...and once it has dropped in
@@ -132,7 +133,7 @@
   ];
   // On a phone the journey is measured in screens scrolled, so it is over before the sheets take the screen.
   // The last stretch is long enough for the packing to take half a screen of scrolling, so a flick cannot skip it.
-  var NARROW_MARKS = [0, 0.28, 0.56, 1.3];
+  var NARROW_MARKS = [0, 0.1, 0.22, 1.3];
   // Tapped where it stands: it turns to face the reader and opens. A phone has no room for it to grow.
   var TAPPED_WIDE = { x: 9, y: 0, rx: 6, ry: 12, rz: 0, open: -158, s: 1.25, o: 1 };
   var TAPPED_NARROW = { rx: 6, ry: 8, rz: 0, open: -158, o: 1 };
@@ -189,8 +190,12 @@
     var poses = narrow.matches ? NARROW : WIDE, i = 0, out = {};
     while (i < marks.length - 2 && y >= marks[i + 1]) i++;
     var t = marks[i + 1] > marks[i] ? clamp((y - marks[i]) / (marks[i + 1] - marks[i])) : 0;
+    // On a phone the notebook rides up with the headline, as if it were printed on the first screen, so the words
+    // never scroll underneath it
+    var follow = narrow.matches ? -y / height * 100 : 0;
     if (i < poses.length - 1) {
       KEYS.forEach(function (k) { out[k] = poses[i][k] + (poses[i + 1][k] - poses[i][k]) * ease(t); });
+      out.y += follow;
       out.packing = 0;
       return out;
     }
@@ -209,6 +214,9 @@
     out.o = seen * (1 - fade);
     out.packing = p;
     out.inFront = p >= MOVES_FROM && p < 1;
+    // On a phone it has already scrolled off the top by now: it is packed out of sight, and only the bag shows,
+    // so it never crosses the sheets a student is reading
+    if (narrow.matches) { out.y += follow; out.o = 0; out.inFront = false; }
     out.leaving = t;
     return out;
   }
@@ -235,7 +243,10 @@
     packed = at.packing >= 1;
     var travelling = !!at.inFront && !shown;
     if (bag) {
-      bag.hidden = at.packing <= 0;
+      // On a phone a button fixed in the corner sits on top of the sheets' own buttons, so once the notebook is
+      // packed the bag stays only a little way further; scrolling back up brings it back
+      var bagGone = narrow.matches && y > marks[marks.length - 1] + height * BAG_STAYS;
+      bag.hidden = at.packing <= 0 || bagGone;
       bag.classList.toggle("packing", at.packing > 0 && !packed);
       bag.classList.toggle("lid-up", at.packing > 0 && at.packing < FADES_FROM);
       // the notebook lands: the bag takes its weight, once each time it goes in
