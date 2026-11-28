@@ -181,7 +181,6 @@ a.ext::after {
 }
 .index-title {
   font: 700 var(--step--1)/1.2 var(--font-display);
-  text-transform: uppercase; letter-spacing: 0.08em;
   color: var(--sky);
   margin: 0 0 14px;
 }
@@ -202,7 +201,7 @@ a.ext::after {
 }
 /* a long index is grouped under small headings (Grammar: tenses, proofreading, conditionals) */
 .index .index-group {
-  font: 700 0.875rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.08em;
+  font: 700 0.875rem/1.2 var(--font-display);
   color: var(--ink-soft); padding: 18px 12px 6px;
 }
 .index .index-group:first-child { padding-top: 0; }
@@ -240,7 +239,7 @@ a.ext::after {
   margin: 0; padding: 9px 18px;
   border-bottom: 1px solid var(--rule-strong);
 }
-.label dt { font-weight: 600; color: var(--sky); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.06em; padding-top: 11px; }
+.label dt { font-weight: 600; color: var(--sky); font-size: var(--step--1); padding-top: 11px; }
 .label dd { font-weight: 600; background: var(--paper); }
 .label dt:nth-last-of-type(1), .label dd:nth-last-of-type(1) { border-bottom: 0; }
 
@@ -371,7 +370,7 @@ mark, .hl {
 .ladder-why strong { color: var(--ink); }
 .no-js .ladder-axis { display: none; }
 .no-js .ladder-panel + .ladder-panel { border-top: 1px solid var(--rule); }
-.ladder-panel .tag { font: 700 var(--step--1) var(--font-display); color: var(--sky); text-transform: uppercase; letter-spacing: 0.06em; }
+.ladder-panel .tag { font: 700 var(--step--1) var(--font-display); color: var(--sky); }
 .js .ladder-panel { transition: opacity 0.26s var(--ease-out), transform 0.26s var(--ease-out); }
 .js .ladder-panel[hidden] { opacity: 0; transform: translateY(6px); transition-duration: 0s; }
 .ladder-axis.instant ~ .ladder-panel { transition: none; }
@@ -462,7 +461,7 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
 }
 .summary div { padding: 14px 18px 14px 0; }
 .summary div + div { padding-left: 18px; border-left: 1px solid var(--rule); }
-.summary dt { font: 700 var(--step--1)/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--sky); margin-bottom: 6px; }
+.summary dt { font: 700 var(--step--1)/1.2 var(--font-display); color: var(--sky); margin-bottom: 6px; }
 .summary dd { margin: 0; font-weight: 600; }
 
 /* prev / next */
@@ -475,7 +474,7 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
   font: 600 1rem/1.3 var(--font-display); text-decoration: none; color: var(--ink);
   display: grid; gap: 2px;
 }
-.pager a small { font-weight: 500; color: var(--sky); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.06em; }
+.pager a small { font-weight: 500; color: var(--sky); font-size: var(--step--1); }
 @media (hover: hover) { .pager a:hover span { text-decoration: underline; text-underline-offset: 0.2em; } }
 .pager .next { margin-left: auto; text-align: right; }
 
@@ -545,7 +544,6 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
 
 .field-label {
   font: 700 var(--step--1)/1.2 var(--font-display);
-  text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--sky); margin: 0 0 6px;
 }
 .count { font: 600 1rem/1.3 var(--font-display); color: var(--sky); margin: 0 0 18px; font-variant-numeric: tabular-nums; }
@@ -814,7 +812,7 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
 /* gerund slots */
 .slots { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
 .slots li { display: grid; grid-template-columns: 13em 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.slots .role { font: 700 var(--step--1)/1.5 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--sky); }
+.slots .role { font: 700 var(--step--1)/1.5 var(--font-display); color: var(--sky); }
 .slot { font-weight: 700; padding: 1px 8px; border: 2px dashed var(--sky); border-radius: 8px; background: var(--chest); }
 .slot.noun { border-color: var(--ink-soft); background: var(--paper); }
 
@@ -916,7 +914,7 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
 @media (hover: hover) { .reality-axis button:hover .cn { color: var(--sky); border-color: var(--sky); } }
 .reality-axis button[aria-pressed="true"] { color: var(--ink); }
 .reality-axis button[aria-pressed="true"] .cn { background: var(--fox); border-color: var(--fox); color: var(--ink); }
-.reality-ends { display: flex; justify-content: space-between; font: 700 0.875rem var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-top: 6px; }
+.reality-ends { display: flex; justify-content: space-between; font: 700 0.875rem var(--font-display); color: var(--ink-soft); margin-top: 6px; }
 
 .cond-ladder { list-style: none; padding: 0; margin: 14px 0 10px; }
 .cond-ladder > li > button {
@@ -1072,7 +1070,7 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
   font-family: var(--font-display);
 }
 .versions-title {
-  font: 700 var(--step--1)/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.08em;
+  font: 700 var(--step--1)/1.2 var(--font-display);
   color: var(--sky); margin: 0 0 10px;
 }
 .versions .pair { line-height: 1.5; margin: 0; }
@@ -1132,7 +1130,7 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
   background: var(--chest); transform: rotate(45deg); border-radius: 3px;
 }
 .bubble p { margin: 0; }
-.bubble-label { font: 700 0.875rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--sky); }
+.bubble-label { font: 700 0.875rem/1.2 var(--font-display); color: var(--sky); }
 .bubble .bubble-tip { font: 700 var(--step-1)/1.3 var(--font-display); margin-top: 4px; }
 .bubble-eg { margin: 8px 0 0; font-family: var(--font-body); }
 .bubble-eg li { padding: 4px 0 4px 34px; }
@@ -1156,7 +1154,7 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
   padding: 10px 18px; min-height: 44px; border-radius: 12px;
   border: 1px solid var(--edge); color: var(--ink); text-decoration: none; font-family: var(--font-display);
 }
-.resume small { grid-column: 1; font: 700 0.875rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--sky); }
+.resume small { grid-column: 1; font: 700 0.875rem/1.2 var(--font-display); color: var(--sky); }
 .resume span { grid-column: 1; font-weight: 700; font-size: 1.0625rem; }
 .resume a::after {
   content: ""; grid-column: 2; grid-row: 1 / span 2; width: 20px; height: 20px; background: currentColor;

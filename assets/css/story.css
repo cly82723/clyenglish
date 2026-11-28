@@ -240,10 +240,15 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(29 42 58 / 0.16); }
   .scroll-hint { display: none; }
   .skill-peek { margin-top: 14px; }
   .skill-said { font-size: 1rem; }
-  /* three stickers only, soft and in the background */
+  /* two stickers only, soft, and behind the sheets; nothing sits behind the headline, where it would muddy the words */
   .floater:not(.phone) { display: none; }
-  /* clearer than they were (0.4, 1.5px), but the sleeping fox sits right behind the headline, so no further */
   .floater.phone { opacity: 0.55; filter: blur(0.9px); }
+  /* the word of the day, readable on a book this small: the word itself, larger, and the example only when the
+     notebook is taken out of the bag and shown big; the plain text beside the headline has the rest */
+  .word-label { font-size: max(calc(var(--bw) * 0.058), 9px); }
+  .word-word { font-size: max(calc(var(--bw) * 0.092), 15px); }
+  .word-eg, .word-topic { display: none; }
+  .stage.front .word-eg { display: block; font-size: max(calc(var(--bw) * 0.062), 10px); }
 }
 
 /* ---------- Reduced motion: nothing drifts, and the book stands once, beside the headline ---------- */
