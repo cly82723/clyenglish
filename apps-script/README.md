@@ -95,6 +95,30 @@ S.3 has its own Sheet and web app, so nothing you do there can affect S.4. Do St
 
 You don't need to change the S.4 script: the new comma marking only matters to S.3's sets.
 
+## Weekly reading (added 2026-11-29)
+
+The weekly newspaper reading (`reading.html`, spec in `docs/weekly-reading.md`) runs on the same two Sheets and web apps. Its sets live in **one** "Reading sets" tab, in the S.4 Sheet, which both web apps read, so you approve each set once.
+
+**In both the S.4 and the S.3 Apps Script projects:**
+
+1. Add two files: **+ → Script** `ReadingLogic` (paste `ReadingLogic.gs`) and **+ → Script** `Reading` (paste `Reading.gs`).
+2. Paste the new `Code.gs`, `Sheets.gs` and `Setup.gs` over the old ones.
+
+**In the S.3 project only:** click the gear (**Project Settings**) → **Script properties** → **Add script property**: name `READING_SHEET_ID`, value the S.4 Sheet's ID (the long part of its address between `/d/` and `/edit`). Then the S.3 web app reads the S.4 Sheet's Reading sets tab.
+
+**In both projects:** choose **setup** and click **Run**. Google asks for permission again: the script now also reads your Google Drive (for the screenshots) and, in S.3, the S.4 Sheet. Then **Deploy → Manage deployments → Edit → Version: New version → Deploy**. The web app URLs don't change.
+
+After setup, the S.4 Sheet has a **Reading sets** tab and a **Reading** tab; the S.3 Sheet has only a **Reading** tab.
+
+**Each week:**
+
+- The Friday routine emails a draft (subject "CLY Reading draft"). Read its `review.html`.
+- Make a Drive folder for the article (e.g. `CLY Reading/2026-12-07`) and save the article's screenshots in it as `1.png`, `2.png`, … in reading order. They stay private: only signed-in students see them, through the web app.
+- Paste `reading-sets.tsv` into the S.4 Sheet's **Reading sets** tab (skip its header row), and paste the folder's link into **Images**.
+  - `Week`: the Monday it goes live. `Status`: `approved`, `backup` (no week; goes live automatically if a Monday has nothing approved) or `used` (a backup that has gone live). Keep two backups ready.
+- To check a set by hand: `node tools/reading-bank.js "<folder holding bank.json>"`. To try the page: `node tools/serve.js`, then open <http://localhost:8000/reading.html?test> (code 123456).
+- **CLY League → Show weekly reading** writes a **Reading view** tab: each student, this week's first try, streak, articles read, points, and **Never started**.
+
 ## If something goes wrong
 
 - **A student's code doesn't arrive**: ask them to check spam, and to wait a minute before asking again. If no student ever gets one, the school blocks outside mail; tell me and we'll switch to printed codes.

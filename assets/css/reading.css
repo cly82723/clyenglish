@@ -1,0 +1,119 @@
+/* CLY English Weekly Recommended Reading (reading.html). Builds on site.css and challenge.css: sign-in, buttons, choices,
+   blanks, the facts row and the streak line come from there. This file adds the library shelves, the article reader
+   and the question layout. Flat paper: books are outlined, not shadowed; a read book is filled with mint and ticked. */
+
+#reading > section, #reading > .who, #reading > .tip, #reading > .lead, #reading > details, #reading > .privacy { max-width: 68ch; }
+#reading h2 { font-size: var(--step-3); margin: 0 0 18px; }
+#reading > section + section, #reading > section + details { margin-top: 56px; }
+#reading .how h2 { font-size: var(--step-2); margin: 0 0 4px; }
+#reading .signin h2 { font-size: var(--step-2); margin-bottom: 12px; }
+.form-pick .btn { min-width: 6em; min-height: 48px; font-size: var(--step-1); }
+
+/* ---------- This week ---------- */
+
+.article-card { padding: 18px 22px; border: 1px solid var(--edge); border-radius: 12px; }
+.article-card h3 { font-size: var(--step-2); line-height: 1.2; margin: 0 0 10px; }
+.article-card .actions { margin: 16px 0 0; }
+.article-card.done { border-color: var(--leaf); background: var(--chest); }
+.rest-week p { margin: 0 0 6px; }
+
+/* ---------- The library: one shelf per topic ---------- */
+
+.library > .meta { margin: -8px 0 8px; }
+.shelf-row { margin: 28px 0 0; }
+.shelf-row h3 { font-size: var(--step-1); margin: 0 0 10px; }
+.shelf-count { font: 600 1rem/1.3 var(--font-display); color: var(--ink-soft); margin-left: 6px; }
+/* the books stand on a 1px ink shelf; on a phone the row scrolls sideways like a real shelf */
+.shelf {
+  display: flex; gap: 10px; margin: 0; padding: 0 2px 12px; list-style: none;
+  border-bottom: 1px solid var(--ink); overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+}
+.shelf li { flex: 0 0 auto; scroll-snap-align: start; display: flex; }
+.book {
+  appearance: none; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: 6px; width: 9.5rem; min-height: 11rem; padding: 12px 12px 10px;
+  font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--edge); border-left: 6px solid var(--sky); border-radius: 6px 10px 10px 6px;
+  transition: background-color var(--dur-fast) var(--ease-colour), border-color var(--dur-fast) var(--ease-colour), transform var(--dur-press) var(--ease-out);
+}
+@media (hover: hover) { .book:hover { background: var(--chest); } }
+.book:active { transform: translateY(1px); }
+.book:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.book-week { font: 700 var(--step--1)/1.2 var(--font-display); color: var(--sky); }
+.book-title { flex: 1; font: 700 1rem/1.3 var(--font-display); text-wrap: balance; }
+.book-state { position: relative; font: 600 var(--step--1)/1.3 var(--font-display); color: var(--ink-soft); }
+.book.current { border-left-color: var(--fox); }
+.book.read { background: var(--chest); border-color: var(--leaf); border-left-color: var(--leaf); }
+.book.read .book-week { color: var(--leaf-deep); }
+.book.read .book-state { color: var(--leaf-deep); padding-left: 22px; }
+.book.read .book-state::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: -8px;
+  background: currentColor; -webkit-mask: var(--i-tick) center / contain no-repeat; mask: var(--i-tick) center / contain no-repeat;
+}
+/* a book that has just gone on the shelf drops into place once */
+.book.new { animation: book-drop 420ms var(--ease-out) both; }
+@keyframes book-drop { from { transform: translateY(-14px); } 60% { transform: translateY(2px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .book.new { animation: none; } .book:active { transform: none; } }
+
+.points-help summary { cursor: pointer; }
+.points-help .how { margin-top: 12px; }
+
+/* ---------- An article ---------- */
+
+.back-line { margin: 0 0 18px; }
+.article-head { max-width: 68ch; margin: 0 0 20px; }
+#reading .article-head h2 { margin-bottom: 8px; }
+.credit { margin: 0; color: var(--ink-soft); }
+.credit cite { font-style: normal; font-weight: 700; color: var(--ink); }
+
+/* phone: the article, then the questions; wide screens: side by side, the article staying in view */
+.reader { display: grid; gap: 32px; }
+@media (min-width: 1000px) {
+  .reader { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .reader .article { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+}
+.article { border: 1px solid var(--edge); border-radius: 12px; padding: 12px; }
+.pages { display: grid; gap: 8px; }
+.pages img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.article-text { margin: 4px 0; padding: 0 8px 0 36px; }
+.article-text li { margin: 0 0 14px; padding-left: 4px; }
+.article-text li::marker { font: 700 var(--step--1) var(--font-display); color: var(--sky); }
+
+/* ---------- The questions ---------- */
+
+#reading .questions h2 { font-size: var(--step-2); }
+.item-head { margin: 28px 0 0; padding: 14px 0 0; border-top: 1px solid var(--ink); }
+.item-head:first-child { margin-top: 0; }
+.item-head h3 { font-size: var(--step-1); margin: 0 0 4px; }
+.item-head .meta { margin: 0; font-size: 1rem; }
+.items .question:first-of-type { border-top: 0; }
+.items .question { padding: 18px 0; }
+.para { font: 600 var(--step--1)/1 var(--font-display); color: var(--sky); white-space: nowrap; }
+.skill { display: inline-block; margin-top: 10px; font: 600 var(--step--1)/1.3 var(--font-display); color: var(--ink-soft); }
+.question .choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.key { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--do); background: var(--chest); border-radius: 0 8px 8px 0; font-size: 1rem; }
+.key ul { margin: 4px 0 0; padding-left: 1.2em; }
+.question .blank input { width: min(100%, 16em); }
+.items select {
+  font: inherit; font-size: 1rem; min-height: 44px; padding: 6px 10px; max-width: 100%;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius: 8px;
+}
+.items select:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.order-list, .match-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.order-list li { display: flex; align-items: center; gap: 12px; }
+.order-list select { flex: 0 0 auto; width: 4.5em; }
+.match-list li { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px dashed var(--rule-dash); }
+.match-prompt { font-weight: 700; }
+.match-list li.right select { border-color: var(--do); }
+.match-list li.wrong select { border-color: var(--avoid); background: var(--avoid-tint); }
+.question.order.right .order-list select { border-color: var(--do); }
+.question.order.wrong .order-list select { border-color: var(--avoid); }
+.summary-item .passage { line-height: 2.6; }
+.first-book { font-size: var(--step-1); }
+.scoreboard .streak { margin-top: 6px; }
+
+/* ---------- Test mode ---------- */
+
+.test-bar { margin: 0 0 24px; padding: 10px 14px; border: 1px dashed var(--sky); border-radius: 12px; max-width: 68ch; }
+.test-bar p { margin: 0; }
+.test-bar .actions { margin: 8px 0 0; }

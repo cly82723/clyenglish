@@ -503,10 +503,10 @@
   // Pointing at the icon opens it, leaving closes it. A tap or a click opens it and keeps it open until the next tap,
   // so it also works with a finger or the keyboard. Escape, or a tap anywhere else, closes it.
   var MENU = [
-    ["Junior", [["S.3 Grammar", "s3-grammar.html"], ["S.3 Vocab", "vocab.html"], ["S.3 Weekly challenge", "s3-challenge.html"]]],
+    ["Junior", [["S.3 Grammar", "s3-grammar.html"], ["S.3 Vocab", "vocab.html"], ["S.3 Weekly challenge", "s3-challenge.html"], ["Weekly reading", "reading.html"]]],
     ["Senior · Paper 2 Writing", [["Part A", "part-a.html"], ["Part B", "part-b.html"], ["Toolkit", "toolkit.html"], ["Text types", "text-types.html", [["Article", "text-types-article.html"], ["Letter", "text-types-letter.html"], ["Speech", "text-types-speech.html"], ["Proposal", "text-types-proposal.html"], ["Report", "text-types-report.html"], ["Story", "text-types-story.html"]]], ["Past questions", "questions.html"]]],
     ["Senior · Paper 3", [["Part B2 Integrated Skills", "paper-3.html"]]],
-    ["Senior · S.4", [["S.4 Grammar", "grammar.html"], ["S.4 Weekly challenge", "challenge.html"]]],
+    ["Senior · S.4", [["S.4 Grammar", "grammar.html"], ["S.4 Weekly challenge", "challenge.html"], ["Weekly reading", "reading.html"]]],
     ["Senior · Before the exam", [["Cut-offs", "cutoffs.html"], ["Final reminders", "final.html"]]]
   ];
   function initSiteMenu() {

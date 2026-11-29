@@ -6,7 +6,10 @@ var TABS = {
   Students: ["Email", "Class", "Number"],
   Attempts: ["Week", "Email", "Class", "Number", "Started", "Submitted", "Score", "Time (s)", "Switches", "Away (s)", "Reopened", "Late", "Disqualified", "Answers"],
   Challenges: ["Week", "Format", "Status", "Title", "Data"],
-  Sessions: ["Token hash", "Email", "Created"]
+  Sessions: ["Token hash", "Email", "Created"],
+  // Weekly reading (Reading.gs). The sets tab is used only in the sheet READING_SHEET_ID names, or here if none is named.
+  "Reading sets": ["Week", "Status", "Topic", "Title", "Images", "Data"],
+  Reading: ["Week", "Email", "Class", "Number", "First try", "Score", "Out of", "Points", "On time", "Finished", "Tries", "Answers"]
 };
 
 function sheet(name) {
