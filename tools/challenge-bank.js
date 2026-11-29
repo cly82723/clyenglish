@@ -12,7 +12,7 @@ const S3 = process.argv[3] === "s3";
 const S3_TOPICS = ["Indefinite pronouns", "Noun phrases", "Bare infinitives", "So, so that, so as to", "Must, have to, need to", "Tenses", "Participles"];
 const S3_UNIT4_TOPICS = ["Reported statements", "Reported questions", "Linking words"];
 const S3_UNIT4_FROM = "2026-12-07";
-const S3_MAX_TOPICS = 3;
+const S3_MAX_TOPICS = 4;
 const NATURAL = "Natural English";
 const S3_MAX_NATURAL = 2;
 const MAX_ANSWER_CHARS = 60; // the web app cuts answers to this length (CONFIG in apps-script/Code.gs)
@@ -20,7 +20,11 @@ const MAX_ANSWER_CHARS = 60; // the web app cuts answers to this length (CONFIG 
 const S3_OPEN_TOPICS = ["Indefinite pronouns", "So, so that, so as to", "Must, have to, need to", "Linking words"];
 const S3_INDEFINITES = ["somebody", "someone", "no one", "nobody", "everyone", "everybody", "everything", "something", "anyone", "anybody", "anything", "nothing"];
 const S3_SO_WORDS = ["so", "so that", "so as to"];
-const S3_DISTRACTORS = 3;
+// Both leagues (made harder on 2026-11-29): 6 decoys in the box, a word may fill up to 2 blanks, and 8 to 13 proofreading lines have a mistake.
+const DISTRACTORS = 6;
+const MAX_USES = 2;
+const MIN_MISTAKES = 8;
+const MAX_MISTAKES = 13;
 const PERFECT_CONTINUOUS = /\b(has|have|had|hasn't|haven't|hadn't)\s+(not\s+)?been\s+\w+ing\b/i;
 
 const problems = [];
@@ -42,14 +46,18 @@ function checkCloze(set, ch) {
   const inText = ch.paragraphs.flat().filter(p => typeof p === "number");
   check(ids.length === 15, set, ids.length + " blanks, not 15");
   check(inText.join() === ids.map(Number).sort((a, b) => a - b).join(), set, "blanks in the passage don't match the key: " + inText.join());
-  const box = ids.map(id => ch.blanks[id].verb).filter(Boolean).concat(ch.distractors, ch.phraseDistractors || []);
-  if (S3) {
-    const extra = ch.distractors.length + (ch.phraseDistractors || []).length;
-    check(extra === S3_DISTRACTORS, set, extra + " distractors, not " + S3_DISTRACTORS);
-    check(new Set(box).size === box.length, set, "the box repeats an item");
-  } else check(new Set(box).size === 18, set, "the box has " + new Set(box).size + " different items, not 18");
+  // The box shows each word once (publicChallenge), so it doesn't tell students how often a word is used.
+  const used = ids.map(id => ch.blanks[id].verb).filter(Boolean);
+  const extras = ch.distractors.concat(ch.phraseDistractors || []);
+  check(extras.length === DISTRACTORS, set, extras.length + " distractors, not " + DISTRACTORS);
+  check(new Set(extras).size === extras.length, set, "a distractor is listed twice");
+  extras.forEach(x => check(!used.includes(x), set, "\"" + x + "\" is a distractor and also a blank's word"));
+  const uses = {};
+  used.forEach(w => { uses[w] = (uses[w] || 0) + 1; });
+  Object.entries(uses).forEach(([w, n]) => check(n <= MAX_USES, set, "\"" + w + "\" fills " + n + " blanks (at most " + MAX_USES + ")"));
   ids.forEach(id => {
     const b = ch.blanks[id];
+    if (!S3) check(b.verb, set, "blank " + id + " needs a verb in the box");
     check(b.why && b.answers.length, set, "blank " + id + " needs answers and a why");
     // every listed answer is accepted on its own, and the bare verb is not
     b.answers.forEach(a => check(L.markCloze(ch, { [id]: a }).right[id], set, "blank " + id + " rejects its own answer " + a));
@@ -70,7 +78,8 @@ function oneChange(a, b) {
 function checkProof(set, ch) {
   check(ch.lines.length === 15, set, ch.lines.length + " lines, not 15");
   const errors = ch.lines.filter(l => L.parseProofLine(l[0]).error).length;
-  check(errors >= 11 && errors <= 12, set, errors + " lines with a mistake (want 11-12)");
+  // The count changes from week to week, so students judge every line instead of counting how many are left.
+  check(errors >= MIN_MISTAKES && errors <= MAX_MISTAKES, set, errors + " lines with a mistake (want " + MIN_MISTAKES + "-" + MAX_MISTAKES + ")");
   ch.lines.forEach((l, i) => {
     const e = L.parseProofLine(l[0]).error;
     if (e) check(l[1] && l[2], set, "line " + (i + 1) + " needs a focus and a why");
@@ -146,7 +155,7 @@ function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").
 
 function clozeHtml(ch) {
   const passage = ch.paragraphs.map(p => "<p>" + p.map(x => typeof x === "number" ? "<b class=gap>(" + x + ") ______</b>" : esc(x)).join("") + "</p>").join("");
-  const box = Object.values(ch.blanks).map(b => b.verb).filter(Boolean).concat(ch.distractors, ch.phraseDistractors || []).sort().join(" · ");
+  const box = [...new Set(Object.values(ch.blanks).map(b => b.verb).filter(Boolean).concat(ch.distractors, ch.phraseDistractors || []))].sort().join(" · ");
   const key = Object.entries(ch.blanks).map(([id, b]) =>
     "<li><b>" + esc(b.answers.join(" / ")) + "</b> <span class=dim>(" + (b.verb ? esc(b.verb) : "chosen from the group") + (b.topic ? " · " + esc(b.topic) : "") + (b.commas ? " · commas count" : "") + ")</span><br>" + esc(b.why) + "</li>").join("");
   return "<p class=box><b>" + (S3 ? "Word box" : "Verb box") + ":</b> " + esc(box) + "</p><div class=passage>" + passage + "</div><h3>Answers</h3><ol class=key>" + key + "</ol>" +

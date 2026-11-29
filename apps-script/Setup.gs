@@ -114,7 +114,7 @@ function weeklyRows(attempts, challenges) {
 // Rewrites the "Weekly" tab from Attempts. Read only: nothing in Attempts changes, so it is safe to run any time.
 function showWeeklyAttempts() {
   var nowMs = Date.now(), sn = season(nowMs);
-  // Attempts left open past their 20 minutes are marked first, so they show their real score.
+  // Attempts left open past their 15 minutes are marked first, so they show their real score.
   var weeks = {};
   readRows("Attempts").forEach(function (a) { weeks[dayString(a.Week)] = true; });
   Object.keys(weeks).forEach(function (w) { var c = challengeFor(w, sn); if (c) finishExpired(w, c, nowMs); });

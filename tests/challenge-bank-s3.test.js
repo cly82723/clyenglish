@@ -24,31 +24,33 @@ function clozeSet(topics, week, change) {
     blanks[i] = { verb: "word" + i, answers: ["word" + i + "s"], why: "because", topic: topics[(i - 1) % topics.length] };
     parts.push("Text ", i, " ");
   }
-  const data = { textType: "Blog post", paragraphs: [parts], blanks, distractors: ["x1", "x2", "x3"] };
+  const data = { textType: "Blog post", paragraphs: [parts], blanks, distractors: ["x1", "x2", "x3", "x4", "x5", "x6"] };
   if (change) change(data);
   return { week: week || "", format: "cloze", title: "C", data };
 }
 
-// 15 lines: `topics` gives the focus of each of the 12 mistakes, in turn.
-function proofSet(topics, week, change) {
+// 15 lines: `topics` gives the focus of each mistake, in turn; `mistakes` lines (12 unless given) have one.
+function proofSet(topics, week, change, mistakes = 12) {
   const lines = [];
-  for (let i = 0; i < 12; i++) lines.push(["The cat [[are>is]] line " + i, topics[i % topics.length], "because"]);
-  for (let i = 12; i < 15; i++) lines.push(["Correct line " + i]);
+  for (let i = 0; i < mistakes; i++) lines.push(["The cat [[are>is]] line " + i, topics[i % topics.length], "because"]);
+  for (let i = mistakes; i < 15; i++) lines.push(["Correct line " + i]);
   const data = { textType: "Diary entry", lines };
   if (change) change(data);
   return { week: week || "", format: "proofreading", title: "P", data };
 }
 
-test("a cloze with 3 topics passes", () => {
-  const r = run([clozeSet(["Tenses", "Participles", "Bare infinitives"])], "s3");
+test("a cloze with 4 topics passes", () => {
+  const r = run([clozeSet(["Tenses", "Participles", "Bare infinitives", "Noun phrases"], "", d => {
+    Object.values(d.blanks).forEach(b => { if (b.topic === "Noun phrases") b.commas = true; });
+  })], "s3");
   assert.ok(r.ok, r.out);
   assert.match(r.review, /Word box/);
 });
 
-test("a cloze with 4 topics fails", () => {
-  const r = run([clozeSet(["Tenses", "Participles", "Bare infinitives", "Indefinite pronouns"])], "s3");
+test("a cloze with 5 topics fails", () => {
+  const r = run([clozeSet(["Tenses", "Participles", "Bare infinitives", "Noun phrases", "Indefinite pronouns"])], "s3");
   assert.ok(!r.ok);
-  assert.match(r.out, /4 grammar topics/);
+  assert.match(r.out, /5 grammar topics/);
 });
 
 test("a cloze has no natural-English marks", () => {
@@ -153,10 +155,39 @@ test("a negative with never fails, in a cloze and in proofreading", () => {
   assert.match(p.out, /never/);
 });
 
-test("the box needs exactly 3 distractors", () => {
-  const r = run([clozeSet(["Tenses"], "", d => { d.distractors = ["x1", "x2"]; })], "s3");
+test("the box needs exactly 6 distractors, in both leagues", () => {
+  for (const form of ["s3", undefined]) {
+    const r = run([clozeSet(["Tenses"], "", d => { d.distractors = ["x1", "x2", "x3"]; })], form);
+    assert.ok(!r.ok, form);
+    assert.match(r.out, /3 distractors, not 6/);
+  }
+});
+
+test("a box word may be used for two blanks, in both leagues, but not three", () => {
+  for (const form of ["s3", undefined]) {
+    const twice = run([clozeSet(["Tenses"], "", d => { d.blanks[2].verb = "word1"; d.blanks[2].answers = ["word1ed"]; })], form);
+    assert.ok(twice.ok, twice.out);
+    const thrice = run([clozeSet(["Tenses"], "", d => { [2, 3].forEach(i => { d.blanks[i].verb = "word1"; d.blanks[i].answers = ["word1ed" + i]; }); })], form);
+    assert.ok(!thrice.ok, form);
+    assert.match(thrice.out, /word1.*3 blanks/);
+  }
+});
+
+test("a distractor can't also be a blank's word", () => {
+  const r = run([clozeSet(["Tenses"], "", d => { d.distractors[0] = "word1"; })], "s3");
   assert.ok(!r.ok);
-  assert.match(r.out, /2 distractors/);
+  assert.match(r.out, /word1/);
+});
+
+test("proofreading may have 8 to 13 mistakes, in both leagues", () => {
+  for (const form of ["s3", undefined]) {
+    for (const n of [8, 13]) assert.ok(run([proofSet(["Tenses"], "", null, n)], form).ok, n + " " + form);
+    for (const n of [7, 14]) {
+      const r = run([proofSet(["Tenses"], "", null, n)], form);
+      assert.ok(!r.ok, n + " " + form);
+      assert.match(r.out, new RegExp(n + " lines with a mistake \\(want 8-13\\)"));
+    }
+  }
 });
 
 test("a blank can't accept both so and so that", () => {

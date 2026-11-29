@@ -55,8 +55,9 @@
   // ---------- The box ----------
 
   // The box can be on the page twice (the list above the passage and the panel), so crossing off updates every copy.
-  function create(ch, ranges, storeKey) {
-    var h = CLY.h, crossed = {}, copies = {};
+  // useNote says how often a box word may be used: practice papers use each once; the league's may fill two blanks.
+  function create(ch, ranges, storeKey, useNote) {
+    var h = CLY.h, crossed = {}, copies = {}, use = useNote || "use each at most once";
     // Crossed-off words come back after a reload in the same tab. Private browsing can block this; the words then just start uncrossed.
     try { crossed = JSON.parse(sessionStorage.getItem(storeKey)) || {}; } catch (e) { crossed = {}; }
     function remember() { try { sessionStorage.setItem(storeKey, JSON.stringify(crossed)); } catch (e) { /* kept for this page only */ } }
@@ -79,8 +80,8 @@
     // Smallest group first, so the groups with few words are in view without scrolling the panel.
     function table() {
       var groups = [];
-      if (ch.bank && ch.bank.length) groups.push({ size: ch.bank.length, el: group("Verbs", "use each at most once", cells(ch.bank, "")) });
-      if (ch.phrases && ch.phrases.length) groups.push({ size: ch.phrases.length, el: group("Names and phrases", ch.commas ? "use each at most once, add commas if needed" : "use each at most once", cells(ch.phrases, " wide")) });
+      if (ch.bank && ch.bank.length) groups.push({ size: ch.bank.length, el: group("Verbs", use, cells(ch.bank, "")) });
+      if (ch.phrases && ch.phrases.length) groups.push({ size: ch.phrases.length, el: group("Names and phrases", ch.commas ? use + ", add commas if needed" : use, cells(ch.phrases, " wide")) });
       (ch.open || []).forEach(function (topic) {
         var range = ranges[topic];
         if (!range) return;

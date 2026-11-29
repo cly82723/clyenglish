@@ -76,7 +76,7 @@ A classmate who types someone else's email gets nowhere without access to that i
 - **Attempts tab**: one row per student per week.
   - `Switches` and `Away (s)`: how many times they left the page for more than 3 seconds, and for how long in total.
   - `Reopened`: how many times they closed and reopened the challenge.
-  - `Late`: their answers arrived after the 20 minutes.
+  - `Late`: their answers arrived after the 15 minutes.
   - To disqualify an attempt, type `yes` in **Disqualified**. It drops out of the board and the league.
 - **Sessions tab**: one row per signed-in device. You can ignore it. Deleting a row signs that device out. It never holds anything that could be used to sign in.
 - **CLY League → Show attempts week by week**: writes a tidy **Weekly** tab: one block per week (newest first) with the challenge's name and how many counted, then each student in class and number order with their score, time, status (Counted, Not counted or In progress), switches, time away, Check note, Late and start time. Run it again whenever you want it up to date. It only reads Attempts, so it's safe at any time; make any changes (like clearing Disqualified) in Attempts, not in Weekly.
