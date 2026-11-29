@@ -118,8 +118,10 @@ function publicChallenge(challenge) {
   if (challenge.format === "cloze") {
     var blanks = Object.keys(challenge.blanks).map(function (id) { return challenge.blanks[id]; });
     var boxed = blanks.filter(function (b) { return b.verb; });
-    var bank = boxed.filter(function (b) { return !b.commas; }).map(function (b) { return b.verb; }).concat(challenge.distractors || []).sort();
-    var phrases = boxed.filter(function (b) { return b.commas; }).map(function (b) { return b.verb; }).concat(challenge.phraseDistractors || []).sort();
+    // Each word shows once, even when it fills two blanks, so the box doesn't say how often a word is used.
+    var once = function (w, i, all) { return all.indexOf(w) === i; };
+    var bank = boxed.filter(function (b) { return !b.commas; }).map(function (b) { return b.verb; }).concat(challenge.distractors || []).filter(once).sort();
+    var phrases = boxed.filter(function (b) { return b.commas; }).map(function (b) { return b.verb; }).concat(challenge.phraseDistractors || []).filter(once).sort();
     // A blank with no verb isn't in the box: the student chooses the word. The page says which kinds, not which blanks.
     var open = blanks.filter(function (b) { return !b.verb; }).map(function (b) { return b.topic; })
       .filter(function (t, i, all) { return all.indexOf(t) === i; });

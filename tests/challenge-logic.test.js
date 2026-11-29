@@ -211,6 +211,15 @@ test("the public challenge splits verbs from phrases and names the kinds of word
   assert.strictEqual(L.markCloze(ch, { 3: "somebody" }).right[3], true);
 });
 
+test("a word used for two blanks shows once in the box, so the box doesn't say how often it is used", () => {
+  const ch = { format: "cloze", title: "T", paragraphs: [["x ", 1, " y ", 2, " z ", 3]], distractors: ["swim"],
+    blanks: { 1: { verb: "go", answers: ["went"] }, 2: { verb: "go", answers: ["goes"] }, 3: { verb: "Kit", answers: ["Kit"], commas: true }, 4: { verb: "Kit", answers: [", Kit,"], commas: true } } };
+  ch.paragraphs[0].push(" w ", 4);
+  const pub = L.publicChallenge(ch);
+  assert.deepStrictEqual(pub.bank, ["go", "swim"]);
+  assert.deepStrictEqual(pub.phrases, ["Kit"]);
+});
+
 test("an S.4 challenge gets no new fields", () => {
   const pub = L.publicChallenge(cloze);
   assert.deepStrictEqual(pub.bank, ["give", "hold", "swim"]);

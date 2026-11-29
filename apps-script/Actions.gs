@@ -54,7 +54,7 @@ function start(user, body, nowMs) {
   if (attempt && attempt.Submitted) throw new UserError("You have already done this week's challenge.");
   if (attempt && nowMs > deadlineOf(attempt) + CONFIG.LATE_GRACE_MS) {
     finishExpired(week, challenge, nowMs);
-    throw new UserError("Your 20 minutes are up. Your saved answers have been marked.");
+    throw new UserError("Your 15 minutes are up. Your saved answers have been marked.");
   }
   if (attempt) {
     updateRow("Attempts", attempt._row, { Reopened: Number(attempt.Reopened || 0) + 1 });

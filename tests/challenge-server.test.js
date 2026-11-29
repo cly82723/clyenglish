@@ -204,7 +204,7 @@ test("reopening keeps the clock running and is counted", () => {
   s.enrol("amy@kings.edu.hk", "4C", 12);
   s.call("amy@kings.edu.hk", "start");
   s.at("2026-11-03T10:08:00+08:00");
-  assert.strictEqual(s.call("amy@kings.edu.hk", "start").data.remainingMs, 12 * 60 * 1000);
+  assert.strictEqual(s.call("amy@kings.edu.hk", "start").data.remainingMs, 7 * 60 * 1000);
   assert.strictEqual(s.ctx.readRows("Attempts")[0].Reopened, 1);
 });
 
@@ -220,7 +220,7 @@ test("switches under 3 seconds are ignored, longer ones are counted", () => {
   assert.deepStrictEqual([a.Switches, a["Away (s)"]], [2, 12]);
 });
 
-test("an abandoned attempt is marked from its saved answers at 20 minutes", () => {
+test("an abandoned attempt is marked from its saved answers at 15 minutes", () => {
   const s = league();
   s.at("2026-11-03T10:00:00+08:00");
   s.enrol("amy@kings.edu.hk", "4C", 12);
@@ -228,7 +228,7 @@ test("an abandoned attempt is marked from its saved answers at 20 minutes", () =
   s.call("amy@kings.edu.hk", "save", { answers: { 1: "are held", 99: "junk" } });
   s.at("2026-11-03T11:00:00+08:00");
   const me = s.call("amy@kings.edu.hk", "me").data;
-  assert.deepStrictEqual(me.attempt, { status: "done", score: 1, timeSec: 1200 });
+  assert.deepStrictEqual(me.attempt, { status: "done", score: 1, timeSec: 900 });
 });
 
 test("weekly board ranks by score then time, and shows labels not emails", () => {
@@ -340,11 +340,11 @@ test("answers in the grace minute count but are flagged late; after it only save
     s.call(x + "@kings.edu.hk", "start");
     s.call(x + "@kings.edu.hk", "save", { answers: { 1: "are held" } });
   });
-  s.at("2026-11-03T10:20:30+08:00");
+  s.at("2026-11-03T10:15:30+08:00");
   const a = s.call("a@kings.edu.hk", "submit", { answers: { 1: "are held", 2: "aren't given" } }).data;
-  s.at("2026-11-03T10:25:00+08:00");
+  s.at("2026-11-03T10:20:00+08:00");
   const b = s.call("b@kings.edu.hk", "submit", { answers: { 1: "are held", 2: "aren't given" } }).data;
-  assert.deepStrictEqual([a.score, a.timeSec, b.score, b.timeSec], [2, 1200, 1, 1200]);
+  assert.deepStrictEqual([a.score, a.timeSec, b.score, b.timeSec], [2, 900, 1, 900]);
   assert.deepStrictEqual(s.ctx.readRows("Attempts").map(r => r.Late), ["late", "late"]);
 });
 

@@ -10,8 +10,8 @@ var CONFIG = {
   RESEND_WAIT_S: 60,
   CODES_PER_HOUR: 5,
   CODES_PER_HOUR_ALL: 80,   // across every student: two full classes signing in within one hour still fit
-  TIME_LIMIT_MS: 20 * 60 * 1000,
-  LATE_GRACE_MS: 60 * 1000, // network delay allowed after the auto-submit at 20 minutes
+  TIME_LIMIT_MS: 15 * 60 * 1000, // 20 minutes until 2026-11-29
+  LATE_GRACE_MS: 60 * 1000, // network delay allowed after the auto-submit at 15 minutes
   MIN_AWAY_MS: 3000,        // shorter switches (a notification glance) are ignored
   MAX_ANSWER_CHARS: 60
 };

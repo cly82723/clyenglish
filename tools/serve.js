@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const PORT = 8000;
+const PORT = Number(process.env.PORT) || 8000; // another port lets a second checkout preview at the same time
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".gs": "text/plain", ".css": "text/css", ".json": "application/json",
   ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".ico": "image/x-icon" };
 

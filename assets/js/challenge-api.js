@@ -14,7 +14,7 @@
     practiceNote: "While you wait, practise the same kind of paper with hints and instant marking.",
     boxLabel: "Verb box",
     boxHelp: "Tap a verb to cross it off once you've used it. Lost the box? Tap “Box” at the top.",
-    clozeTask: "Pick a verb from the box for each blank and write it in the right form. You might need any tense, the passive or “not”. You won't need every verb.",
+    clozeTask: "Pick a verb from the box for each blank and write it in the right form. You might need any tense, the passive or “not”. You won't need every verb, and you might need one twice.",
     commaReminder: "",
     tryWord: "go",          // "1 go a week"
     wordTable: false,       // the box as a table, grouped into verbs and phrases, instead of a row of chips
@@ -91,7 +91,7 @@
   }
 
   var TEST_CODE = "123456";
-  var LIMIT_MS = 20 * 60 * 1000;
+  var LIMIT_MS = 15 * 60 * 1000;
   var GRACE_MS = 60 * 1000;
   // Made-up classmates so the board and the league table have something to show.
   var YEAR = S.form.slice(2);

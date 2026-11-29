@@ -1,5 +1,5 @@
 /* CLY English Weekly Challenge: the page students use (challenge.html).
-   Sign in with an emailed code → this week → the 20-minute challenge → the result.
+   Sign in with an emailed code → this week → the 15-minute challenge → the result.
    Below "this week": the weekly board, the season table, the student's own results and, once a week closes, its answers.
    Talks to the league through assets/js/challenge-api.js; the papers themselves are in challenge-papers.js. */
 (function () {
@@ -10,7 +10,7 @@
   root.parentNode.insertBefore(testBar, root);
 
   var SAVE_AFTER_MS = 2500;    // answers are saved this long after the last change
-  var LIMIT_MS = 20 * 60 * 1000;
+  var LIMIT_MS = 15 * 60 * 1000;
   var COUNT_UP_MS = 700;       // the score counting up after handing in
   var FLIP_MS = 520;           // ...once the result sheet has turned over (challenge.css: paper-flip)
   var RESEND_WAIT_S = 60;
@@ -87,7 +87,7 @@
     var fact = function (n, what) { return h("li", null, h("strong", null, n), h("span", null, what)); };
     return [
       h("p", { class: "lead" }, "One grammar challenge every week for " + S.form + ". Do your best, beat the clock and climb the league."),
-      h("ul", { class: "facts", "aria-label": "The challenge at a glance" }, fact("15", "marks"), fact("20", "minutes"), fact("1", S.tryWord + " a week"))
+      h("ul", { class: "facts", "aria-label": "The challenge at a glance" }, fact("15", "marks"), fact(String(LIMIT_MS / 60000), "minutes"), fact("1", S.tryWord + " a week"))
     ];
   }
 
@@ -98,7 +98,7 @@
       h("ol", { class: "skeleton" },
         step("Sign in", "Type your school email. We'll email you a code."),
         step("Do this week's challenge", "A cloze one week, proofreading the next. Each week runs Monday to Sunday."),
-        step("Beat the clock", "You have 20 minutes. The clock keeps going if you leave, and your answers hand in by themselves."),
+        step("Beat the clock", "You have 15 minutes. The clock keeps going if you leave, and your answers hand in by themselves."),
         step("Climb the league", "The top five each week get 5, 4, 3, 2 and 1 points. Same score? The faster time wins."),
         step("Keep your streak", "Do the challenge every week to build a streak. Miss a whole week and it starts again."),
         step("Earn fox badges", "Your first challenge earns a badge. Keep your streak to hold a streak badge, with new ones at 5, 10 and 15 weeks in a row. You don't need a high score: turning up every week is enough.")),
@@ -342,7 +342,7 @@
     }
     function show() {
       clear(spot);
-      spot.appendChild(h("p", { class: "ready-line" }, me.week.format === "cloze" ? "15 blanks · 20 minutes · one " + S.tryWord : "15 lines · 20 minutes · one go"));
+      spot.appendChild(h("p", { class: "ready-line" }, me.week.format === "cloze" ? "15 blanks · 15 minutes · one " + S.tryWord : "15 lines · 15 minutes · one go"));
       spot.appendChild(h("div", { class: "actions" }, h("button", { type: "button", class: "btn", onclick: ask }, "Start the challenge")));
     }
     show();
