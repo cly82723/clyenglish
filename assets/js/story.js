@@ -47,6 +47,7 @@
   var now = new Date(), words = wordsFor(now), stepped = 0;
   var said = document.querySelector("[data-skill-said]"), button = document.querySelector("[data-skill-button]");
   var page = { word: book.querySelector(".word-word"), eg: book.querySelector(".word-eg"), topic: book.querySelector(".word-topic"), label: book.querySelector(".word-label") };
+  var pageBox = book.querySelector(".book-page");
 
   function line(label, text) {
     var p = document.createElement("span"), b = document.createElement("strong");
@@ -85,11 +86,18 @@
     clearTimeout(turnTimer);
     turnTimer = setTimeout(function () { book.classList.remove("turning"); }, TURN_MS);
   }
+  // The first tap only opens the box below, so only a later tap changes the word, and only then does the page fade
+  // the new one up (story.css: never in lite mode or with reduced motion). A quick second tap starts the fade again.
   function nextWord() {
-    if (tapped) stepped += 1;
+    var fresh = false;
+    if (tapped) { stepped += 1; fresh = true; }
     tapped = true;
     writeWord(true);
     if (button) button.textContent = "Next word";
+    if (!fresh || !pageBox) return;
+    pageBox.classList.remove("new-word");
+    void pageBox.offsetWidth;   // let the browser see the class go, so adding it back restarts the fade
+    pageBox.classList.add("new-word");
   }
   function putBack() {
     if (!shown) return;

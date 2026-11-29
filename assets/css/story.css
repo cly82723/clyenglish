@@ -88,6 +88,12 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 /* opening and shutting on a tap takes a moment; following the scroll does not */
 .book.turning, .book.turning .book-front { transition: transform 0.8s var(--spring), opacity 0.3s var(--ease-colour); }
 @media (prefers-reduced-motion: no-preference) { .book, .floater { will-change: transform; } }
+/* "Next word": the four lines of the page fade up together, so a student sees the word has changed (story.js adds
+   .new-word). Off in lite mode and with reduced motion, where the words simply change. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-lite]) .book-page.new-word > * { animation: word-in 0.2s var(--ease-out) both; }
+}
+@keyframes word-in { from { opacity: 0; transform: translateY(3px); } }
 /* the same skill in plain text, with its link, beside the headline */
 .skill-peek { margin: 22px 0 0; }
 .badges-new { margin: 14px 0 0; font: 600 1rem/1.4 var(--font-display); }
@@ -108,6 +114,15 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
     var(--book-cover, var(--leaf-deep));
   transition: background-color 0.5s ease;
   box-shadow: inset 14px 0 16px -10px rgb(var(--shade-rgb) / 0.4);   /* the shade beside the spine */
+}
+/* As the cover swings open it turns away from the light: it darkens with its open angle (--open, 0 shut to -158 wide),
+   most by the spine, and by at most 15%. Off in lite mode and with reduced motion, where the cover keeps its one shade. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-lite]) .book-outside::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(90deg, rgb(var(--shade-rgb)), rgb(var(--shade-rgb) / 0.7));
+    opacity: clamp(0, calc(var(--open, 0) / -158 * 0.15), 0.15);
+  }
 }
 .book-inside { transform: rotateY(180deg); background: var(--chest); border-radius: 10px 4px 4px 10px; }
 .book-label {
