@@ -90,7 +90,7 @@ S.3 has its own Sheet and web app, so nothing you do there can affect S.4. Do St
 - Name the sheet `CLY S.3 English League`, and paste the files from this folder as they are now.
 - In the **Season** tab, type `2026-11-02` next to "Season start" and `2027-07-15` next to "Season end" (the same as S.4).
 - Name the deployment `CLY S.3 League v1`, and send me its Web app URL. It goes into `s3-challenge.html`.
-- In the **Challenges** tab, paste `C:\Users\CaL\cly-league-bank\s3\challenges.tsv` (open it in Notepad, Ctrl+A, Ctrl+C). Set the first row's Status to `approved` and the other four to `backup`.
+- In the **Challenges** tab, paste `C:\Users\CaL\cly-league-bank\S.3 bank\challenges.tsv` (open it in Notepad, Ctrl+A, Ctrl+C). Set the first row's Status to `approved` and the other four to `backup`.
 - In the **Students** tab, paste the S.3 class list. Until then nobody can sign in.
 
 You don't need to change the S.4 script: the new comma marking only matters to S.3's sets.
