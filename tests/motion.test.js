@@ -74,3 +74,24 @@ test("lite replaces the page turn in both directions with a cross-fade, with no 
   assert.ok(!/perspective|rotate[XY]|brightness/.test(rules), "the lite block still has 3D or a filter");
   assert.ok(/backdrop-filter: none/.test(lite) && /will-change: auto/.test(lite), "lite still blurs or keeps layers");
 });
+
+const storyJs = fs.readFileSync(path.join(root, "assets", "js", "story.js"), "utf8");
+// the rules inside "@media (prefers-reduced-motion: no-preference)" blocks of a stylesheet, joined
+const withMotion = (text) => text.split("@media (prefers-reduced-motion: no-preference)").slice(1).join("\n");
+
+test("a new word fades up on the notebook page, only with motion and never in lite mode", () => {
+  const rule = withMotion(story).match(/html:not\(\[data-lite\]\) \.book-page\.new-word > \* \{ animation: word-in ([\d.]+)s/);
+  assert.ok(rule, "no word-in fade for .book-page.new-word, gated on motion and not lite");
+  assert.ok(Number(rule[1]) <= 0.25, "the word fade is longer than about 0.2s");
+  assert.ok(!/\.new-word[^{]*\{[^}]*word-in/.test(story.split("@media (prefers-reduced-motion: no-preference)")[0]), "the fade plays outside the motion block");
+  // the first tap only opens the box below: the fade waits for the word to change, and a repeat tap restarts it
+  assert.ok(/if \(tapped\) \{[^}]*stepped \+= 1;[^}]*fresh = true;/.test(storyJs), "the fade is not tied to the word changing");
+  assert.ok(/classList\.remove\("new-word"\);[\s\S]{0,80}offsetWidth[\s\S]{0,200}classList\.add\("new-word"\)/.test(storyJs), "a repeat tap does not restart the fade");
+});
+
+test("the cover darkens with its open angle, by at most 15%, only with motion and never in lite mode", () => {
+  const rule = withMotion(story).match(/html:not\(\[data-lite\]\) \.book-outside::after \{[^}]*opacity: clamp\(0, calc\(var\(--open, 0\) \/ -158 \* ([\d.]+)\), ([\d.]+)\)/);
+  assert.ok(rule, "no cover shade tied to --open, gated on motion and not lite");
+  assert.ok(Number(rule[1]) <= 0.15 && Number(rule[2]) <= 0.15, "the cover darkens by more than 15%");
+  assert.ok(!/\.book-outside::after/.test(story.split("@media (prefers-reduced-motion: no-preference)")[0]), "the shade is drawn outside the motion block");
+});
