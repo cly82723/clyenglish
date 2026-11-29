@@ -717,7 +717,32 @@
         }),
         h("button", { type: "button", class: "chip", onclick: again(t.lastMinute) }, "Jump to the last minute"),
         h("button", { type: "button", class: "chip", onclick: function () { t.closeWeek(); playing = false; home("mine"); } }, "Close the week"),
-        h("button", { type: "button", class: "chip", onclick: function () { t.reset(); playing = false; home(); } }, "Start again"))));
+        h("button", { type: "button", class: "chip", onclick: function () { t.reset(); playing = false; home(); } }, "Start again")),
+      bankPicker(t)));
+  }
+
+  // Lets the teacher play a set from the private league bank instead of the sample. Shows only when tools/serve.js offers sets.
+  function bankPicker(t) {
+    var wrap = h("p", { class: "test-bank", hidden: "" });
+    if (!t.bankSets) return wrap;
+    t.bankSets().then(function (sets) {
+      if (!sets.length) return;
+      var label = function (s) { return (s.week ? "Week of " + s.week : "Backup") + " · " + FORMAT[s.format] + " · " + s.title + " (" + s.path + ")"; };
+      var select = h("select", { id: "test-bank-set", onchange: function () {
+        var s = sets[select.value];
+        var done = function () { playing = false; home(); drawTestBar(); };
+        if (!s) { t.useFormat(t.format()); return done(); }
+        t.useSet(s).then(done, function (err) { problem(err, done); });
+      } }, [h("option", { value: "" }, "Sample paper")].concat(sets.map(function (s, i) {
+        var opt = h("option", { value: String(i) }, label(s));
+        if (t.bankSet() === s.path + "#" + s.n) opt.selected = true;
+        return opt;
+      })));
+      wrap.appendChild(h("label", { for: "test-bank-set" }, "Paper: "));
+      wrap.appendChild(select);
+      wrap.hidden = false;
+    });
+    return wrap;
   }
 
   loading();

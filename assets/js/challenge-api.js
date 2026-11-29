@@ -14,7 +14,7 @@
     practiceNote: "While you wait, practise the same kind of paper with hints and instant marking.",
     boxLabel: "Verb box",
     boxHelp: "Tap a verb to cross it off once you've used it. Lost the box? Tap “Box” at the top.",
-    clozeTask: "Pick a verb from the box for each blank and write it in the right form. You might need any tense, the passive or “not”. You won't need every verb, and you might need one twice.",
+    clozeTask: "Pick a verb from the box for each blank and write it in the right form. You might need any tense or the passive, and some answers need “not” or “n't”. You won't need every verb, and you might need one twice.",
     commaReminder: "",
     tryWord: "go",          // "1 go a week"
     wordTable: false,       // the box as a table, grouped into verbs and phrases, instead of a row of chips
@@ -102,11 +102,12 @@
     .map(function (key) { return { key: key, cls: key.split("-")[0] }; });
 
   function testLeague(rules) {
-    var passages = {
+    var samples = {
       cloze: Object.assign({ format: "cloze" }, window.CLY_TEST_CLOZE || window.CLY_TENSE_CLOZE[0]),
       proofreading: Object.assign({ format: "proofreading" }, window.CLY_PROOFREADING[0])
     };
-    var st, signedIn = false;
+    var passages = Object.assign({}, samples);
+    var st, signedIn = false, bankSet = "";
     function reset(format) { st = { format: format || "cloze", shiftMs: 0, closed: false, attempt: null }; }
     reset();
     var now = function () { return Date.now() + st.shiftMs; };
@@ -225,7 +226,25 @@
       test: {
         code: TEST_CODE,
         format: function () { return st.format; },
-        useFormat: function (f) { reset(f); },
+        useFormat: function (f) { passages = Object.assign({}, samples); bankSet = ""; reset(f); },
+        // A set from the private league bank, served only by tools/serve.js on this computer.
+        bankSets: function () {
+          return fetch("league-bank/sets").then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (all) { return all.filter(function (s) { return s.path.indexOf(S.form) >= 0; }); })
+            .catch(function () { return []; });
+        },
+        bankSet: function () { return bankSet; },
+        useSet: function (s) {
+          return fetch("league-bank/set?path=" + encodeURIComponent(s.path) + "&n=" + s.n).then(function (r) {
+            if (!r.ok) throw { message: "That set couldn't be loaded from the league bank." };
+            return r.json();
+          }).then(function (paper) {
+            passages = Object.assign({}, samples);
+            passages[paper.format] = paper;
+            bankSet = s.path + "#" + s.n;
+            reset(paper.format);
+          });
+        },
         lastMinute: function () { if (st.attempt && !st.attempt.submitted) st.shiftMs += deadline() - now() - 60000; },
         closeWeek: function () {
           if (st.attempt && !st.attempt.submitted) finish(st.attempt.answers, Math.min(now(), deadline()));
