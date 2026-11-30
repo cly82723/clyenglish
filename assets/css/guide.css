@@ -505,3 +505,33 @@ html[data-lite] .fc-inner { transition-duration: 0.2s; }
 /* a long exercise page shows its parts one at a time (site.js: foldParts) */
 .part-fold > .part { margin-top: 0; }
 .part-fold > summary { font-weight: 700; }
+
+/* a video clip: a play button until tapped (assets/js/clip.js), then the player. On a wide screen the player stays in
+   view at the top of its open row, so the notes under it can be read while the clip plays; on a phone it scrolls. */
+.clip { margin: 8px 0 18px; background: var(--paper); }
+.clip-frame { position: relative; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 8px; overflow: hidden; }
+.clip-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.clip-play {
+  position: absolute; inset: 0; width: 100%; display: grid; place-content: center; gap: 6px; justify-items: center;
+  border: 0; background: transparent; color: var(--paper); cursor: pointer; font: 700 1.0625rem/1.2 var(--font-display);
+}
+.clip-play::before {
+  content: ""; width: 56px; height: 56px; border-radius: 50%; background: var(--paper);
+  clip-path: polygon(30% 22%, 30% 78%, 80% 50%); transform: scale(1.4); display: block;
+}
+.clip-play:focus-visible { outline: 3px solid var(--paper); outline-offset: -6px; }
+.clip figcaption { margin: 6px 0 0; font: 500 0.875rem/1.4 var(--font-display); color: var(--ink-soft); }
+@media (min-width: 761px) {
+  .clip { position: sticky; top: 8px; z-index: 2; max-width: 440px; padding-bottom: 4px; }
+}
+.clip-notes { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.clip-notes li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start; }
+.clip-jump {
+  min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--sky); border-radius: 8px; background: var(--paper);
+  color: var(--sky); font: 700 0.9375rem/1 var(--font-display); font-variant-numeric: tabular-nums; cursor: pointer;
+}
+@media (hover: hover) { .clip-jump:hover { background: var(--chest); } }
+.clip-jump:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.try-this { margin: 14px 0 0; padding: 10px 12px; background: var(--chest); border-radius: 8px; }
+.try-this > :first-child { margin-top: 0; }
+.try-this > :last-child { margin-bottom: 0; }
