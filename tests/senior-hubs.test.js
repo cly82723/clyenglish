@@ -7,12 +7,12 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 
-test("Senior is one flat list of six doors, with no group headings, and two papers still to come", () => {
+test("Senior is one flat list of six doors, with no group headings, and one paper still to come", () => {
   const html = read("senior.html");
   assert.ok(!/class="rows-group"/.test(html), "Senior still has group headings");
   const links = [...html.matchAll(/<a class="row step-link" href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(links, ["paper-2.html", "paper-3.html", "grammar.html", "before-the-exam.html"]);
-  assert.strictEqual((html.match(/step-soon/g) || []).length, 2);
+  assert.deepStrictEqual(links, ["paper-2.html", "paper-3.html", "paper-4.html", "grammar.html", "before-the-exam.html"]);
+  assert.strictEqual((html.match(/step-soon/g) || []).length, 1);
 });
 
 test("Paper 2 and Before the exam are their own hubs, and their pages say so in the breadcrumb", () => {
