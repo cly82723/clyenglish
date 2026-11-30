@@ -113,10 +113,11 @@ After setup, the S.4 Sheet has a **Reading sets** tab and a **Reading** tab; the
 **Each week:**
 
 - The Friday routine emails a draft (subject "CLY Reading draft"). Read its `review.html`.
-- Make a Drive folder for the article (e.g. `CLY Reading/2026-12-07`) and save the article's screenshots in it as `1.png`, `2.png`, … in reading order. They stay private: only signed-in students see them, through the web app.
+- Open the article on Young Post, press **Ctrl+P**, choose **Save as PDF**, then run `python tools/reading-pages.py "<the PDF>" "<a folder outside the repo>"`. It writes `1.png`, `2.png`, … with the paragraphs numbered in the margin, and `paragraphs.txt`.
+- Make a Drive folder for the article (e.g. `CLY Reading/2026-12-07`) and upload those pictures into it. They stay private: only signed-in students see them, through the web app.
 - Paste `reading-sets.tsv` into the S.4 Sheet's **Reading sets** tab (skip its header row), and paste the folder's link into **Images**.
   - `Week`: the Monday it goes live. `Status`: `approved`, `backup` (no week; goes live automatically if a Monday has nothing approved) or `used` (a backup that has gone live). Keep two backups ready.
-- To check a set by hand: `node tools/reading-bank.js "<folder holding bank.json>"`. To try the page: `node tools/serve.js`, then open <http://localhost:8000/reading.html?test> (code 123456).
+- To check a set by hand: `node tools/reading-bank.js "<folder holding bank.json>"`. To try the page: `node tools/serve.js`, then open <http://localhost:8000/reading.html?test> (code 123456). Its **Preview** menu plays any set in `cly-league-bank\Reading\<folder>` (a `bank.json`, with the pictures in a `pages` subfolder) as students will see it.
 - **CLY League → Show weekly reading** writes a **Reading view** tab: each student, this week's first try, streak, articles read, points, and **Never started**.
 
 ## If something goes wrong

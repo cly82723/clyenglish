@@ -14,7 +14,8 @@ Setup steps: `apps-script/README.md` ("Weekly reading"). The Friday routine's pr
 
 - Students see **screenshots** of the article, stored in the teacher's Google Drive and sent **only to signed-in students**, one picture at a time, never stored on the public site or in the repo. The article's link and a credit line ("From SCMP Young Post") are always shown beside them.
   - Why: the site and repo are public. Republishing whole SCMP articles on the open web isn't allowed; showing them to the teacher's own signed-in students is like handing out a class copy. The user chose screenshots over article text (text was offered as easier on phones; it remains a small change if phone students struggle).
-- Questions name paragraph numbers ("Paragraph 3").
+- Questions name paragraph numbers ("Paragraph 3"). The pictures come from Young Post's print view saved as PDF, run through `tools/reading-pages.py`, which numbers every paragraph in the margin, trims the browser's header and footer, and writes `paragraphs.txt` for writing the questions.
+- **Phones (decided 2026-11-30, after seeing the example):** a whole page is too small to read at phone width, so each page is a button: tapping it opens the page full size (720px wide, text about the site's 17px) in a dialog that scrolls both ways, with Previous, Next and Close. Laptops show the article beside the questions.
 
 ## The questions
 

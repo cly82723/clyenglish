@@ -82,12 +82,13 @@
 
   function testLibrary(R) {
     var signedIn = false, rest = false, attempts = {};
+    var bankSet = null; // { path, n, set } from the private bank (tools/serve.js), shown as this week's article
     var thisWeek = function () { return R.weekId(Date.now()); };
     var lastWeek = function () { return R.weekId(R.weekStartMs(thisWeek()) - 1); };
     // Last week's article is the sample under another title, so the shelf has a past book to catch up on.
     var sets = function () {
       var list = [{ week: lastWeek(), set: Object.assign({}, R.sample, { title: "Last Week's Article (sample)", topic: "Health" }) }];
-      if (!rest) list.push({ week: thisWeek(), set: R.sample });
+      if (!rest) list.push({ week: thisWeek(), set: bankSet ? bankSet.set : R.sample });
       return list;
     };
     var setFor = function (week) {
@@ -125,14 +126,19 @@
       },
       readingOpen: function (b) {
         var set = setFor(b.week), a = attempts[b.week];
-        var out = { week: b.week, set: R.publicReading(set), images: 0, article: set.article, done: !!a };
+        var fromBank = bankSet && set === bankSet.set;
+        var out = { week: b.week, set: R.publicReading(set), images: fromBank ? set.pages : 0, article: fromBank ? null : set.article, done: !!a };
         if (a) {
           var marked = R.markReading(set, a.answers);
           Object.assign(out, { answers: a.answers, right: marked.right, score: marked.score, key: R.readingKey(set), firstTry: a.firstTry, points: a.points, tries: a.tries });
         }
         return out;
       },
-      readingImage: function () { throw { message: "Test mode shows the sample article as text, not pictures." }; },
+      // the bank's page pictures, served by tools/serve.js on this computer only
+      readingImage: function (b) {
+        if (!bankSet || b.week !== thisWeek()) throw { message: "Test mode shows the sample article as text, not pictures." };
+        return { n: b.n, of: bankSet.set.pages, data: "reading-bank/page?path=" + encodeURIComponent(bankSet.path) + "&n=" + b.n };
+      },
       readingSubmit: function (b) {
         var set = setFor(b.week), answers = R.cleanReadingAnswers(set, b.answers), marked = R.markReading(set, answers);
         if (Object.keys(answers).length < Math.ceil(marked.outOf / 2)) throw { message: "Answer at least half the questions before you check." };
@@ -168,7 +174,18 @@
         code: TEST_CODE,
         rest: function () { return rest; },
         toggleRest: function () { rest = !rest; },
-        reset: function () { attempts = {}; rest = false; }
+        reset: function () { attempts = {}; rest = false; },
+        bankSets: function () {
+          return fetch("reading-bank/sets").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+        },
+        bankSet: function () { return bankSet ? bankSet.path + "#" + bankSet.n : ""; },
+        useSet: function (s) {
+          if (!s) { bankSet = null; attempts = {}; return Promise.resolve(); }
+          return fetch("reading-bank/set?path=" + encodeURIComponent(s.path) + "&n=" + s.n).then(function (r) {
+            if (!r.ok) throw { message: "That set couldn't be loaded from the reading bank." };
+            return r.json();
+          }).then(function (set) { bankSet = { path: s.path, n: s.n, set: set }; attempts = {}; rest = false; });
+        }
       }
     };
   }

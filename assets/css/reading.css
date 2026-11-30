@@ -75,6 +75,22 @@
 .article { border: 1px solid var(--edge); border-radius: 12px; padding: 12px; }
 .pages { display: grid; gap: 8px; }
 .pages img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.zoom-hint { margin: 0 0 8px; font-size: 1rem; }
+.page-zoom { appearance: none; display: block; width: 100%; padding: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); cursor: zoom-in; }
+.page-zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* a page full size: as wide as a laptop column, so the article's text is about the size of the site's own;
+   on a phone it scrolls both ways inside the dialog, and pinch zoom still works */
+html.zoomed { overflow: hidden; }
+.zoom { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.zoom::backdrop { background: rgb(var(--shade-rgb) / 0.6); }
+.zoom[open] { display: flex; flex-direction: column; }
+.zoom-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 14px; border-bottom: 1px solid var(--ink); }
+.zoom-count { margin: 0; font: 700 1rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.zoom-actions { display: flex; gap: 8px; }
+.zoom-actions .btn, .zoom-actions .btn-quiet { padding: 9px 16px; }
+.zoom-page { flex: 1; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 12px; }
+.zoom-page img { display: block; width: max(100%, 720px); max-width: 1000px; height: auto; margin: 0 auto; }
 .article-text { margin: 4px 0; padding: 0 8px 0 36px; }
 .article-text li { margin: 0 0 14px; padding-left: 4px; }
 .article-text li::marker { font: 700 var(--step--1) var(--font-display); color: var(--sky); }
@@ -89,7 +105,7 @@
 .items .question:first-of-type { border-top: 0; }
 .items .question { padding: 18px 0; }
 .para { font: 600 var(--step--1)/1 var(--font-display); color: var(--sky); white-space: nowrap; }
-.skill { display: inline-block; margin-top: 10px; font: 600 var(--step--1)/1.3 var(--font-display); color: var(--ink-soft); }
+.skill { display: block; margin-top: 10px; font: 600 var(--step--1)/1.3 var(--font-display); color: var(--ink-soft); }
 .question .choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
 .key { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--do); background: var(--chest); border-radius: 0 8px 8px 0; font-size: 1rem; }
 .key ul { margin: 4px 0 0; padding-left: 1.2em; }

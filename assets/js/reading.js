@@ -287,14 +287,18 @@
       pane.appendChild(h("p", { class: "tip" }, "The pictures of this article aren't ready. ", d.set.link ? h("a", { href: d.set.link, target: "_blank", rel: "noopener" }, "Read it on the newspaper's site") : null, " and then answer the questions."));
       return pane;
     }
-    var pages = h("div", { class: "pages" });
+    var pages = h("div", { class: "pages" }), loaded = [];
+    pane.appendChild(h("p", { class: "meta zoom-hint" }, "Tap a page to read it full size."));
     pane.appendChild(pages);
     var next = function (n) {
       if (n >= d.images) return;
       var spot = h("p", { class: "meta loading", role: "status" }, "Loading page " + (n + 1) + " of " + d.images + "…");
       pages.appendChild(spot);
       L.call("readingImage", { week: d.week, n: n }).then(function (img) {
-        pages.replaceChild(h("img", { src: img.data, alt: "Page " + (n + 1) + " of " + d.images + " of the article", loading: "lazy" }), spot);
+        loaded[n] = img.data;
+        pages.replaceChild(h("button", { type: "button", class: "page-zoom", "aria-label": "Page " + (n + 1) + " of " + d.images + ": open it full size",
+          onclick: function () { zoom(loaded, n, d.images); } },
+          h("img", { src: img.data, alt: "", loading: "lazy" })), spot);
         next(n + 1);
       }, function (err) {
         if (err.signIn) return signIn(err.message);
@@ -305,6 +309,42 @@
     };
     next(0);
     return pane;
+  }
+
+  // One page full size, over the library: wide enough to read, scrolled and pinched like any picture.
+  // Previous and Next move between the pages; Close, Escape or the phone's back gesture on the dialog closes it.
+  function zoom(sources, n, total) {
+    var opener = document.activeElement;
+    var img = h("img", { alt: "" });
+    var count = h("p", { class: "zoom-count", "aria-live": "polite" });
+    var scroller = h("div", { class: "zoom-page" }, img);
+    var prev = h("button", { type: "button", class: "btn-quiet" }, "Previous");
+    var nextBtn = h("button", { type: "button", class: "btn-quiet" }, "Next");
+    var close = h("button", { type: "button", class: "btn" }, "Close");
+    var box = h("dialog", { class: "zoom", "aria-label": "Article page" },
+      h("div", { class: "zoom-bar" }, count, h("div", { class: "zoom-actions" }, prev, nextBtn, close)), scroller);
+    function show(k) {
+      n = k;
+      img.src = sources[k];
+      img.alt = "Page " + (k + 1) + " of " + total + " of the article";
+      count.textContent = "Page " + (k + 1) + " of " + total;
+      prev.disabled = k === 0;
+      nextBtn.disabled = k >= total - 1 || !sources[k + 1];
+      scroller.scrollTo(0, 0);
+    }
+    prev.addEventListener("click", function () { show(n - 1); });
+    nextBtn.addEventListener("click", function () { show(n + 1); });
+    close.addEventListener("click", function () { box.close(); });
+    box.addEventListener("close", function () {
+      box.remove();
+      document.documentElement.classList.remove("zoomed");
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    });
+    document.body.appendChild(box);
+    document.documentElement.classList.add("zoomed");
+    show(n);
+    box.showModal();
+    close.focus();
   }
 
   function questionsPane(d, marked, fresh, back) {
@@ -501,6 +541,20 @@
     clear(testBar);
     testBar.className = "test-bar";
     testBar.appendChild(h("p", null, h("strong", null, "Test mode."), " Nothing is saved. Code: " + L.test.code + ". "));
+    // a set from the private reading bank, with its page pictures, as students would see it
+    var picker = h("select", { "aria-label": "Article to preview" }, h("option", { value: "" }, "The sample article"));
+    picker.addEventListener("change", function () {
+      var s = picker.value ? JSON.parse(picker.value) : null;
+      L.test.useSet(s).then(function () { home(); }, function (err) { problem(err); });
+    });
+    L.test.bankSets().then(function (sets) {
+      sets.forEach(function (s) {
+        var o = h("option", { value: JSON.stringify(s) }, (s.week ? s.week + " · " : "") + s.title);
+        if (L.test.bankSet() === s.path + "#" + s.n) o.selected = true;
+        picker.appendChild(o);
+      });
+    });
+    testBar.appendChild(h("p", { class: "test-pick" }, h("label", null, "Preview: ", picker)));
     testBar.appendChild(h("div", { class: "actions" },
       h("button", { type: "button", class: "btn-quiet", onclick: function () { L.test.toggleRest(); drawTestBar(); home(); } }, L.test.rest() ? "End the rest week" : "Make it a rest week"),
       h("button", { type: "button", class: "btn-quiet", onclick: function () { L.test.reset(); drawTestBar(); home(); } }, "Start again")));
