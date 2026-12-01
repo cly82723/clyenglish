@@ -12,7 +12,7 @@ window.CLY_S3_PRACTICE = [
     blanks: {
       1: { verb: "stop", answers: ["stopped"], topic: "Tenses", why: "Step 1. Spot the clue: \"Last Monday\" is a finished time.\nStep 2. Use the rule: Past Simple = V2.\nStep 3. Write: stop → stopped." },
       2: { verb: "live", answers: ["has lived", "'s lived"], topic: "Tenses", why: "Step 1. Spot the clue: \"since 2010\" runs up to now.\nStep 2. Use the rule: Present Perfect = has / have + V3.\nStep 3. Write: live → has lived." },
-      3: { verb: "Mr Chan", answers: [", Mr Chan,"], commas: true, topic: "Noun phrases", why: "Step 1. Spot the clue: the building has only one caretaker, so the name is extra information.\nStep 2. Use the rule: extra information = a comma on each side.\nStep 3. Write: Mr Chan → , Mr Chan,." },
+      3: { verb: "Mr Chan", answers: [", Mr Chan,"], commas: true, topic: "Noun phrases", why: "Step 1. Spot the clue: the building has only one caretaker, so the name is extra information.\nStep 2. Use the rule: extra information = a comma on each side.\nStep 3. Write: Mr Chan → \", Mr Chan,\"" },
       4: { verb: "Leo", answers: ["Leo"], commas: true, topic: "Noun phrases", why: "Step 1. Spot the clue: I have four cousins, so the name tells us which one.\nStep 2. Use the rule: needed information = no commas.\nStep 3. Write: Leo → Leo." },
       5: { answers: ["nobody", "no one"], topic: "Indefinite pronouns", why: "Step 1. Spot the clue: everyone was at work, so zero people answered.\nStep 2. Use the rule: zero people = nobody / no one.\nStep 3. Write: nobody / no one." },
       6: { answers: ["someone", "somebody"], topic: "Indefinite pronouns", why: "Step 1. Spot the clue: one person left the rice, and we do not know who.\nStep 2. Use the rule: one person, not sure which = someone / somebody.\nStep 3. Write: someone / somebody." },
@@ -33,7 +33,7 @@ window.CLY_S3_PRACTICE = [
       ["", 7, " a big box, Ms Lee walked in and showed us where to put the prizes. ", 8, " by all the work, we sat down for a rest. ", 9, " about Saturday, nobody wanted to go home. I left at six, ", 10, " a poster in each hand."]
     ],
     blanks: {
-      1: { answers: ["so as to"], topic: "So, so that, so as to", why: "Step 1. Spot the clue: finishing the posters was the aim, and a bare verb follows.\nStep 2. Use the rule: so as to + V1.\nStep 3. Write: so as to." },
+      1: { answers: ["so as to"], topic: "So, so that, so as to", why: "Step 1. Spot the clue: finishing the posters was the aim, and a V1 verb (no \"to\") follows.\nStep 2. Use the rule: so as to + V1.\nStep 3. Write: so as to." },
       2: { answers: ["so that"], topic: "So, so that, so as to", why: "Step 1. Spot the clue: the aim opens the sentence, and a subject + verb follows (everyone could see).\nStep 2. Use the rule: so that + subject + verb.\nStep 3. Write: so that." },
       3: { answers: ["so"], topic: "So, so that, so as to", why: "Step 1. Spot the clue: moving the tables was the result of the rain.\nStep 2. Use the rule: comma + so + a clause = result.\nStep 3. Write: so." },
       4: { answers: ["had to", "needed to"], topic: "Must, have to, need to", why: "Step 1. Spot the clue: \"Last year\" is the past, and \"must\" has no past form.\nStep 2. Use the rule: had to / needed to.\nStep 3. Write: had to / needed to." },

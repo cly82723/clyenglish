@@ -420,7 +420,7 @@
       if (!showing) return;
       answers.appendChild(h("ul", { class: "marks" }, ids.map(function (id) {
         var b = set.blanks[id];
-        return h("li", { class: W.isRight(b, typed[id]) ? "do" : "avoid" }, h("strong", null, id + ". " + b.answers.join(" / ")), " ", b.why);
+        return h("li", { class: W.isRight(b, typed[id]) ? "do" : "avoid" }, h("strong", null, id + ". " + b.answers.join(" / ")), h("span", { class: "more" }, b.why));
       })));
     }
     function drawActions() {
