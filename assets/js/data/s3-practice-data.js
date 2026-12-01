@@ -10,16 +10,16 @@ window.CLY_S3_PRACTICE = [
       ["\"Is there ", 7, " I can do to help?\" I asked. By the time the repair team ", 8, ", Grandma ", 9, " all her shopping up the stairs by herself. Tomorrow, they ", 10, " the lift again."]
     ],
     blanks: {
-      1: { verb: "stop", answers: ["stopped"], topic: "Tenses", why: "\"Last Monday\" is a finished time, so use the past simple: stopped." },
-      2: { verb: "live", answers: ["has lived", "'s lived"], topic: "Tenses", why: "\"Since 2010\" runs up to now, so use the present perfect: has lived." },
-      3: { verb: "Mr Chan", answers: [", Mr Chan,"], commas: true, topic: "Noun phrases", why: "The building has only one caretaker, so the name is extra information. It needs a comma on each side." },
-      4: { verb: "Leo", answers: ["Leo"], commas: true, topic: "Noun phrases", why: "There are four cousins, so the name tells us which one. It takes no commas." },
-      5: { answers: ["nobody", "no one"], topic: "Indefinite pronouns", why: "Everyone was at work, so zero people answered: nobody or no one." },
-      6: { answers: ["someone", "somebody"], topic: "Indefinite pronouns", why: "One person, and we don't know who: someone or somebody." },
-      7: { answers: ["anything", "something"], topic: "Indefinite pronouns", why: "An open question: Is there anything I can do? Is there something I can do? is right too." },
-      8: { verb: "arrive", answers: ["arrived"], topic: "Tenses", why: "\"By the time\" + past simple sets the point in the past: by the time they arrived." },
-      9: { verb: "carry", answers: ["had carried", "'d carried"], topic: "Tenses", why: "She carried it before they arrived, so the earlier action takes the past perfect: had carried." },
-      10: { verb: "check", answers: ["will check", "'ll check", "are going to check", "'re going to check", "are checking", "'re checking", "will be checking", "'ll be checking"], topic: "Tenses", why: "\"Tomorrow\" is the future: will check or are going to check." }
+      1: { verb: "stop", answers: ["stopped"], topic: "Tenses", why: "Step 1. Spot the clue: \"Last Monday\" is a finished time.\nStep 2. Use the rule: Past Simple = V2.\nStep 3. Write: stop → stopped." },
+      2: { verb: "live", answers: ["has lived", "'s lived"], topic: "Tenses", why: "Step 1. Spot the clue: \"since 2010\" runs up to now.\nStep 2. Use the rule: Present Perfect = has / have + V3.\nStep 3. Write: live → has lived." },
+      3: { verb: "Mr Chan", answers: [", Mr Chan,"], commas: true, topic: "Noun phrases", why: "Step 1. Spot the clue: the building has only one caretaker, so the name is extra information.\nStep 2. Use the rule: extra information = a comma on each side.\nStep 3. Write: Mr Chan → , Mr Chan,." },
+      4: { verb: "Leo", answers: ["Leo"], commas: true, topic: "Noun phrases", why: "Step 1. Spot the clue: I have four cousins, so the name tells us which one.\nStep 2. Use the rule: needed information = no commas.\nStep 3. Write: Leo → Leo." },
+      5: { answers: ["nobody", "no one"], topic: "Indefinite pronouns", why: "Step 1. Spot the clue: everyone was at work, so zero people answered.\nStep 2. Use the rule: zero people = nobody / no one.\nStep 3. Write: nobody / no one." },
+      6: { answers: ["someone", "somebody"], topic: "Indefinite pronouns", why: "Step 1. Spot the clue: one person left the rice, and we do not know who.\nStep 2. Use the rule: one person, not sure which = someone / somebody.\nStep 3. Write: someone / somebody." },
+      7: { answers: ["anything", "something"], topic: "Indefinite pronouns", why: "Step 1. Spot the clue: it is an open question: \"Is there ___ I can do?\".\nStep 2. Use the rule: question = any- (anything); some- is also fine when you offer help.\nStep 3. Write: anything / something." },
+      8: { verb: "arrive", answers: ["arrived"], topic: "Tenses", why: "Step 1. Spot the clue: \"By the time\" sets a point in the past.\nStep 2. Use the rule: event after \"by the time\" = Past Simple.\nStep 3. Write: arrive → arrived." },
+      9: { verb: "carry", answers: ["had carried", "'d carried"], topic: "Tenses", why: "Step 1. Spot the clue: she carried the shopping before the repair team arrived.\nStep 2. Use the rule: the earlier past event = Past Perfect = had + V3.\nStep 3. Write: carry → had carried." },
+      10: { verb: "check", answers: ["will check", "'ll check", "are going to check", "'re going to check", "are checking", "'re checking", "will be checking", "'ll be checking"], topic: "Tenses", why: "Step 1. Spot the clue: \"Tomorrow\" is the future.\nStep 2. Use the rule: will + V1 (or be going to + V1).\nStep 3. Write: check → will check." }
     },
     distractors: ["paint", "sell"],
     phraseDistractors: ["a tall tree"]
@@ -33,16 +33,16 @@ window.CLY_S3_PRACTICE = [
       ["", 7, " a big box, Ms Lee walked in and showed us where to put the prizes. ", 8, " by all the work, we sat down for a rest. ", 9, " about Saturday, nobody wanted to go home. I left at six, ", 10, " a poster in each hand."]
     ],
     blanks: {
-      1: { answers: ["so as to"], topic: "So, so that, so as to", why: "Finishing the posters was the aim, and a base verb follows: so as to + V1." },
-      2: { answers: ["so that"], topic: "So, so that, so as to", why: "The aim opens the sentence and a clause follows. Only so that can do this." },
-      3: { answers: ["so"], topic: "So, so that, so as to", why: "Moving the tables was the result of the rain: comma + so + clause." },
-      4: { answers: ["had to", "needed to"], topic: "Must, have to, need to", why: "\"Last year\" is the past, and must has no past form: had to or needed to." },
-      5: { answers: ["don't need to", "needn't", "don't have to", "won't need to", "won't have to"], topic: "Must, have to, need to", why: "The tables are free, so paying isn't necessary: don't need to or don't have to." },
-      6: { answers: ["mustn't"], topic: "Must, have to, need to", why: "A rule that forbids something: mustn't + V1." },
-      7: { verb: "carry", answers: ["Carrying"], topic: "Participles", why: "She did the carrying at the same time as she walked in: V-ing." },
-      8: { verb: "tire", answers: ["Tired"], topic: "Participles", why: "The work tired us, so we received the action: V3. Notice \"by all the work\"." },
-      9: { verb: "excite", answers: ["Excited"], topic: "Participles", why: "Saturday excited us, so we received the action: V3." },
-      10: { verb: "hold", answers: ["holding"], topic: "Participles", why: "I was holding the posters at the same time as I left: V-ing." }
+      1: { answers: ["so as to"], topic: "So, so that, so as to", why: "Step 1. Spot the clue: finishing the posters was the aim, and a bare verb follows.\nStep 2. Use the rule: so as to + V1.\nStep 3. Write: so as to." },
+      2: { answers: ["so that"], topic: "So, so that, so as to", why: "Step 1. Spot the clue: the aim opens the sentence, and a subject + verb follows (everyone could see).\nStep 2. Use the rule: so that + subject + verb.\nStep 3. Write: so that." },
+      3: { answers: ["so"], topic: "So, so that, so as to", why: "Step 1. Spot the clue: moving the tables was the result of the rain.\nStep 2. Use the rule: comma + so + a clause = result.\nStep 3. Write: so." },
+      4: { answers: ["had to", "needed to"], topic: "Must, have to, need to", why: "Step 1. Spot the clue: \"Last year\" is the past, and \"must\" has no past form.\nStep 2. Use the rule: had to / needed to.\nStep 3. Write: had to / needed to." },
+      5: { answers: ["don't need to", "needn't", "don't have to", "won't need to", "won't have to"], topic: "Must, have to, need to", why: "Step 1. Spot the clue: the school lends the tables for free, so paying is not necessary.\nStep 2. Use the rule: not necessary = don't have to / don't need to / needn't + V1.\nStep 3. Write: don't have to / don't need to." },
+      6: { answers: ["mustn't"], topic: "Must, have to, need to", why: "Step 1. Spot the clue: a rule that forbids something.\nStep 2. Use the rule: must not (mustn't) + V1.\nStep 3. Write: mustn't." },
+      7: { verb: "carry", answers: ["Carrying"], topic: "Participles", why: "Step 1. Spot the clue: Ms Lee walked in and carried a big box at the same time.\nStep 2. Use the rule: the subject does the action = present participle = V-ing.\nStep 3. Write: carry → Carrying." },
+      8: { verb: "tire", answers: ["Tired"], topic: "Participles", why: "Step 1. Spot the clue: \"by all the work\": the work tired us.\nStep 2. Use the rule: the action is done to us, or we feel it = past participle = V3.\nStep 3. Write: tire → Tired." },
+      9: { verb: "excite", answers: ["Excited"], topic: "Participles", why: "Step 1. Spot the clue: Saturday excited us, so we feel it.\nStep 2. Use the rule: we feel it = past participle = V3.\nStep 3. Write: excite → Excited." },
+      10: { verb: "hold", answers: ["holding"], topic: "Participles", why: "Step 1. Spot the clue: I left while I was holding a poster in each hand.\nStep 2. Use the rule: the subject does the action = present participle = V-ing.\nStep 3. Write: hold → holding." }
     },
     distractors: ["paint", "sell", "wash"]
   }

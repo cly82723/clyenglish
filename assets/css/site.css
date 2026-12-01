@@ -636,6 +636,8 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
 .verdict.hint::before { --icon: var(--i-hint); color: var(--sky); }
 .verdict > strong:first-child { display: block; font-family: var(--font-display); margin-bottom: 2px; }
 .verdict p { margin: 6px 0 0; }
+/* grammar explanations are written as steps, one per line (a newline in the text starts a new line) */
+.verdict, .marks .more, .marks li, .spot .why { white-space: pre-line; }
 
 /* the score after a check */
 .scoreboard { margin: 28px 0 8px; padding: 18px 0 4px; border-top: 1px solid var(--ink); }
