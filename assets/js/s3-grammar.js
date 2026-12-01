@@ -290,7 +290,13 @@
       var rest = ids.filter(function (n) { return n > id && !done[n]; }).concat(ids.filter(function (n) { return n < id && !done[n]; }));
       if (!rest.length) return;
       var target = boxes[rest[0]].querySelector("input, .choice:not([disabled])");
-      if (target) target.focus();
+      if (target) target.focus({ preventScroll: true });
+    }
+    // under a right answer: a way to the next sentence that is still to do
+    function nextLink(id) {
+      var rest = ids.filter(function (n) { return n > id && !done[n]; });
+      if (!rest.length) return null;
+      return h("p", { class: "next-q" }, h("button", { type: "button", class: "link-btn tap", onclick: function () { CLY.scrollTo(boxes[rest[0]]); } }, "Next sentence"));
     }
     function check(id) {
       if (done[id] || !(typed[id] || "").trim()) return;
@@ -299,14 +305,14 @@
       else tries[id] = (tries[id] || 0) + 1;
       save(); draw(id); drawSummary();
       // a miss redraws the box, so the cursor goes back into it for the next try
-      if (r.ok) focusNext(id); else boxes[id].querySelector("input").focus();
+      if (r.ok) { focusNext(id); CLY.keepInView(boxes[id].querySelector(".verdict")); } else boxes[id].querySelector("input").focus();
     }
     function pick(id, k) {
       if (k === set.items[id].kind) kind[id] = k;
       else (kindWrong[id] = kindWrong[id] || []).push(k);
       save(); draw(id);
       var next = boxes[id].querySelector("input, .choice:not([disabled])");
-      if (next) next.focus();
+      if (next) next.focus({ preventScroll: true });
     }
     var verdict = function (id, state, kids) {
       return h("div", { class: "verdict " + (state === "do" ? "do" : "hint") + (fresh.is("v" + id, state) ? " fresh" : "") }, kids);
@@ -340,9 +346,10 @@
       boxes[id].appendChild(h("div", { class: "rw-row" }, input, done[id] ? null : h("button", { type: "button", class: "btn", onclick: function () { check(id); } }, "Check")));
       if (done[id]) {
         var copied = tries[id] > 1;
-        boxes[id].appendChild(verdict(id, "do", [h("strong", null, copied ? "Done. Try this one again later." : tries[id] ? "Well done, you got there!" : "Correct!"), it.why,
+        boxes[id].appendChild(verdict(id, "do", [h("strong", null, copied ? "Done. Try this one again later." : tries[id] ? "Well done, you got there!" : "Correct!"), CLY.steps(it.why),
           r.reminders.length ? [h("p", { class: "rw-fix-title" }, r.reminders.length > 1 ? "Small things to fix:" : "One thing to fix:"),
-            h("ul", { class: "rw-reminders" }, r.reminders.map(function (n) { return h("li", null, n); }))] : null]));
+            h("ul", { class: "rw-reminders" }, r.reminders.map(function (n) { return h("li", null, n); }))] : null,
+          nextLink(id)]));
       } else if (tries[id]) {
         var model = judge("", marking(id)).model;
         boxes[id].appendChild(verdict(id, "hint" + tries[id], [h("strong", null, "Not quite. Have another go."), it.hint,
@@ -419,8 +426,11 @@
       CLY.clear(answers);
       if (!showing) return;
       answers.appendChild(h("ul", { class: "marks" }, ids.map(function (id) {
-        var b = set.blanks[id];
-        return h("li", { class: W.isRight(b, typed[id]) ? "do" : "avoid" }, h("strong", null, id + ". " + b.answers.join(" / ")), h("span", { class: "more" }, b.why));
+        var b = set.blanks[id], mine = (typed[id] || "").trim(), ok = W.isRight(b, typed[id]);
+        return h("li", { class: ok ? "do" : mine ? "avoid" : "pending" },
+          h("strong", null, id + ". " + b.answers.join(" / ")),
+          mine && !ok ? h("div", { class: "meta" }, "You wrote: " + mine) : !mine ? h("div", { class: "meta" }, "Not filled in") : null,
+          h("details", { class: "step-more" }, h("summary", null, "Show steps"), CLY.steps(b.why)));
       })));
     }
     function drawActions() {

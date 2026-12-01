@@ -22,6 +22,7 @@
   var STREAK_STEPS = [5, 10, 15];   // weeks in a row that change the streak badge
   var TOAST_MS = 5000;
   var TOAST_FADE_MS = 400;
+  var TOAST_PHONE_MS = 3000;
   var KEY = "cly:stickers";
   var NEW_FOR_DAYS = 5;              // the home page's line about badges shows on a student's first four days
   var HINT_KEY = "cly:badges-hint";  // set once the student has followed that line
@@ -337,7 +338,9 @@
     // emptied once it has faded, so its link can't be reached while it is out of sight
     hideTimer = setTimeout(function () { toast.textContent = ""; }, TOAST_FADE_MS);
   }
-  function hideSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(hideToast, TOAST_MS); }
+  function hideSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(hideToast, window.innerWidth <= 760 ? TOAST_PHONE_MS : TOAST_MS); }
+  // a tap on the note puts it away, so it never stays over the words a student is reading
+  toast.addEventListener("click", function (e) { if (!e.target.closest("a")) { clearTimeout(hideTimer); hideToast(); } });
   // it stays for as long as a mouse or the keyboard is on it
   ["mouseenter", "focusin"].forEach(function (type) { toast.addEventListener(type, function () { clearTimeout(hideTimer); }); });
   ["mouseleave", "focusout"].forEach(function (type) { toast.addEventListener(type, function () { if (toast.classList.contains("show")) hideSoon(); }); });
