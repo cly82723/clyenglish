@@ -66,3 +66,13 @@ test("the quiz counts a good round as a practice set through the existing badge 
   const code = read("assets/js/vocab-practice.js");
   assert.ok(code.includes("cly:sets-done:vocab-quiz") && code.includes("cly:set-done"));
 });
+
+test("a card picture is a file that exists, belongs to a word card, and has a plain description", () => {
+  const withPic = decks.flatMap((d) => d.cards.map((c) => [d.kind, c])).filter(([, c]) => c.img);
+  assert.strictEqual(withPic.length, 14, "fourteen pictured words");
+  for (const [kind, c] of withPic) {
+    assert.strictEqual(kind, "word", c.word + ": phrase cards have no picture");
+    assert.ok(fs.existsSync(path.join(root, c.img)), c.word + ": " + c.img + " is missing");
+    assert.ok(c.imgAlt && c.imgAlt.length > 15 && !/\b(image|picture|photo) of\b/i.test(c.imgAlt), c.word + ": describe what it shows");
+  }
+});

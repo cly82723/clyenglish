@@ -104,6 +104,28 @@
     phrase("the vast majority of", "describes a share", "The vast majority of respondents said they would use the service again.", "Report", "The vast majority of", ["The vast majorities of", "The vast major of", "Vast majority of"])
   ];
 
+  // A picture for the words that can be pictured (the others are ideas, so a picture would only guess). It sits on the answer
+  // side of the flashcard, never in the quiz, so it cannot give an answer away. word: [file in images/vocab, what it shows]
+  var PICTURES = {
+    "blockbuster": ["blockbuster", "A cinema audience cheering at a huge screen with an explosion on it"],
+    "cast": ["cast", "Six school actors in costume taking a bow together on a stage"],
+    "supervisor": ["supervisor", "A supervisor in a hard hat holding a clipboard, watching two workers on a line"],
+    "visual effects": ["visual-effects", "A glowing dragon flying over a city on a film monitor, with a camera and a clapperboard"],
+    "virtual": ["virtual", "A student in a virtual reality headset touring a floating museum"],
+    "picturesque": ["picturesque", "A fishing village of stilt houses over calm water, with boats and green hills"],
+    "adorable": ["adorable", "A fluffy puppy sitting with its head tilted"],
+    "chuckle": ["chuckle", "A student on a bench chuckling quietly over a book, hand at their mouth"],
+    "cling": ["cling", "A koala clinging tightly to a tree trunk"],
+    "donate": ["donate", "A student putting clothes and coins into a charity donation box"],
+    "residents": ["residents", "Neighbours chatting outside a Hong Kong housing block"],
+    "viral": ["viral", "A video on a phone spreading out to many phones, with hearts and thumbs-ups"],
+    "soup kitchen": ["soup-kitchen", "Volunteers ladling hot soup for a queue of people"],
+    "lend a hand": ["lend-a-hand", "A student helping an older neighbour carry a box up the stairs"]
+  };
+  [unit1, unit2].forEach(function (list) {
+    list.forEach(function (c) { var p = PICTURES[c.word]; if (p) { c.img = "images/vocab/" + p[0] + ".webp"; c.imgAlt = p[1]; } });
+  });
+
   window.CLY_CARDS = {
     decks: [
       { id: "unit1", title: "Unit 1 · What makes a good film?", kind: "word", cards: unit1 },
