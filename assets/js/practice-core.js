@@ -157,5 +157,31 @@
     return wrap;
   }
 
-  window.CLY = { h: h, s: s, bold: bold, clear: clear, go: go, scrollTo: scrollTo, normalise: normalise, shuffled: shuffled, Checks: Checks, scoreboard: scoreboard, Fresh: Fresh, replay: replay, blank: blank, reduceMotion: reduceMotion };
+  // An explanation written as "Step 1. ... / Step 2. ... / Watch out: ... / Why: ..." becomes numbered blocks, like working in a maths book.
+  // The Why line sits behind a tap. Text with no steps stays plain text.
+  function steps(text) {
+    var lines = String(text).split("\n");
+    if (!/^Step 1\./.test(lines[0])) return text;
+    var box = h("div", { class: "steps" }), why = [];
+    lines.forEach(function (line) {
+      var st = line.match(/^Step (\d)\. (.*)$/), wy = line.match(/^Why: (.*)$/), nt = line.match(/^([A-Z][^:]{2,22}): (.*)$/);
+      if (st) box.appendChild(h("div", { class: "step" }, h("b", null, st[1]), st[2]));
+      else if (wy) why.push(wy[1]);
+      else if (nt) box.appendChild(h("div", { class: "step-note" }, h("span", { class: "step-label" }, nt[1] + ":"), " " + nt[2]));
+      else if (line) box.appendChild(h("div", { class: "step-note" }, line));
+    });
+    if (why.length) box.appendChild(h("details", { class: "step-why" }, h("summary", null, "Why?"), h("p", null, why.join(" "))));
+    return box;
+  }
+
+  // After a right answer, bring the end of its explanation into view, but never push its own top off the screen.
+  function keepInView(el) {
+    if (!el) return;
+    requestAnimationFrame(function () {
+      var r = el.getBoundingClientRect(), by = Math.min(r.bottom - (window.innerHeight - 16), r.top - 72);
+      if (by > 0) window.scrollBy({ top: by, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
+  window.CLY = { steps: steps, keepInView: keepInView, h: h, s: s, bold: bold, clear: clear, go: go, scrollTo: scrollTo, normalise: normalise, shuffled: shuffled, Checks: Checks, scoreboard: scoreboard, Fresh: Fresh, replay: replay, blank: blank, reduceMotion: reduceMotion };
 })();

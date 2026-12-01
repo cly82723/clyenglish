@@ -237,6 +237,13 @@
       if (store) store.set({ answers: answers, wrong: wrong });
       drawQuestion(i); drawProgress(); drawSummary();
     }
+    // under a right answer: a way to the next question that is still to do
+    function nextLink(i) {
+      var next = null;
+      for (var k = i + 1; k < questions.length && next === null; k++) if (!solved(k)) next = k;
+      if (next === null) return null;
+      return h("p", { class: "next-q" }, h("button", { type: "button", class: "link-btn tap", onclick: function () { CLY.scrollTo(boxes[next]); } }, "Next question"));
+    }
     function drawQuestion(i) {
       var q = questions[i], submitted = i in answers, done = solved(i), topic = kit.topicOf(q);
       redraw(boxes[i], function (el) {
@@ -251,13 +258,15 @@
         var note = done ? "do" : submitted ? "hint" + (wrong[i] || []).length : "";
         var isNew = fresh.is("v" + i, note) ? " fresh" : "";
         if (done) el.appendChild(h("div", { class: "verdict do" + isNew },
-          h("strong", null, wrong[i] ? "Well done, you got there!" : "Correct!"), q.explanation,
-          wrong[i] ? h("p", null, reviewLink(topic, kit.where, kit.review)) : null));
+          h("strong", null, wrong[i] ? "Well done, you got there!" : "Correct!"), CLY.steps(q.explanation),
+          wrong[i] ? h("p", null, reviewLink(topic, kit.where, kit.review)) : null,
+          nextLink(i)));
         else if (submitted) el.appendChild(h("div", { class: "verdict hint" + isNew },
           h("strong", null, "Not quite. Have another go."), q.hint || kit.genericHint,
           // the bigger clue sends the student to the matrix to find the answer, without naming it
           (wrong[i] || []).length > 1 ? h("p", null, "Bigger clue: " + kit.bigClue + " ",
             h("button", { type: "button", class: "link-btn", onclick: function () { CLY.go(kit.section); } }, "Open " + kit.where)) : null));
+        if (done && isNew) CLY.keepInView(el.querySelector(".verdict"));
       });
     }
     function drawProgress() {
@@ -399,7 +408,7 @@
         extra: right.length ? h("details", { class: "got-right" }, h("summary", null, "Explanations for the blanks you got right (" + right.length + ")"),
           h("ul", { class: "marks" }, right.map(function (id) {
             var b = blanks[id];
-            return h("li", { class: "do" }, h("strong", null, id + ". " + (inputs[id] || "").trim()), h("span", { class: "meta" }, " (" + b.verb + " → " + (practice ? b.form : b.tense) + ")"), h("span", { class: "more" }, b.why));
+            return h("li", { class: "do" }, h("strong", null, id + ". " + (inputs[id] || "").trim()), h("span", { class: "meta" }, " (" + b.verb + " → " + (practice ? b.form : b.tense) + ")"), h("div", { class: "more" }, CLY.steps(b.why)));
           }))) : null
       }));
     }
@@ -751,7 +760,7 @@
               var e = lines[i].error;
               return h("li", { class: "do" }, h("strong", null, "Line " + (i + 1) + ". "),
                 e ? [e.type === "replace" ? [h("s", null, lines[i].words[e.at]), " → ", h("strong", null, answers[i].word)] : e.type === "insert" ? ["add ", h("strong", null, answers[i].word)] : ["delete ", h("s", null, lines[i].words[e.at])],
-                  h("span", { class: "meta" }, " · " + e.focus), h("span", { class: "more" }, e.why)] : "No mistake in this line.");
+                  h("span", { class: "meta" }, " · " + e.focus), h("div", { class: "more" }, CLY.steps(e.why))] : "No mistake in this line.");
             }))) : null
         ]
       }));
@@ -978,7 +987,7 @@
     }
     function praise(key, why) {
       if (!(checked && marks[key])) return null;
-      return h("div", { class: "verdict do" + noteClass(key, "do") }, h("strong", null, tries[key] ? "Well done, you got there!" : "Correct!"), h("span", { class: "meta" }, "(" + conditionalOf(key) + ") "), why);
+      return h("div", { class: "verdict do" + noteClass(key, "do") }, h("strong", null, tries[key] ? "Well done, you got there!" : "Correct!"), h("span", { class: "meta" }, "(" + conditionalOf(key) + ") "), CLY.steps(why));
     }
     function drawCount() {
       var answered = matchKeys.filter(function (k) { return k in picks; }).length +

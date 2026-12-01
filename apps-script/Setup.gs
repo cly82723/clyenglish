@@ -5,6 +5,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu("CLY League")
     .addItem("Show league table", "showLeagueTable")
     .addItem("Show attempts week by week", "showWeeklyAttempts")
+    .addItem("Show weekly reading", "showReading")
     .addItem("Set up tabs and yearly data deletion", "setup")
     .addSeparator()
     .addItem("Delete all student data now", "confirmWipe")
@@ -14,7 +15,9 @@ function onOpen() {
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   ss.setSpreadsheetTimeZone("Asia/Hong_Kong");
-  Object.keys(TABS).forEach(sheet);
+  // The Reading sets tab is made only in the sheet that holds the sets (Reading.gs: readingBook).
+  var sharedSets = typeof PropertiesService !== "undefined" && PropertiesService.getScriptProperties().getProperty("READING_SHEET_ID");
+  Object.keys(TABS).forEach(function (name) { if (!(name === "Reading sets" && sharedSets)) sheet(name); });
   if (readRows("Season").length === 0) {
     appendRow("Season", { Setting: "Season start", Value: "", Notes: "Type the first day of the league, e.g. 2026-11-02. Week 1 is a cloze." });
     appendRow("Season", { Setting: "Season end", Value: "", Notes: "Type the last day. Standings freeze after this date." });
@@ -35,7 +38,7 @@ function scheduleYearlyWipe() {
 }
 
 function wipeSeasonData() {
-  ["Students", "Attempts", "League", "Sessions"].forEach(function (name) {
+  ["Students", "Attempts", "League", "Sessions", "Reading", "Reading view"].forEach(function (name) {
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
     if (sh && sh.getLastRow() > 1) sh.deleteRows(2, sh.getLastRow() - 1);
   });
@@ -44,7 +47,7 @@ function wipeSeasonData() {
 
 function confirmWipe() {
   var ui = SpreadsheetApp.getUi();
-  var ok = ui.alert("Delete all student data?", "This removes the class list, every attempt, the league table and all sign-ins. Challenges and season dates are kept.", ui.ButtonSet.YES_NO);
+  var ok = ui.alert("Delete all student data?", "This removes the class list, every attempt and reading result, the league table and all sign-ins. Challenges, reading sets and season dates are kept.", ui.ButtonSet.YES_NO);
   if (ok === ui.Button.YES) wipeSeasonData();
 }
 
