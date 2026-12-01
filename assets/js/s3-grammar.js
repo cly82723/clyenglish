@@ -465,6 +465,7 @@
       }));
     }));
 
+    var pic = CLY.scene(set); if (pic) root.appendChild(pic);
     root.appendChild(h("p", { class: "tagline" }, root.closest(".set-panel") ? set.textType : set.textType + ": " + set.title));
     root.appendChild(h("p", null, "Fill in every blank using the word box. Tapping a word only crosses it off: type your answer in the blank."));
     root.appendChild(W.examples({ commas: blanks.some(function (b) { return b.commas; }), choose: blanks.some(function (b) { return !b.verb; }) }));

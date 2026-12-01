@@ -658,6 +658,9 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
 .verdict .steps, .verdict .next-q { margin-left: -26px; }
 @media (max-width: 480px) { .verdict { padding-left: 42px; } .verdict .steps, .verdict .next-q { margin-left: -26px; } }
 
+/* a picture above a passage: what the text is about, before the first blank */
+.scene-pic { display: block; width: 100%; max-width: 600px; height: auto; aspect-ratio: 3 / 2; margin: 0 0 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--chest); }
+
 /* the score after a check */
 .scoreboard { margin: 28px 0 8px; padding: 18px 0 4px; border-top: 1px solid var(--ink); }
 .scoreboard .score { font: 700 var(--step-2)/1.15 var(--font-display); margin: 0 0 6px; font-variant-numeric: tabular-nums; }

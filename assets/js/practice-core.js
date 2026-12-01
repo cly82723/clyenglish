@@ -183,5 +183,11 @@
     });
   }
 
-  window.CLY = { steps: steps, keepInView: keepInView, h: h, s: s, bold: bold, clear: clear, go: go, scrollTo: scrollTo, normalise: normalise, shuffled: shuffled, Checks: Checks, scoreboard: scoreboard, Fresh: Fresh, replay: replay, blank: blank, reduceMotion: reduceMotion };
+  // The picture above a passage, when it has one: what the text is about, before the first blank. It only sets the scene.
+  function scene(p) {
+    if (!p || !p.scene) return null;
+    return h("img", { class: "scene-pic", src: p.scene, alt: p.sceneAlt || "", width: "600", height: "404", loading: "lazy" });
+  }
+
+  window.CLY = { scene: scene, steps: steps, keepInView: keepInView, h: h, s: s, bold: bold, clear: clear, go: go, scrollTo: scrollTo, normalise: normalise, shuffled: shuffled, Checks: Checks, scoreboard: scoreboard, Fresh: Fresh, replay: replay, blank: blank, reduceMotion: reduceMotion };
 })();
