@@ -431,6 +431,8 @@ a.q-type { display: inline-block; padding: 11px 0; margin: -11px 0; }
 }
 .fc-front { display: grid; align-content: center; justify-items: center; text-align: center; gap: 6px; }
 .fc-back { transform: rotateY(180deg); }
+/* a picture for a word that can be pictured: it sits beside the meaning, so the card stays about as tall as the others */
+.fc-pic { float: right; width: 96px; height: 96px; margin: 0 0 8px 14px; border: 1px solid var(--edge); border-radius: 12px; object-fit: cover; background: var(--chest); }
 .fc-word { margin: 0; font: 800 var(--step-3)/1.15 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .fc-pos { margin: 0; font: 600 1rem/1.3 var(--font-display); color: var(--ink-soft); }
 .fc-hint { margin: 14px 0 0; font: 600 0.875rem/1.3 var(--font-display); color: var(--sky); }
