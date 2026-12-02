@@ -22,3 +22,17 @@ test("each cloze, proofreading and S.3 practice passage has its own picture, wit
     seen.add(p.scene);
   });
 });
+
+test("each S.3 consolidation text has a picture, and a text used twice keeps the same one", () => {
+  const w = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, "assets/js/data/s3-consolidation-data.js"), "utf8"), { window: w });
+  const sets = Object.values(w.CLY_S3_CONSOLIDATION).flatMap((v) => (Array.isArray(v) ? v : [v]));
+  const byTitle = new Map();
+  sets.forEach((s) => {
+    assert.ok(s.scene && fs.existsSync(path.join(root, s.scene)), s.title + ": picture file is missing");
+    assert.ok(s.sceneAlt && s.sceneAlt.length > 25, s.title + ": describe what it shows");
+    if (byTitle.has(s.title)) assert.strictEqual(byTitle.get(s.title), s.scene, s.title + ": same text, same picture");
+    byTitle.set(s.title, s.scene);
+  });
+  assert.strictEqual(new Set(byTitle.values()).size, byTitle.size, "different texts never share a picture");
+});

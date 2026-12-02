@@ -379,6 +379,7 @@
       }));
     });
     // inside a set switcher the title is already shown above the squares
+    var pic = CLY.scene(set); if (pic) root.appendChild(pic);
     root.appendChild(h("p", { class: "tagline" }, root.closest(".set-panel") ? set.textType : set.textType + ": " + set.title));
     root.appendChild(h("p", null, set.task));
     // when it was said and when it is reported decide what changes, so the situation gets its own box

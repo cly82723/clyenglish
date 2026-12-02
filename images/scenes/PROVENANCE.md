@@ -30,3 +30,27 @@ Two were redone: the lift scene had a red cross (red is kept for marking wrong a
 | school-fair.webp | Getting Ready for the School Fair (S.3) | 4d6ebbc2-e322-4d7e-85a2-d6fa0b0cc448 |
 
 Each passage's `scene` and `sceneAlt` (a plain description) are in its data file under `assets/js/data/`.
+
+## S.3 consolidation texts (2026-12-02)
+
+Sixteen more pictures in the same style (3:2, 600px WebP), one for each S.3 consolidation text; a text used twice
+(the robot diary and Grandma's phone) shares its picture.
+
+| File | Text | Job id |
+|---|---|---|
+| film-festival.webp | Our first film festival | e4adb499-2040-4820-a9c9-aeada63841f9 |
+| charity-sale.webp | Our charity sale | 5cec6724-5a9c-4e9d-99cc-bccf6013a2db |
+| hike-peak.webp | The hike to Sharp Peak | 397baac3-48e7-43df-945a-c0238ab22f8e |
+| robot-team.webp | Team Spark's robot diary | e54006d9-e486-4748-983d-a54e5022009f |
+| grandma-phone.webp | Grandma's first smartphone | a559bcb5-8ba2-4175-b256-a0a36c3e40ab |
+| beach-cleanup.webp | The girl who cleans the beach | 8f29440f-7c86-44d9-aea1-37adf4802c7a |
+| tai-o-day.webp | A day in Tai O | def56482-7ac7-416b-88db-669b8de020ba |
+| typhoon-night.webp | The night of the typhoon | 5fd9f74b-61e0-4c32-9346-c3ede98e1d9c |
+| open-day.webp | Open day interviews | 5a02d6d4-e652-4c7a-b9f9-0ec1bfc8c022 |
+| class-camp.webp | Class camp notes | a86dac76-216a-42ad-99cd-5f5c7f7ccaf2 |
+| parents-evening.webp | Parents' evening | 5546dc25-5a8f-49a3-a90e-bd9b76a6874a |
+| marine-biologist.webp | Questions for a marine biologist | c3870ac4-6ae8-4fed-a1ae-b264b9bfb650 |
+| footballer.webp | Meeting a footballer | f0b73abe-905a-4c51-a883-c2d28096e656 |
+| drama-teacher.webp | The new drama teacher | b79f7d7f-4d26-47da-9d9d-05376aef76ee |
+| ngong-ping-bus.webp | The bus to Ngong Ping | e29ca702-faed-46e1-b1f5-3205842c8341 |
+| school-gate.webp | Sports day at the school gate | 5ac14f17-e6d7-4779-8b34-546f60448cdf |
