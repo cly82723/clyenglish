@@ -41,8 +41,9 @@ test("nothing on the S.3 page teaches or tests 'unless'", () => {
     assert.ok(!/\bunless\b/i.test(fs.readFileSync(path.join(root, f), "utf8")), f));
 });
 
-test("every lesson diagram exists in s3-grammar.js", () => {
-  const code = fs.readFileSync(path.join(root, "assets/js/s3-grammar.js"), "utf8");
+test("every lesson diagram exists", () => {
+  const code = ["s3-grammar", "report-steps"].map(n => fs.readFileSync(path.join(root, "assets/js/" + n + ".js"), "utf8")).join(String.fromCharCode(10));
+  ["statements", "questions"].forEach(kind => assert.ok(fs.readFileSync(path.join(root, "s3-reported-" + kind + ".html"), "utf8").includes("assets/js/report-steps.js"), kind + " loads the step diagram"));
   const visuals = code.slice(code.indexOf("window.CLY_S3_VISUALS"));
   const used = Object.values(S3.lessons).map(l => l.visual).concat([...html.matchAll(/data-grammar="s3visual" data-set="([^"]+)"/g)].map(m => m[1]));
   used.forEach(v => assert.ok(v && visuals.includes('"' + v + '"'), "missing diagram: " + v));
