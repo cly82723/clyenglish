@@ -67,7 +67,9 @@
       // Signing out works even when the league can't be reached: the device simply forgets the sign-in.
       if (action === "signOut") return call(action).catch(function () { keepToken(null); return { signedOut: true }; });
       return call(action, extra);
-    }
+    },
+    // the marking rules, for "Try the ones you missed" after a week closes
+    rules: function () { return loadRules(); }
   };
 
   // ---------- Test mode: a stand-in league in the browser ----------
@@ -86,8 +88,8 @@
       if (!r.ok) throw new Error(r.status);
       return r.text();
     }).then(function (src) {
-      return new Function(src + "\nreturn { mark: mark, publicChallenge: publicChallenge, rankWeek: rankWeek, timeTaken: timeTaken, weekId: weekId, weekEndMs: weekEndMs, visibleRows: visibleRows, streak: streak, gapAbove: gapAbove, classTable: classTable };")();
-    }).catch(function () { throw { message: "Test mode couldn't load the marking rules. Open the page from the website or a local server, not as a file." }; });
+      return new Function(src + "\nreturn { mark: mark, publicChallenge: publicChallenge, rankWeek: rankWeek, timeTaken: timeTaken, weekId: weekId, weekEndMs: weekEndMs, visibleRows: visibleRows, streak: streak, gapAbove: gapAbove };")();
+    }).catch(function () { throw { message: "The marking rules couldn't be loaded. Check your connection and try again." }; });
   }
 
   var TEST_CODE = "123456";
@@ -97,10 +99,6 @@
   var YEAR = S.form.slice(2);
   var OTHERS = [{ key: YEAR + "A-3", score: 13, timeMs: 512000 }, { key: YEAR + "D-18", score: 11, timeMs: 655000 }, { key: YEAR + "B-7", score: 11, timeMs: 690000 }];
   var ME = { key: YEAR + "C-12", cls: YEAR + "C", number: 12, email: "student@kings.edu.hk" };
-  // the classes in test mode: the students above, plus some who haven't taken part
-  var TEST_STUDENTS = OTHERS.map(function (o) { return o.key; }).concat([ME.key, YEAR + "A-5", YEAR + "B-2", YEAR + "C-4", YEAR + "C-20", YEAR + "D-9", YEAR + "E-1"])
-    .map(function (key) { return { key: key, cls: key.split("-")[0] }; });
-
   function testLeague(rules) {
     var samples = {
       cloze: Object.assign({ format: "cloze" }, window.CLY_TEST_CLOZE || window.CLY_TENSE_CLOZE[0]),
@@ -191,9 +189,9 @@
         finishIfExpired();
         var all = ranked();
         var shown = { id: week(), entrants: all.length, rows: rules.visibleRows(all, ME.key).map(boardRow),
-          gap: rules.gapAbove(all, ME.key), classes: rules.classTable(TEST_STUDENTS, all) };
-        var none = { id: week(), entrants: 0, rows: [], gap: null, classes: [] };
-        return Object.assign(st.closed ? { thisWeek: none, lastWeek: shown } : { thisWeek: shown, lastWeek: none }, { yourClass: ME.cls });
+          gap: rules.gapAbove(all, ME.key) };
+        var none = { id: week(), entrants: 0, rows: [], gap: null };
+        return st.closed ? { thisWeek: none, lastWeek: shown } : { thisWeek: shown, lastWeek: none };
       },
       league: function () {
         if (!st.closed) return { weeks: 0, entrants: 0, rows: [] };
@@ -211,6 +209,7 @@
 
     return {
       signedIn: function () { return signedIn; },
+      rules: function () { return Promise.resolve(rules); },
       call: function (action, extra) {
         return new Promise(function (resolve, reject) {
           // A short pause, like a real round trip, so loading states show up in testing.

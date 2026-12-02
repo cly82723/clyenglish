@@ -40,7 +40,7 @@ A personal, single-voice guide (CLY) rather than a generic past-paper dump: orig
 ## Brand Commitments
 
 - Name: CLY English.
-- Logo: the fox mark in `images/brand/` (since 2026-10-27): `cly-mark-152.png` in the header, `cly-mark-320.png` on the home page, and the fox head alone as the favicon (`cly-icon-16.png`, `cly-icon-32.png`). It has no drawn ring; the site's white disc frames it. The site must use it. The old ringed logo (`images/image_1792159441498114.png`) is retired. Since 2026-10-24 the user chose a lively "picnic day" palette (sky blue, leaf green, mint, navy) over the logo's copper; the logo's fox orange stays as the one warm accent.
+- Logo: the fox mark in `images/brand/` (since 2026-10-27; redrawn 2026-12-02 so the fox wears glasses and its tails form a Y): `cly-mark-152.png` in the header, `cly-mark-320.png` on the home page, and the fox head alone as the favicon (`cly-icon-16.png`, `cly-icon-32.png`). It has no drawn ring; the site's white disc frames it. The site must use it. The old ringed logo (`images/image_1792159441498114.png`) is retired. Since 2026-10-24 the user chose a lively "picnic day" palette (sky blue, leaf green, mint, navy) over the logo's copper; the logo's fox orange stays as the one warm accent.
 - Tone: professional, encouraging toward learners of every level.
 
 ## Evidence on Hand

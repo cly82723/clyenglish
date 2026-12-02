@@ -205,6 +205,16 @@
       h("ul", { class: "how-to-list" }, names.map(function (name) { return h("li", null, name); }))) : null;
   }
 
+  // This week's score against the student's best from earlier weeks. Only they see it.
+  function bestNote(history, week, score) {
+    var earlier = (history || []).filter(function (r) { return r.week !== week; }).map(function (r) { return r.score; });
+    if (!earlier.length) return "This is your first score. Try to beat it next week.";
+    var best = Math.max.apply(null, earlier), was = best + " / 15";
+    if (score > best) return "Your best yet! Your best before this was " + was + ".";
+    if (score === best) return "That equals your best so far, " + was + ".";
+    return "Your best so far is " + was + ". " + plural(best - score, "more mark") + " would have matched it.";
+  }
+
   function thisWeek(me) {
     var w = me.week, a = me.attempt, s = me.season;
     var box = h("section", { class: "this-week", "aria-labelledby": "this-week" },
@@ -221,6 +231,7 @@
       box.appendChild(h("p", null, "This week's challenge isn't ready yet. Please check back soon."));
     } else if (a.status === "done") {
       box.appendChild(h("p", { class: "result-line" }, "Your score: ", h("strong", null, a.score + " / 15"), " in " + duration(a.timeSec) + "."));
+      if (!a.away) box.appendChild(h("p", { class: "best-note" }, bestNote(me.history, w.id, a.score)));
       box.appendChild(h("p", { class: "meta" }, "Answers and explanations appear after the week closes on Sunday night."));
     } else if (a.status === "open") {
       box.appendChild(h("p", null, "You've started. ", h("strong", null, minutes(a.remainingMs) + " left"), " on your clock."));
@@ -427,9 +438,6 @@
     out.push(d.thisWeek.rows.length ? [board(d.thisWeek.rows, "This week's board"), gapNote(d.thisWeek.gap), tookPart(d.thisWeek.entrants)] : h("p", null, "Nobody has finished this week's challenge yet. Be the first!"));
     if (d.lastWeek.rows.length) out.push(h("h3", null, "Final board · " + weekName(d.lastWeek.id)), winnerClip(), board(d.lastWeek.rows, "Final board for " + weekName(d.lastWeek.id)), gapNote(d.lastWeek.gap), tookPart(d.lastWeek.entrants));
     out.push(h("p", { class: "meta" }, "Best score first. Same score? The faster time wins. Points: 5 for 1st, 4 for 2nd, 3 for 3rd, 2 for 4th, 1 for 5th. You see the top five and your own score; nobody else sees yours."));
-    // the classes this week while it runs, or last week's final order before anyone has finished this week
-    var week = d.thisWeek.classes && d.thisWeek.classes.length ? d.thisWeek : d.lastWeek;
-    if (week.classes && week.classes.length) out.push(classTable(week, d.yourClass));
     return h("div", null, out);
   }
 
@@ -440,20 +448,6 @@
       ? plural(gap.marks, "mark") + " behind " + ordinal(gap.place) + " place."
       : "Same score as " + ordinal(gap.place) + " place, but " + plural(gap.seconds, "second") + " slower.";
     return h("p", { class: "gap-note" }, h("strong", null, text), " That's your target.");
-  }
-
-  // Classes by the average score of the students who took part. A class where nobody has taken part has no average yet.
-  function classTable(week, mine) {
-    return h("div", { class: "class-table" },
-      h("h3", null, "Classes · " + weekName(week.id)),
-      table("Classes by average score", ["Place", "Class", "Took part", "Average"], week.classes.map(function (c) {
-        var r = { you: c.cls === mine };
-        return h("tr", { class: r.you ? "you" : null },
-          h("td", null, c.average === null ? "–" : ordinal(c.place)), h("td", null, you(r, c.cls)),
-          h("td", null, c.took + " of " + c.size),
-          h("td", null, c.average === null ? h("span", { class: "meta" }, "No one yet") : h("strong", null, c.average + " / 15")));
-      })),
-      h("p", { class: "meta" }, "The average is of the students who took part. Level on average, the class with more taking part goes first."));
   }
 
   function leagueTable(d) {
@@ -664,6 +658,7 @@
         timeUp ? h("p", { class: "time-up" }, "Time ran out, so your answers were handed in for you.") : null,
         h("p", { class: "big-score", "aria-label": r.score + " out of " + r.outOf }, score, h("span", { "aria-hidden": "true" }, " / " + r.outOf)),
         h("p", { class: "result-line" }, cheer(r.score)),
+        mine ? h("p", { class: "best-note" }, bestNote(mine.history, mine.week, r.score)) : null,
         h("p", null, "Time taken: " + duration(r.timeSec) + "."),
         h("p", { class: "meta" }, "Answers come out on Monday. Please don't share yours before then, so it's fair for everyone."),
         nextStep((paperFormat === "cloze" && S.clozePracticeNote) || S.practiceNote, paperFormat),
@@ -703,6 +698,7 @@
           h("h2", null, "Answers · " + weekName(week)),
           h("p", { class: "tagline" }, FORMAT[d.challenge.format] + " · " + d.challenge.title),
           h("p", { class: "result-line" }, "You scored ", h("strong", null, score + " / " + total), "."),
+          score < total ? h("div", { class: "actions" }, h("button", { type: "button", class: "btn", onclick: function () { retry(week, d.challenge, right); } }, tryLabel(total - score))) : null,
           P.review(d.challenge, d.answers, right),
           nextStep(reviewAdvice(P.missedTopics(d.challenge, right), score === total, d.challenge.format), d.challenge.format)));
         window.scrollTo(0, 0);
@@ -713,6 +709,72 @@
         listen(marked, "pointerdown", function () { marked.classList.remove("marking"); });
       });
     }, function (err) { problem(err, function () { home("mine"); }); });
+  }
+
+  // ---------- Try the ones you missed ----------
+
+  var tryLabel = function (n) { return n === 1 ? "Try the one you missed" : "Try the " + n + " you missed"; };
+
+  // The same challenge cut down to what was marked wrong. In a cloze the other blanks are filled in, and paragraphs
+  // with nothing left to do are dropped. In proofreading only the missed lines stay.
+  function missedOnly(ch, right) {
+    var title = ch.title + " (again)";
+    if (ch.format === "cloze") {
+      var blanks = {};
+      Object.keys(ch.blanks).forEach(function (id) { if (!right[id]) blanks[id] = ch.blanks[id]; });
+      var paragraphs = ch.paragraphs.filter(function (parts) { return parts.some(function (p) { return blanks[p]; }); })
+        .map(function (parts) {
+          return parts.map(function (p) { return typeof p !== "number" || blanks[p] ? p : ch.blanks[p].answers[0]; });
+        });
+      return Object.assign({}, ch, { title: title, blanks: blanks, paragraphs: paragraphs });
+    }
+    var lines = [], alsoRight = {};
+    ch.lines.forEach(function (l, i) {
+      if (right[i]) return;
+      if (ch.alsoRight && ch.alsoRight[i]) alsoRight[lines.length] = ch.alsoRight[i];
+      lines.push(l);
+    });
+    return Object.assign({}, ch, { title: title, lines: lines, alsoRight: alsoRight });
+  }
+
+  // No clock, nothing saved and nothing sent: it is practice, marked with the league's own rules.
+  function retry(week, full, right, wholeWeek) {
+    var back = function () { review(week); };
+    loading();
+    league.rules().then(function (rules) {
+      var ch = missedOnly(full, right), shown = rules.publicChallenge(ch), answers = {};
+      // the word box keeps the whole week's words, so cutting the paper down doesn't give the answers away
+      if (ch.format === "cloze") {
+        var all = rules.publicChallenge(wholeWeek || full);
+        shown.bank = all.bank;
+        if (all.phrases) shown.phrases = all.phrases;
+      }
+      view(function (el) {
+        var sheet = P.sheet(shown, answers, function () {});
+        var spot = h("div", { "aria-live": "polite" });
+        var paper = h("div", null, sheet.el, h("div", { class: "actions" }, h("button", { type: "button", class: "btn", onclick: check }, "Check")));
+        function check() {
+          var marked = rules.mark(ch, answers), total = Object.keys(marked.right).length;
+          var line = h("p", { class: "result-line", tabindex: "-1" }, marked.score === total
+            ? "All fixed: " + marked.score + " of " + total + "."
+            : "You fixed " + marked.score + " of " + total + ".");
+          paper.hidden = true;
+          spot.appendChild(line);
+          spot.appendChild(P.review(ch, answers, marked.right));
+          spot.appendChild(h("div", { class: "actions" },
+            marked.score < total ? h("button", { type: "button", class: "btn", onclick: function () { retry(week, ch, marked.right, wholeWeek || full); } }, tryLabel(total - marked.score)) : null,
+            h("button", { type: "button", class: "btn-quiet", onclick: back }, "Back to the answers")));
+          line.focus({ preventScroll: true });
+          line.scrollIntoView({ block: "center" });
+        }
+        el.appendChild(h("p", null, h("button", { type: "button", class: "link-btn", onclick: back }, "← Back to the answers")));
+        el.appendChild(h("section", { class: "review-sheet" },
+          h("h2", null, "The ones you missed"),
+          h("p", { class: "tagline" }, "No clock. This doesn't change your score or your points."),
+          paper, spot));
+        window.scrollTo(0, 0);
+      });
+    }, function (err) { problem(err, back); });
   }
 
   // ---------- Test mode ----------
