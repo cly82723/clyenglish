@@ -235,7 +235,7 @@
       answers[i] = j;
       if (j !== questions[i].answer) (wrong[i] = wrong[i] || []).push(j);
       if (store) store.set({ answers: answers, wrong: wrong });
-      drawQuestion(i); drawProgress(); drawSummary();
+      drawQuestion(i); drawProgress(); drawSummary(); CLY.hop(summary);
     }
     // under a right answer: a way to the next question that is still to do
     function nextLink(i) {
@@ -376,7 +376,7 @@
       ids.forEach(function (id) { fields[id].mark(checks.marks[id]); });
       checkBtn.textContent = "Check again";
       drawResults();
-      CLY.scrollTo(results);
+      CLY.scrollTo(results); CLY.hop(results);
     } }, "Check answers");
 
     function biggerClue(b) {
@@ -769,7 +769,7 @@
 
     var checkBtn = h("button", { type: "button", class: "btn", onclick: function () {
       editing = null; checks.check(); checkBtn.textContent = "Check again";
-      drawLines(); drawResults(); CLY.scrollTo(results);
+      drawLines(); drawResults(); CLY.scrollTo(results); CLY.hop(results);
     } }, "Check answers");
     function reset() {
       answers = {}; editing = null; draft = ""; checks.reset(); fresh = new CLY.Fresh(); checkBtn.textContent = "Check answers";
@@ -1076,7 +1076,7 @@
         var ok = isRight(k); marks[k] = ok; tries[k] = (tries[k] || 0) + (ok ? 0 : 1);
       });
       checked = true; checkBtn.textContent = "Check again";
-      drawAll(); CLY.scrollTo(results);
+      drawAll(); CLY.scrollTo(results); CLY.hop(results);
     }
     function reset() {
       picks = {}; inputs = {}; marks = {}; tries = {}; checked = false; fresh = new CLY.Fresh(); checkBtn.textContent = "Check answers";

@@ -189,5 +189,18 @@
     return h("img", { class: "scene-pic", src: p.scene, alt: p.sceneAlt || "", width: "600", height: "404", loading: "lazy" });
   }
 
-  window.CLY = { scene: scene, steps: steps, keepInView: keepInView, h: h, s: s, bold: bold, clear: clear, go: go, scrollTo: scrollTo, normalise: normalise, shuffled: shuffled, Checks: Checks, scoreboard: scoreboard, Fresh: Fresh, replay: replay, blank: blank, reduceMotion: reduceMotion };
+  // A set has just been finished: the fox on its score hops once, when the score comes into view. Call it only from a
+  // student's own action, so that opening a set finished earlier stays still.
+  function hop(box) {
+    var sb = box && box.querySelector(".scoreboard.done");
+    if (!sb) return;
+    if (!window.IntersectionObserver) { sb.classList.add("hop"); return; }
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      sb.classList.add("hop"); seen.disconnect();
+    }, { threshold: 0.6 });
+    seen.observe(sb);
+  }
+
+  window.CLY = { hop: hop, scene: scene, steps: steps, keepInView: keepInView, h: h, s: s, bold: bold, clear: clear, go: go, scrollTo: scrollTo, normalise: normalise, shuffled: shuffled, Checks: Checks, scoreboard: scoreboard, Fresh: Fresh, replay: replay, blank: blank, reduceMotion: reduceMotion };
 })();
