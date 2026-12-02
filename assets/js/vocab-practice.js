@@ -74,8 +74,8 @@
 
       function back(card) {
         var rows = [];
+        if (card.img) rows.push(h("img", { class: "fc-pic", src: card.img, alt: card.imgAlt, width: "96", height: "96", loading: "lazy" }));
         if (deck.kind === "word") {
-          if (card.img) rows.push(h("img", { class: "fc-pic", src: card.img, alt: card.imgAlt, width: "96", height: "96", loading: "lazy" }));
           rows.push(h("p", { class: "fc-meaning" }, card.meaning));
           if (card.family.length) rows.push(h("p", { class: "fc-line" }, h("b", null, "Word family: "), card.family.map(function (f) { return f.form + " (" + f.pos + ")"; }).join(", ")));
           rows.push(h("p", { class: "fc-line" }, h("b", null, "Goes with: "), card.collocation));

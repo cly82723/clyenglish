@@ -104,8 +104,8 @@
     phrase("the vast majority of", "describes a share", "The vast majority of respondents said they would use the service again.", "Report", "The vast majority of", ["The vast majorities of", "The vast major of", "Vast majority of"])
   ];
 
-  // A picture for the words that can be pictured (the others are ideas, so a picture would only guess). It sits on the answer
-  // side of the flashcard, never in the quiz, so it cannot give an answer away. word: [file in images/vocab, what it shows]
+  // A picture for every card: the thing itself where there is one, otherwise the scene in its example sentence. It sits on the
+  // answer side of the flashcard, never in the quiz, so it cannot give an answer away. word: [file in images/vocab, what it shows]
   var PICTURES = {
     "blockbuster": ["blockbuster", "A cinema audience cheering at a huge screen with an explosion on it"],
     "cast": ["cast", "Six school actors in costume taking a bow together on a stage"],
@@ -120,9 +120,71 @@
     "residents": ["residents", "Neighbours chatting outside a Hong Kong housing block"],
     "viral": ["viral", "A video on a phone spreading out to many phones, with hearts and thumbs-ups"],
     "soup kitchen": ["soup-kitchen", "Volunteers ladling hot soup for a queue of people"],
-    "lend a hand": ["lend-a-hand", "A student helping an older neighbour carry a box up the stairs"]
+    "lend a hand": ["lend-a-hand", "A student helping an older neighbour carry a box up the stairs"],
+    "acquire": ["acquire", "A student learning to plant a young tree from an older gardener"],
+    "conspicuous": ["conspicuous", "One orange umbrella standing out in a crowd of grey umbrellas"],
+    "contrast": ["contrast", "A student slumped on a sofa with a phone, then the same student playing basketball"],
+    "cutting-edge": ["cutting-edge", "Visitors amazed by a glowing hologram of a dinosaur"],
+    "embrace": ["embrace", "An older teacher happily trying a new tablet while students show how"],
+    "employ": ["employ", "A manager shaking hands with a new young worker while staff clap"],
+    "make-believe": ["make-believe", "Children playing pirates in a cardboard box ship"],
+    "norm": ["norm", "An apartment block where people in every window work on laptops at home"],
+    "utilize": ["utilize", "Students studying quietly in a spare classroom made into a study room"],
+    "decode": ["decode", "A student using a magnifying glass on a letter, with a puzzle piece in mind"],
+    "engaging": ["engaging", "A speaker on stage with an audience leaning forward to listen"],
+    "entangled": ["entangled", "A worried teenager tangled in strings of chat bubbles from a phone"],
+    "impressive": ["impressive", "Students proudly showing neat stacks of sorted recycling and a trophy"],
+    "light-hearted": ["light-hearted", "Students laughing while filming a silly video in party hats"],
+    "predictable": ["predictable", "A viewer yawning because the film shows just what they expected"],
+    "thought-provoking": ["thought-provoking", "Visitors thinking hard in front of a fish made of plastic waste"],
+    "unconventional": ["unconventional", "A teacher using puppets to teach a class sitting on the grass"],
+    "essential": ["essential", "Four students carrying a model bridge, each holding a part"],
+    "hit a home run": ["hit-a-home-run", "A packed youth centre cheering over laptops"],
+    "improvise": ["improvise", "A teacher drawing on a whiteboard beside a broken projector"],
+    "sponsored": ["sponsored", "Runners in a charity race while a banker hands out water outside a bank"],
+    "underestimate": ["underestimate", "A student falling asleep over an exam paper, dreaming of night"],
+    "constructive": ["constructive", "A student kindly showing a classmate how to improve a drawing"],
+    "compassion": ["compassion", "A volunteer kneeling to hold an elderly person's hands"],
+    "excess": ["excess", "Restaurant staff packing many extra trays of food to give away"],
+    "expenditure": ["expenditure", "A parent counting coins beside a very long shopping receipt"],
+    "impoverished": ["impoverished", "A family sharing a small simple meal of rice in a bare room"],
+    "inevitable": ["inevitable", "A very long queue of students at a single ticket machine"],
+    "reliant": ["reliant", "A neighbour bringing groceries to an elderly person at the door"],
+    "turn to": ["turn-to", "A teenager telling a worry to a friend on the stairs"],
+    "vocational": ["vocational", "Students learning to cook and to repair a car in a workshop"],
+    "a growing number of": ["a-growing-number-of", "Students using tablets after class, with more arriving"],
+    "there is growing evidence that": ["there-is-growing-evidence-that", "A researcher beside a tall pile of folders while a student stretches"],
+    "with regard to": ["with-regard-to", "Two students sharing one bag of sports equipment beside a piggy bank"],
+    "as a result of": ["as-a-result-of", "Students with clean plates beside a nearly empty food waste bin"],
+    "to a large extent": ["to-a-large-extent", "Students running a stall beside a mostly ticked checklist"],
+    "a significant proportion of": ["a-significant-proportion-of", "A line of teenagers, most of them yawning"],
+    "play a key role in": ["play-a-key-role-in", "A teacher handing a golden key to a proud student"],
+    "contributes to": ["contributes-to", "A student on a phone late at night, then unable to focus in class"],
+    "the most effective way to": ["the-most-effective-way-to", "A family planning the week's meals around a food calendar"],
+    "I would like to propose that": ["i-would-like-to-propose-that", "A student suggesting an idea to a librarian"],
+    "it is hoped that": ["it-is-hoped-that", "A student imagining a short, quick canteen queue"],
+    "in light of": ["in-light-of", "A committee nodding over charts lit by a desk lamp"],
+    "admittedly": ["admittedly", "A student weighing a phone against books on a balance scale"],
+    "on top of this": ["on-top-of-this", "A student adding one more present on top of a stack"],
+    "this stems from": ["this-stems-from", "A drooping plant whose roots reach into a noisy crowded room"],
+    "it follows that": ["it-follows-that", "A line of dominoes leading to a student checking a website"],
+    "thank you for raising your concerns": ["thank-you-for-raising-your-concerns", "An office worker listening politely to a resident bothered by noise"],
+    "we take your concerns seriously": ["we-take-your-concerns-seriously", "A manager taking careful notes as a worried resident speaks"],
+    "I would welcome the opportunity to": ["i-would-welcome-the-opportunity-to", "A person holding a door open to welcome neighbours to a meeting"],
+    "please do not hesitate to contact me": ["please-do-not-hesitate-to-contact-me", "A friendly helper at a desk with a telephone and a letter"],
+    "I look forward to hearing from you": ["i-look-forward-to-hearing-from-you", "A person watching out of a window for the postman"],
+    "I am writing in response to": ["i-am-writing-in-response-to", "An office worker typing a reply beside a printout of a light display"],
+    "please be assured that": ["please-be-assured-that", "A staff member turning down a dimmer at night while a resident sleeps"],
+    "in accordance with": ["in-accordance-with", "A guard switching off shop lights at eleven o'clock"],
+    "I would like to share three ideas with you": ["i-would-like-to-share-three-ideas-with-you", "A student speaker holding up three fingers under three light bulbs"],
+    "turning to": ["turning-to", "A speaker turning a flip chart to a page about money"],
+    "what this means for us is": ["what-this-means-for-us-is", "A speaker showing listeners how their seedlings grow"],
+    "I hope you leave today with": ["i-hope-you-leave-today-with", "Students leaving a hall, each holding a glowing light bulb"],
+    "thank you for your attention": ["thank-you-for-your-attention", "A speaker bowing to an applauding audience"],
+    "has more than doubled": ["has-more-than-doubled", "A small crowd at a museum, then a crowd more than twice as big"],
+    "the vast majority of": ["the-vast-majority-of", "A group where almost everyone gives a thumbs up and one shrugs"]
   };
-  [unit1, unit2].forEach(function (list) {
+  [unit1, unit2, phrases].forEach(function (list) {
     list.forEach(function (c) { var p = PICTURES[c.word]; if (p) { c.img = "images/vocab/" + p[0] + ".webp"; c.imgAlt = p[1]; } });
   });
 
