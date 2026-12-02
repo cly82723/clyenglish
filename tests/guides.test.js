@@ -96,6 +96,21 @@ test("Papers 1 to 4 each have the same fourteen years, and every mark matches it
   }
 });
 
+test("cut-offs: one year menu from 2026 to 2013, and every row shows its full mark", () => {
+  const html = pages["cutoffs.html"];
+  const menu = html.match(/<select id="cut-year">([^]*?)<[/]select>/);
+  assert.ok(menu, "there is no year menu");
+  assert.deepStrictEqual([...menu[1].matchAll(/<option value="([0-9]{4})"/g)].map((m) => Number(m[1])), Array.from({ length: 14 }, (_, i) => 2026 - i));
+  const rows = [...html.matchAll(/<details class="row cut-row"[^]*?<[/]details>/g)].map((m) => m[0]);
+  assert.strictEqual(rows.length, 56);
+  for (const row of rows) {
+    const full = row.match(/marks, out of ([0-9]+)<[/]caption>/)[1];
+    assert.ok(row.split("</summary>")[0].includes('<span class="cut-full">Full mark: ' + full + "</span>"), row.slice(0, 60));
+  }
+  assert.ok(html.indexOf("assets/js/cut-year.js") > 0 && html.indexOf("assets/js/cut-year.js") < html.indexOf("assets/js/site.js"), "cut-year.js must load before site.js");
+  assert.ok(!html.includes("The sources disagree more"));
+});
+
 test("the cut-offs page says its figures are estimates and names where they come from", () => {
   const html = pages["cutoffs.html"];
   assert.ok(/Estimates, not official/.test(html));
