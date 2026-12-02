@@ -440,8 +440,9 @@ a.q-type { display: inline-block; padding: 11px 0; margin: -11px 0; }
 }
 .fc-front { display: grid; align-content: center; justify-items: center; text-align: center; gap: 6px; }
 .fc-back { transform: rotateY(180deg); }
-/* a picture for a word that can be pictured: it sits beside the meaning, so the card stays about as tall as the others */
-.fc-pic { float: right; width: 96px; height: 96px; margin: 0 0 8px 14px; border: 1px solid var(--edge); border-radius: 12px; object-fit: cover; background: var(--chest); }
+/* a word's picture is the biggest thing on the back: above the words on a phone, beside them on a wider screen */
+.fc-pic { display: block; width: min(100%, 320px); height: auto; aspect-ratio: 1; margin: 0 auto 16px; border: 1px solid var(--edge); border-radius: 14px; object-fit: cover; background: var(--chest); }
+@media (min-width: 620px) { .fc-pic { float: right; width: min(46%, 320px); margin: 0 0 12px 20px; } }
 .fc-word { margin: 0; font: 800 var(--step-3)/1.15 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .fc-pos { margin: 0; font: 600 1rem/1.3 var(--font-display); color: var(--ink-soft); }
 .fc-hint { margin: 14px 0 0; font: 600 0.875rem/1.3 var(--font-display); color: var(--sky); }
