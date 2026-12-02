@@ -297,3 +297,6 @@ tr.you > td { background: var(--chest); }
 
 /* While the clock runs, the strip of other pages steps aside with the title: the paper is all there is. */
 .playing .crumbs { display: none; }
+
+/* the trophy clip above last week's final board (challenge.js: winnerClip) */
+.winner-clip { display: block; width: 200px; height: 200px; margin: 4px auto 12px; object-fit: contain; background: var(--paper); }

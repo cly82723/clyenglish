@@ -29,7 +29,7 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 }
 /* A wash of colour over the cover picture, behind the headline and the stage. It follows the stage in the page,
    so it can change with the scene, and with the form a student points at. */
-.stage-tint { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgb(var(--tint, 214 236 247) / 0.86); transition: background-color 0.7s ease; }
+.stage-tint { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgb(var(--tint, 214 236 247) / 0.46); transition: background-color 0.7s ease; }
 .stage[data-scene="forms"] + .stage-tint { --tint: 232 245 236; }
 .stage[data-scene="league"] + .stage-tint { --tint: 255 228 200; }
 .stage[data-scene="learn"] + .stage-tint { --tint: 246 250 255; }
@@ -245,11 +245,12 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
   .stage.front { z-index: 8; }
   .stage.packing { z-index: 7; }
   /* the notebook: above the headline, sized so that it and its opened cover both stay inside the screen */
-  .book { --bw: clamp(112px, 34vw, 150px); left: 64%; top: 26%; }
-  /* the first screen ends early enough for "Pick your form" to show at its foot */
+  .book { --bw: clamp(96px, 27vw, 120px); left: 64%; top: 166px; }
+  /* the opening is only as tall as its words and the notebook, so "Pick where to start" is on the first screen */
   .scene { min-height: 0; padding: 12px var(--gutter); }
-  .scene-title { min-height: 68vh; min-height: 68svh; align-content: end; padding-bottom: 20px; }
+  .scene-title { min-height: 0; padding-top: 204px; padding-bottom: 8px; }
   .scene-title h1 { font-size: clamp(2.8rem, 15vw, 4rem); }
+  .scene-sub { margin-top: 12px; }
   .scene .page { width: 100%; padding: 22px 16px 26px; }
   .scene:last-child { padding-bottom: 96px; }   /* room for the bag below the last sheet */
   .scroll-hint { display: none; }
