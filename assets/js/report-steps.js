@@ -20,8 +20,8 @@
       ],
       checks: [
         ["Speaker moved to the front", "Start with who spoke: Ken said."],
-        ["Quotation marks removed", "Copy the words after “Ken said”, with no ‘ ’."],
-        ["Pronouns and subject checked", "Who is “I”? Ken. So I → he."],
+        ["Quotation marks removed", "Write the words after “Ken said” without the ‘ ’."],
+        ["Pronouns and subject checked", "Who is “I”? Ken. So I → he. The verb is fixed in the next check."],
         ["Tense checked", "One step back: am / is / are + V-ing → was / were + V-ing."],
         ["Time and place words checked", "here → there, tonight → that night (also: now → then, tomorrow → the next day)."]
       ],
@@ -42,12 +42,12 @@
       checks: [
         ["Speaker moved to the front", "Start with who asked: Ken asked Amy."],
         ["Quotation marks removed", "No ‘ ’. The question mark becomes a full stop."],
-        ["Question order swapped back", "A question is verb + subject (are you). Put the subject first: you are."],
-        ["Pronouns and subject checked", "Who is “you”? Amy. So you → she."],
-        ["Tense checked", "One step back: are → was."],
+        ["Question order swapped back", "A question puts the verb first (are you). Reported speech puts the subject first (you are)."],
+        ["Pronouns and subject checked", "Who is “you”? Amy. So you → she. The verb is fixed in the next check."],
+        ["Tense checked", "One step back. The subject is now “she”, so are → was."],
         ["Time and place words checked", "tonight → that night (also: now → then, tomorrow → the next day)."]
       ],
-      note: "A yes / no question needs if or whether, with the subject first: ‘Are you free?’ → Ken asked if I was free."
+      note: "Yes / no question? Add if or whether: ‘Are you free?’ → Ken asked if I was free. Drop do, does and did: ‘Where do you live?’ → Ken asked where I lived."
     }
   };
 
