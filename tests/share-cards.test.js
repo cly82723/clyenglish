@@ -7,10 +7,11 @@ const path = require("path");
 
 const root = path.join(__dirname, "..");
 const BASE = "https://cly82723.github.io/clyenglish/";
-const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html"));
+const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html"))
+  .concat(fs.readdirSync(path.join(root, "past-questions")).filter((f) => f.endsWith(".html")).map((f) => "past-questions/" + f));
 
 test("each page has share tags that match its title and name a card file that exists", () => {
-  assert.ok(pages.length >= 70, "pages found");
+  assert.ok(pages.length >= 98, "pages found");
   pages.forEach((f) => {
     const s = fs.readFileSync(path.join(root, f), "utf8");
     const get = (re) => (s.match(re) || [])[1];

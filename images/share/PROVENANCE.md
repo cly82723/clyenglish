@@ -18,4 +18,4 @@ character on the right, dark-navy sans-serif title on the left ("CLY English" be
 
 Each page's tags (og:title, og:description, og:url, og:image, twitter:card) sit under its meta description.
 The image and page URLs use https://cly82723.github.io/clyenglish/. If the site moves to its own domain, change that base.
-Pages inside folders (past questions, handouts) have no share tags yet.
+The 28 past-question pages use the Senior card (added 2026-12-02). Teacher handouts under docs/ have none on purpose.
