@@ -54,3 +54,12 @@ Sixteen more pictures in the same style (3:2, 600px WebP), one for each S.3 cons
 | drama-teacher.webp | The new drama teacher | b79f7d7f-4d26-47da-9d9d-05376aef76ee |
 | ngong-ping-bus.webp | The bus to Ngong Ping | e29ca702-faed-46e1-b1f5-3205842c8341 |
 | school-gate.webp | Sports day at the school gate | 5ac14f17-e6d7-4779-8b34-546f60448cdf |
+
+## Reported speech, Part D (2026-12-02)
+
+Same model and scene style as the other passage pictures.
+
+| File | Set | Job id |
+|---|---|---|
+| missing-project.webp | The missing project | 35fdf547-a803-4504-9f85-9c36157f070d |
+| new-classmate.webp | Lunch with the new student | a51fcf4f-d86a-4cca-ac55-8d0cdff22b48 |

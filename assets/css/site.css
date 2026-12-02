@@ -1962,3 +1962,26 @@ html:has(.practice-bar) { scroll-padding-top: 76px; }
 .step-link:active, .deck-btn:active { transform: scale(0.985); transition-duration: 70ms; }
 .site-menu a:active { transform: scale(0.98); transition-duration: 70ms; }
 @media (prefers-reduced-motion: reduce) { .step-link, .deck-btn, .site-menu a { transition: none; } .step-link:active, .deck-btn:active, .site-menu a:active { transform: none; } }
+
+/* ---------- Reported speech, one check at a time (report-steps.js) ---------- */
+
+.rsteps { max-width: 60ch; margin: 12px 0 0; }
+.rsteps .field-label { margin: 14px 0 6px; }
+.rsteps-line { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 6px; margin: 0; }
+/* two rows kept free, so the checks and buttons below hold still while the sentence grows */
+.rsteps-line.reported { min-height: 82px; }
+.rsteps-chip { padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); line-height: 1.5; }
+.rsteps-chip.now { background: var(--highlight); }
+.rsteps-chip.new { background: var(--chest); border-color: var(--leaf); border-width: 2.5px; padding: 3px 9px; font-weight: 700; }
+.rsteps-chip.gone { border-style: dashed; color: var(--ink-soft); text-decoration: line-through; }
+.rsteps-list { margin: 16px 0 0; padding-left: 1.6em; }
+.rsteps-list li { margin: 4px 0; padding: 2px 8px; border-radius: 8px; }
+.rsteps-list li.done::after { content: " \2713"; font-weight: 700; color: var(--leaf-deep); }
+.rsteps-list li.on { background: var(--chest); font-weight: 700; }
+.rsteps-say { min-height: 3.2em; margin: 12px 0 0; }
+.rsteps .actions { margin: 10px 0 0; }
+.rsteps .actions .btn, .rsteps .actions .btn-quiet { min-height: 44px; }
+.rsteps .actions [hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rsteps-chip.new { animation: fade-in 0.25s ease-out; }
+}
