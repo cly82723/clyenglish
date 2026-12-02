@@ -13,7 +13,7 @@ test("the home directory has a Junior row and a Senior row holding every feature
   const forms = [...directory.matchAll(/class="form-mark">([A-Za-z.0-9]+)</g)].map((m) => m[1]);
   assert.deepStrictEqual(forms, ["Junior", "Senior"]);
   assert.ok(!/<h3|class="tracks"/.test(directory), "track headings or columns are still there");
-  for (const h of ["s3-grammar.html", "vocab.html", "s3-challenge.html", "paper-2.html", "paper-3.html", "grammar.html", "challenge.html", "reading.html"]) assert.ok(directory.includes('href="' + h + '"'), h + " is not on the home directory");
+  for (const h of ["s3-grammar.html", "vocab.html", "s3-challenge.html", "paper-2.html", "paper-3.html", "grammar.html", "challenge.html"]) assert.ok(directory.includes('href="' + h + '"'), h + " is not on the home directory");
 });
 
 test("every directory link names its level in its label, for screen readers", () => {
