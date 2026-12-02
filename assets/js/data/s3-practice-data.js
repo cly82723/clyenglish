@@ -3,6 +3,7 @@
 window.CLY_S3_PRACTICE = [
   {
     title: "The Day the Lift Broke",
+    scene: "images/scenes/lift.webp", sceneAlt: "A teenager helping an older woman carry shopping up the stairs beside a closed lift",
     textType: "Blog post",
     paragraphs: [
       ["Last Monday, the lift in our building ", 1, " working. It was a disaster for my grandmother, who ", 2, " on the twentieth floor since 2010."],
@@ -26,6 +27,7 @@ window.CLY_S3_PRACTICE = [
   },
   {
     title: "Getting Ready for the School Fair",
+    scene: "images/scenes/school-fair.webp", sceneAlt: "Students hanging posters and setting up stalls and prizes for a school fair",
     textType: "School newsletter article",
     paragraphs: [
       ["Our class stayed late on Friday ", 1, " finish the posters. ", 2, " everyone could see them, we hung them next to the school gate. Then it started to rain, ", 3, " we moved all the tables inside."],

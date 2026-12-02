@@ -2,6 +2,7 @@
 window.CLY_VERB_CLOZE = [
   {
     title: "Surviving the Mock Exams",
+    scene: "images/scenes/mock-exams.webp", sceneAlt: "An exam hall of students writing under a wall clock, one student yawning",
     textType: "Article for the school magazine",
     lookFor: ["Tenses", "Passive voice", "Gerunds", "Conditionals", "Modal verbs"],
     blanks: {
@@ -29,6 +30,7 @@ window.CLY_VERB_CLOZE = [
   },
   {
     title: "The Day the Trains Stopped",
+    scene: "images/scenes/trains.webp", sceneAlt: "A crowded station platform beside a stopped train, with a worried student in front",
     textType: "Story for a writing competition",
     lookFor: ["Tenses", "Passive voice", "To-infinitives", "Bare infinitives", "Subject–verb agreement"],
     blanks: {
@@ -57,6 +59,7 @@ window.CLY_VERB_CLOZE = [
   },
   {
     title: "Confessions of a Bubble Tea Server",
+    scene: "images/scenes/bubble-tea.webp", sceneAlt: "A teenager in an apron shaking a bubble tea behind a shop counter",
     textType: "Blog post",
     lookFor: ["Tenses", "Passive voice", "Gerunds", "Modal verbs"],
     blanks: {
@@ -85,6 +88,7 @@ window.CLY_VERB_CLOZE = [
   },
   {
     title: "Rubbish on Our Trails",
+    scene: "images/scenes/trails.webp", sceneAlt: "A hiking trail with bottles and wrappers dropped beside an overflowing bin, and a hiker looking on",
     textType: "Letter to the editor",
     lookFor: ["Tenses", "Passive voice", "To-infinitives", "Conditionals", "Subject–verb agreement"],
     blanks: {
@@ -114,6 +118,7 @@ window.CLY_VERB_CLOZE = [
   },
   {
     title: "What a Food Bank Taught Me",
+    scene: "images/scenes/food-bank.webp", sceneAlt: "Volunteers sorting vegetables and tins into crates at a food bank",
     textType: "Speech at the morning assembly",
     lookFor: ["Tenses", "Passive voice", "Gerunds", "Bare infinitives"],
     blanks: {

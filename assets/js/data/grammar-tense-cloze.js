@@ -2,6 +2,7 @@
 window.CLY_TENSE_CLOZE = [
   {
     title: "Lost in the Clouds on Lantau Peak",
+    scene: "images/scenes/lantau.webp", sceneAlt: "Two hikers climbing stone steps up a green peak as thick cloud rolls in from the sea",
     blanks: {
       1: { answers: ["knows"], verb: "know", tense: "Present Simple", why: "Step 1. Find the clue: \"know\" is a state verb, and this is a fact about Ryan now.\nStep 2. Pick the formula: Present Simple = V1 (add -s/-es after he, she, it).\nStep 3. Put \"know\" into the formula: V1 → knows.\nWatch out: State verbs (know, believe, hate, own) are not used in the continuous.\nWhy: This tense is for facts, habits and timetables.", hint: "Is this a fact about Ryan now? 'Know' is a state verb. Check the subject." },
       2: { answers: ["has climbed"], verb: "climb", tense: "Present Perfect", why: "Step 1. Find the clue: \"more than forty times since he moved\" counts up to now.\nStep 2. Pick the formula: Present Perfect = has / have + V3.\nStep 3. Put \"climb\" into the formula: has / have + V3 → has climbed.\nWhy: This tense is for linking the past to now (so far, since, ever, never).", hint: "Look after the blank: 'forty times since …'. Which tense counts experiences up to now?" },
@@ -29,6 +30,7 @@ window.CLY_TENSE_CLOZE = [
   },
   {
     title: "The Sports Day That Blew Away",
+    scene: "images/scenes/sports-day.webp", sceneAlt: "An empty school running track in heavy rain, with flags blowing sideways and the gate shut",
     blanks: {
       1: { answers: ["holds"], verb: "hold", tense: "Present Simple", why: "Step 1. Find the clue: \"every September\" is something that happens every year.\nStep 2. Pick the formula: Present Simple = V1 (add -s/-es after he, she, it).\nStep 3. Put \"hold\" into the formula: V1 → holds.\nWhy: This tense is for facts, habits and timetables.", hint: "'Every September': a yearly routine? Check the subject." },
       2: { answers: ["had been practising", "had been practicing", "had practised", "had practiced"], verb: "practise", tense: "Past Perfect Continuous", why: "Step 1. Find the clue: \"by the evening before\" is a past point, \"for six weeks\" counts how long up to it, and the blisters were the result.\nStep 2. Pick the formula: Past Perfect Continuous = had been + V-ing.\nStep 3. Put \"practise\" into the formula: had been + V-ing → had been practising. Also accepted: had been practicing / had practised / had practiced.\nWhy: This tense is for saying how long something went on up to a past moment.", hint: "'By the evening before … for six weeks': an activity lasting up to a past moment. Which tense shows that?" },
@@ -56,6 +58,7 @@ window.CLY_TENSE_CLOZE = [
   },
   {
     title: "A Quiet Room for Revision",
+    scene: "images/scenes/quiet-room.webp", sceneAlt: "A small quiet classroom where a few students revise at desks beside a window",
     blanks: {
       1: { answers: ["have been discussing", "have discussed"], verb: "discuss", tense: "Present Perfect Continuous", why: "Step 1. Find the clue: \"since the start of this term\" runs up to now, and the discussing is still going on.\nStep 2. Pick the formula: Present Perfect Continuous = has / have been + V-ing.\nStep 3. Put \"discuss\" into the formula: has / have been + V-ing → have been discussing. Also accepted: have discussed.\nWhy: This tense is for saying how long something has been going on up to now.", hint: "Look after the blank: 'since the start of this term'. Are students still talking about it?" },
       2: { answers: ["have"], verb: "have", tense: "Present Simple", why: "Step 1. Find the clue: \"have\" here means \"own\", which is a state, so the continuous is not used even with \"at the moment\".\nStep 2. Pick the formula: Present Simple = V1 (add -s/-es after he, she, it).\nStep 3. Put \"have\" into the formula: V1 → have.\nWatch out: \"have\" meaning \"own\" never takes -ing; \"have dinner\" (an action) can.\nWhy: This tense is for facts, habits and timetables.", hint: "'At the moment' tempts you towards the continuous, but 'have' here means 'possess'. Is that an action or a state?" },
@@ -86,6 +89,7 @@ window.CLY_TENSE_CLOZE = [
   },
   {
     title: "Learning Dim Sum from My Grandmother",
+    scene: "images/scenes/dim-sum.webp", sceneAlt: "A grandmother and her granddaughter folding dumplings beside steaming bamboo baskets",
     blanks: {
       1: { answers: ["runs"], verb: "run", tense: "Present Simple", why: "Step 1. Find the clue: it is a permanent situation now: her job and her restaurant.\nStep 2. Pick the formula: Present Simple = V1 (add -s/-es after he, she, it).\nStep 3. Put \"run\" into the formula: V1 → runs.\nWhy: This tense is for facts, habits and timetables.", hint: "Is this her permanent situation now? Check the subject." },
       2: { answers: ["has been making", "has made"], verb: "make", tense: "Present Perfect Continuous", why: "Step 1. Find the clue: \"every single morning for more than forty years\", and she still does it now.\nStep 2. Pick the formula: Present Perfect Continuous = has / have been + V-ing.\nStep 3. Put \"make\" into the formula: has / have been + V-ing → has been making. Also accepted: has made. Irregular verb: make – made – made.\nWhy: This tense is for saying how long something has been going on up to now.", hint: "Look after the blank: 'for more than forty years'. Does she still make them?" },
@@ -113,6 +117,7 @@ window.CLY_TENSE_CLOZE = [
   },
   {
     title: "My Phone-free Week",
+    scene: "images/scenes/phone-free.webp", sceneAlt: "A phone switched off in a drawer while friends have a picnic on the grass",
     blanks: {
       1: { answers: ["spend"], verb: "spend", tense: "Present Simple", why: "Step 1. Find the clue: a general fact about teenagers now (\"last year\" belongs to the survey, not to this verb).\nStep 2. Pick the formula: Present Simple = V1 (add -s/-es after he, she, it).\nStep 3. Put \"spend\" into the formula: V1 → spend.\nWhy: This tense is for facts, habits and timetables.", hint: "Is this a general habit that is true now? Don't be misled by 'last year' later in the sentence." },
       2: { answers: ["challenged"], verb: "challenge", tense: "Past Simple", why: "Step 1. Find the clue: \"last month\" is a finished time.\nStep 2. Pick the formula: Past Simple = V2.\nStep 3. Put \"challenge\" into the formula: V2 → challenged.\nWhy: This tense is for a finished action at a finished time.", hint: "Look after the blank: 'last month'. Is that time finished?" },

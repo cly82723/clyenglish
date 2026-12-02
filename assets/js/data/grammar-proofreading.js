@@ -3,6 +3,7 @@
 window.CLY_PROOFREADING = [
   {
     title: "A Busy First Week",
+    scene: "images/scenes/first-week.webp", sceneAlt: "A new student at a desk with a stack of books and a monitor badge on the shirt",
     textType: "Email to a friend",
     lookFor: ["Tenses", "Gerunds", "Bare infinitives", "Phrasal verbs", "Collocations", "Prepositions"],
     lines: [
@@ -25,6 +26,7 @@ window.CLY_PROOFREADING = [
   },
   {
     title: "Too Many Takeaway Boxes",
+    scene: "images/scenes/takeaway.webp", sceneAlt: "A street bin overflowing with takeaway boxes and cups, with more piled on the pavement",
     textType: "Letter to the editor",
     lookFor: ["Passive voice", "Subject–verb agreement", "Modal verbs", "Collocations", "Word form"],
     lines: [
@@ -47,6 +49,7 @@ window.CLY_PROOFREADING = [
   },
   {
     title: "Sunrise on Lion Rock",
+    scene: "images/scenes/lion-rock.webp", sceneAlt: "Friends on a rocky hilltop at dawn taking a photo above a city skyline",
     textType: "Blog post",
     lookFor: ["Tenses", "To-infinitives", "Conditionals", "Phrasal verbs", "Prepositions"],
     lines: [
@@ -69,6 +72,7 @@ window.CLY_PROOFREADING = [
   },
   {
     title: "Taking Care of Your Mind",
+    scene: "images/scenes/assembly.webp", sceneAlt: "A student speaking at a microphone on a school assembly stage while classmates listen",
     textType: "Speech at a school assembly",
     lookFor: ["Gerunds", "Bare infinitives", "Subject–verb agreement", "Modal verbs", "Phrasal verbs", "Word form"],
     lines: [
@@ -91,6 +95,7 @@ window.CLY_PROOFREADING = [
   },
   {
     title: "The Lost Wallet",
+    scene: "images/scenes/wallet.webp", sceneAlt: "A teenager with an umbrella picking up a dropped wallet from a wet pavement on a rainy evening",
     textType: "Story",
     lookFor: ["Passive voice", "To-infinitives", "Conditionals", "Collocations", "Prepositions"],
     lines: [
