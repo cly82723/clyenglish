@@ -29,5 +29,5 @@ test("the quiz shows ten marks, one per question, and names them for a screen re
 
 test("on phones the first door shows on the first screen of Home", () => {
   const css = read("assets", "css", "story.css");
-  assert.ok(/\.scene-title \{ min-height: 68vh; min-height: 68svh;/.test(css), "the title scene is not shortened on phones");
+  assert.ok(/\.scene-title \{ min-height: 0; padding-top: 204px;/.test(css), "the title scene is not shortened on phones");
 });

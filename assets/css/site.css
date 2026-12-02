@@ -81,17 +81,18 @@ body {
    so navy cover text keeps AA. It stays still behind the sheet, like a book lying on a desk; the paper stays plain. */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1;
-  background: var(--cover) var(--print-s, none) center top / cover no-repeat;
+  background: var(--cover) var(--print-s, none) var(--print-at, center top) / cover no-repeat;
 }
 @media (min-width: 901px) {
-  /* beside the sheet the picture is only a backdrop, so a white veil keeps it from competing with the text */
-  body::before { background-image: linear-gradient(rgb(var(--paper-rgb) / 0.62), rgb(var(--paper-rgb) / 0.62)), var(--print-l, none); }
+  /* beside the sheet the picture is only a backdrop: a light white veil keeps it calm, with its characters still easy to see */
+  body::before { background-image: linear-gradient(rgb(var(--paper-rgb) / 0.28), rgb(var(--paper-rgb) / 0.28)), var(--print-l, none); background-position: center bottom; }
 }
-[data-cover="steps"] { --print-s: url("../img/cover/steps-1200.jpg"); --print-l: url("../img/cover/steps-2400.jpg"); }
-[data-cover="hillside"] { --print-s: url("../img/cover/hillside-1200.jpg"); --print-l: url("../img/cover/hillside-2400.jpg"); }
-[data-cover="meadow"] { --print-s: url("../img/cover/meadow-1200.jpg"); --print-l: url("../img/cover/meadow-2400.jpg"); }
-[data-cover="tree"] { --print-s: url("../img/cover/tree-1200.jpg"); --print-l: url("../img/cover/tree-2400.jpg"); }
-[data-cover="garden"] { --print-s: url("../img/cover/garden-1200.jpg"); --print-l: url("../img/cover/garden-2400.jpg"); }
+/* --print-at: a phone shows only a narrow slice of each wide picture, so each one is slid to where its characters are */
+[data-cover="steps"] { --print-at: 66% bottom; --print-s: url("../img/cover/steps-1200.jpg"); --print-l: url("../img/cover/steps-2400.jpg"); }
+[data-cover="hillside"] { --print-at: 80% bottom; --print-s: url("../img/cover/hillside-1200.jpg"); --print-l: url("../img/cover/hillside-2400.jpg"); }
+[data-cover="meadow"] { --print-at: 14% bottom; --print-s: url("../img/cover/meadow-1200.jpg"); --print-l: url("../img/cover/meadow-2400.jpg"); }
+[data-cover="tree"] { --print-at: 49% bottom; --print-s: url("../img/cover/tree-1200.jpg"); --print-l: url("../img/cover/tree-2400.jpg"); }
+[data-cover="garden"] { --print-h: 69.8vw; --print-at: 52% bottom; --print-s: url("../img/cover/garden-1200.jpg"); --print-l: url("../img/cover/garden-2400.jpg"); }
 
 ::selection { background: var(--highlight); color: var(--ink); }
 img { max-width: 100%; display: block; }
@@ -1103,6 +1104,14 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
 .back-cover p { margin: 0; max-width: 60ch; }
 .back-cover nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .back-cover a { color: var(--cover-ink); }
+/* On a phone the paper covers the whole screen, so the foot of each page shows its cover picture whole, characters and all,
+   with the small print on plain paper underneath. */
+@media (max-width: 700px) {
+  .back-cover {
+    padding-top: calc(var(--print-h, 56.25vw) + 20px);
+    background: var(--paper) var(--print-s, none) center top / 100% auto no-repeat;
+  }
+}
 
 /* ---------- Tracks: form tabs on the cover, the S.5 & S.6 strip on the sheet ---------- */
 

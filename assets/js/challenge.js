@@ -397,6 +397,23 @@
     return h("td", null, medal ? h("span", { class: medal.trim() }, ordinal(r.place)) : ordinal(r.place));
   };
 
+  // The fox lifts a trophy above last week's final board: once, without sound, when it is scrolled to. With reduced
+  // motion or data saving there is only the still picture, and a blocked autoplay leaves the first frame.
+  function winnerClip() {
+    var art = "images/league/fox-trophy", label = "The CLY fox lifting a trophy";
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-lite") || !window.IntersectionObserver;
+    if (still) return h("img", { class: "winner-clip", src: art + ".webp", alt: label, width: "200", height: "200", loading: "lazy" });
+    var clip = h("video", { class: "winner-clip", src: art + ".mp4", poster: art + "-start.webp", preload: "metadata", playsinline: "", "aria-label": label, width: "200", height: "200" });
+    clip.muted = true;
+    new IntersectionObserver(function (seen, watch) {
+      if (!seen.some(function (s) { return s.isIntersecting; })) return;
+      watch.disconnect();
+      var playing = clip.play();
+      if (playing) playing.catch(function () {});
+    }, { threshold: 0.6 }).observe(clip);
+    return clip;
+  }
+
   function weekBoards(d) {
     var board = function (rows, caption) {
       return table(caption, ["Place", "Student", "Score", "Time", "Points"], rows.map(function (r) {
@@ -408,7 +425,7 @@
     var tookPart = function (n) { return h("p", { class: "took-part" }, n === 1 ? "1 student has taken part." : n + " students have taken part."); };
     var out = [h("h3", null, "This week · " + weekName(d.thisWeek.id))];
     out.push(d.thisWeek.rows.length ? [board(d.thisWeek.rows, "This week's board"), gapNote(d.thisWeek.gap), tookPart(d.thisWeek.entrants)] : h("p", null, "Nobody has finished this week's challenge yet. Be the first!"));
-    if (d.lastWeek.rows.length) out.push(h("h3", null, "Final board · " + weekName(d.lastWeek.id)), board(d.lastWeek.rows, "Final board for " + weekName(d.lastWeek.id)), gapNote(d.lastWeek.gap), tookPart(d.lastWeek.entrants));
+    if (d.lastWeek.rows.length) out.push(h("h3", null, "Final board · " + weekName(d.lastWeek.id)), winnerClip(), board(d.lastWeek.rows, "Final board for " + weekName(d.lastWeek.id)), gapNote(d.lastWeek.gap), tookPart(d.lastWeek.entrants));
     out.push(h("p", { class: "meta" }, "Best score first. Same score? The faster time wins. Points: 5 for 1st, 4 for 2nd, 3 for 3rd, 2 for 4th, 1 for 5th. You see the top five and your own score; nobody else sees yours."));
     // the classes this week while it runs, or last week's final order before anyone has finished this week
     var week = d.thisWeek.classes && d.thisWeek.classes.length ? d.thisWeek : d.lastWeek;
