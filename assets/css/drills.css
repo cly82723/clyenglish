@@ -48,7 +48,8 @@
 /* sending it to Mr Yau */
 .wd-feedback { margin: 18px 0 0; }
 .wd-feedback h3 { margin: 0 0 6px; font-size: var(--step-1); }
-.wd-feedback > p { margin: 0 0 10px; max-width: 62ch; }
+/* only the intro: the button row and the note are paragraphs too, and must keep their own space above */
+.wd-feedback > h3 + p { margin: 0 0 10px; max-width: 62ch; }
 .wd-fields { display: grid; gap: 10px; margin: 12px 0 0; }
 .wd-field { margin: 0; }
 .wd-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
