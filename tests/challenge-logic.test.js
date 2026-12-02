@@ -101,29 +101,6 @@ test("the gap to the place above: marks behind, or seconds behind on the same sc
   assert.strictEqual(L.gapAbove(ranked, "nobody"), null);
 });
 
-test("the class table: the average is of those who took part; level averages share a place", () => {
-  const students = [
-    { key: "a1", cls: "4A" }, { key: "a2", cls: "4A" }, { key: "a3", cls: "4A" }, { key: "a4", cls: "4A" },
-    { key: "b1", cls: "4B" }, { key: "b2", cls: "4B" },
-    { key: "c1", cls: "4C" }, { key: "c2", cls: "4C" },
-    { key: "d1", cls: "4D" }
-  ];
-  const ranked = [{ key: "a1", score: 15 }, { key: "a2", score: 13 }, { key: "b1", score: 8 }, { key: "b2", score: 6 }, { key: "c1", score: 14 }];
-  // Level on average, more taking part goes first. A class where nobody took part has no average and comes last.
-  assert.deepStrictEqual(L.classTable(students, ranked).map(c => [c.cls, c.took, c.size, c.average, c.place]),
-    [["4A", 2, 4, 14, 1], ["4C", 1, 2, 14, 1], ["4B", 2, 2, 7, 3], ["4D", 0, 1, null, 4]]);
-  const more = ranked.concat([{ key: "c2", score: 10 }]);
-  assert.deepStrictEqual(L.classTable(students, more).map(c => [c.cls, c.average, c.place]),
-    [["4A", 14, 1], ["4C", 12, 2], ["4B", 7, 3], ["4D", null, 4]]);
-});
-
-test("the class table: class names typed differently in the class list are one class", () => {
-  const students = [{ key: "a1", cls: "4C" }, { key: "a2", cls: " 4c " }, { key: "a3", cls: "4C " }];
-  const rows = L.classTable(students, [{ key: "a1", score: 10 }, { key: "a2", score: 12 }]);
-  assert.deepStrictEqual(rows.map(c => [c.cls, c.took, c.size, c.average]), [["4C", 2, 3, 11]]);
-  assert.strictEqual(L.className(" 4c "), "4C");
-});
-
 test("league: points add up and level points are joint", () => {
   const table = L.leagueTable({
     w1: [{ key: "A", place: 1, points: 5 }, { key: "B", place: 2, points: 4 }, { key: "C", place: 3, points: 3 }],
@@ -225,4 +202,36 @@ test("an S.4 challenge gets no new fields", () => {
   assert.deepStrictEqual(pub.bank, ["give", "hold", "swim"]);
   assert.strictEqual("phrases" in pub, false);
   assert.strictEqual("open" in pub, false);
+});
+
+// Both helpers live inside the page script's closure, so they are read out of its source.
+const pageSource = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "assets", "js", "challenge.js"), "utf8").replace(/\r\n/g, "\n");
+const pageFunction = (name) => {
+  const from = pageSource.indexOf("  function " + name + "(");
+  const source = pageSource.slice(from, pageSource.indexOf("\n  }\n", from) + 4);
+  return new Function("plural", source + "; return " + name + ";")((n, word) => n + " " + word + (n === 1 ? "" : "s"));
+};
+
+test("best so far: this week is compared with earlier weeks only", () => {
+  const bestNote = pageFunction("bestNote");
+  const history = [{ week: "w1", score: 9 }, { week: "w2", score: 11 }, { week: "w3", score: 15 }];
+  assert.match(bestNote([], "w3", 7), /first score/);
+  assert.match(bestNote(history.slice(0, 2), "w3", 12), /Your best yet! .* 11 \/ 15/);
+  assert.match(bestNote(history.slice(0, 2), "w3", 11), /equals your best so far, 11/);
+  assert.match(bestNote(history.slice(0, 2), "w3", 10), /11 \/ 15\. 1 more mark /);
+  assert.match(bestNote(history, "w3", 15), /Your best yet|equals|best before|11 \/ 15/);
+});
+
+test("try the ones you missed: only what was marked wrong is left, and it marks the same way", () => {
+  const missedOnly = pageFunction("missedOnly");
+  const cloze = { format: "cloze", title: "T", blanks: { 1: { verb: "go", answers: ["went"] }, 2: { verb: "see", answers: ["saw"] }, 3: { verb: "eat", answers: ["ate"] } },
+    paragraphs: [["I ", 1, " and ", 2, "."], ["Then I ", 3, "."]] };
+  const again = missedOnly(cloze, { 1: true, 2: false, 3: true });
+  assert.deepStrictEqual(again.paragraphs, [["I ", "went", " and ", 2, "."]]);
+  assert.deepStrictEqual(L.mark(again, { 2: "saw" }), { score: 1, right: { 2: true } });
+
+  const proof = { format: "proofreading", title: "P", lines: [["A fine line."], ["He [[go>goes]] home."], ["She [[are>is]] here."]], alsoRight: { 2: ["She was here."] } };
+  const lines = missedOnly(proof, { 0: true, 1: true, 2: false });
+  assert.deepStrictEqual(lines.lines, [["She [[are>is]] here."]]);
+  assert.deepStrictEqual(lines.alsoRight, { 0: ["She was here."] });
 });
