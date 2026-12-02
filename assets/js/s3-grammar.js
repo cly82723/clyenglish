@@ -303,7 +303,7 @@
       var r = judge(typed[id], marking(id));
       if (r.ok) { done[id] = true; if (!tries[id]) firstTry[id] = true; }
       else tries[id] = (tries[id] || 0) + 1;
-      save(); draw(id); drawSummary();
+      save(); draw(id); drawSummary(); CLY.hop(summary);
       // a miss redraws the box, so the cursor goes back into it for the next try
       if (r.ok) { focusNext(id); CLY.keepInView(boxes[id].querySelector(".verdict")); } else boxes[id].querySelector("input").focus();
     }

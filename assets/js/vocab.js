@@ -107,7 +107,7 @@
       ids.forEach(function (id) { fields[id].mark(checks.marks[id]); });
       checkBtn.textContent = "Check again";
       renderResults();
-      CLY.scrollTo(results);
+      CLY.scrollTo(results); CLY.hop(results);
     } }, "Check answers");
 
     var results = h("div", { "aria-live": "polite" });
