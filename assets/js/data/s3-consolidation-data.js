@@ -7,6 +7,7 @@ window.CLY_S3_CONSOLIDATION = {
   // Units 1 and 2: Part A and Part B practise one unit each; Part C mixes the two.
   unit1A: {
     title: "Our first film festival",
+    scene: "images/scenes/film-festival.webp", sceneAlt: "Students watching their school's first film festival while a small team holds a camera and a clapperboard",
     textType: "Blog post",
     task: "Rewrite each underlined sentence using the grammar from Unit 1: indefinite pronouns, noun phrases and bare infinitives. Type the missing part; the rest of the sentence is given.",
     paragraphs: [
@@ -29,6 +30,7 @@ window.CLY_S3_CONSOLIDATION = {
 
   unit2B: {
     title: "Our charity sale",
+    scene: "images/scenes/charity-sale.webp", sceneAlt: "Students running a charity sale with tables of books, toys and cakes and a jar of coins",
     textType: "Article for the school magazine",
     task: "Rewrite each underlined sentence using the grammar from Unit 2: so, so that, so as to, must, have to and need to. Type the missing part; the rest of the sentence is given.",
     paragraphs: [
@@ -51,6 +53,7 @@ window.CLY_S3_CONSOLIDATION = {
 
   unitsMixedC: {
     title: "The hike to Sharp Peak",
+    scene: "images/scenes/hike-peak.webp", sceneAlt: "Students hiking up a steep green peak above the sea on a hot day",
     textType: "Email to a friend",
     task: "These sentences mix Units 1 and 2. Decide which grammar each one needs, then type the missing part. The rest of the sentence is given.",
     paragraphs: [
@@ -73,6 +76,7 @@ window.CLY_S3_CONSOLIDATION = {
 
   presentA: {
     title: "Team Spark's robot diary",
+    scene: "images/scenes/robot-team.webp", sceneAlt: "A student robotics team building a small wheeled robot at a table full of tools",
     textType: "Blog post",
     task: "Rewrite each underlined sentence so that it starts with a present participle phrase. Type the whole new sentence.",
     whole: true,
@@ -95,6 +99,7 @@ window.CLY_S3_CONSOLIDATION = {
 
   pastB: {
     title: "Grandma's first smartphone",
+    scene: "images/scenes/grandma-phone.webp", sceneAlt: "A grandmother learning to use a smartphone with her grandson beside her on a sofa",
     textType: "Short story",
     task: "Rewrite each underlined sentence so that it starts with a past participle phrase. Type the whole new sentence.",
     whole: true,
@@ -119,6 +124,7 @@ window.CLY_S3_CONSOLIDATION = {
   participles: [
     {
       title: "The girl who cleans the beach",
+    scene: "images/scenes/beach-cleanup.webp", sceneAlt: "A girl and volunteers collecting plastic rubbish on a beach, with a sea turtle near the water",
       textType: "Magazine article",
       task: MIXED_TASK,
       paragraphs: [
@@ -137,6 +143,7 @@ window.CLY_S3_CONSOLIDATION = {
     },
     {
       title: "Team Spark's robot diary",
+    scene: "images/scenes/robot-team.webp", sceneAlt: "A student robotics team building a small wheeled robot at a table full of tools",
       textType: "Blog post",
       task: MIXED_TASK,
       paragraphs: [
@@ -157,6 +164,7 @@ window.CLY_S3_CONSOLIDATION = {
     },
     {
       title: "Grandma's first smartphone",
+    scene: "images/scenes/grandma-phone.webp", sceneAlt: "A grandmother learning to use a smartphone with her grandson beside her on a sofa",
       textType: "Short story",
       task: MIXED_TASK,
       paragraphs: [
@@ -177,6 +185,7 @@ window.CLY_S3_CONSOLIDATION = {
     },
     {
       title: "A day in Tai O",
+    scene: "images/scenes/tai-o-day.webp", sceneAlt: "Students eating egg waffles by stilt houses while a pink dolphin leaps in the water",
       textType: "Travel blog",
       task: MIXED_TASK,
       paragraphs: [
@@ -195,6 +204,7 @@ window.CLY_S3_CONSOLIDATION = {
     },
     {
       title: "The night of the typhoon",
+    scene: "images/scenes/typhoon-night.webp", sceneAlt: "A family playing a board game indoors while a typhoon lashes the window",
       textType: "Diary entry",
       task: MIXED_TASK,
       paragraphs: [
@@ -215,6 +225,7 @@ window.CLY_S3_CONSOLIDATION = {
 
   statementsA: [{
     title: "Open day interviews",
+    scene: "images/scenes/open-day.webp", sceneAlt: "Students with notebooks interviewing former pupils at a school open day",
     textType: "Report for the school magazine",
     task: "Type the reported statement; the reporting verb is given. Change the tense, pronouns and time words where they need to. If something is still true, you may keep the tense.",
     situation: [["Said", "last week, at the school's 60th anniversary open day"], ["You are reporting", "today, at school"]],
@@ -234,6 +245,7 @@ window.CLY_S3_CONSOLIDATION = {
     }
   }, {
     title: "Class camp notes",
+    scene: "images/scenes/class-camp.webp", sceneAlt: "Students and a teacher sitting around a campfire beside tents in a country park",
     textType: "Report for the school newsletter",
     task: "Type the reported statement; the reporting verb is given. Change the tense, pronouns and time words where they need to. If something is still true, you may keep the tense.",
     situation: [["Said","yesterday, at the end-of-year class camp"],["You are reporting","today, back at school"]],
@@ -251,6 +263,7 @@ window.CLY_S3_CONSOLIDATION = {
     }
   }, {
     title: "Parents' evening",
+    scene: "images/scenes/parents-evening.webp", sceneAlt: "Teachers at small tables talking with parents and children in a school hall",
     textType: "Notes for the class blog",
     task: "Type the reported statement; the reporting verb is given. Change the tense, pronouns and time words where they need to. If something is still true, you may keep the tense.",
     situation: [["Said","yesterday evening, at parents' evening"],["You are reporting","this morning, in class"]],
@@ -270,6 +283,7 @@ window.CLY_S3_CONSOLIDATION = {
 
   questionsB: [{
     title: "Questions for a marine biologist",
+    scene: "images/scenes/marine-biologist.webp", sceneAlt: "A marine biologist showing a picture of a coral reef to students with raised hands",
     textType: "Class newsletter",
     task: "Type the reported question; the reporting verb is given. Use if or whether for yes/no questions, statement word order, and a full stop.",
     situation: [["Asked", "last Friday, when the marine biologist Dr Kwan visited our class"], ["You are reporting", "this week, in the class newsletter"]],
@@ -289,6 +303,7 @@ window.CLY_S3_CONSOLIDATION = {
     }
   }, {
     title: "Meeting a footballer",
+    scene: "images/scenes/footballer.webp", sceneAlt: "A footballer holding a ball while students ask questions and one takes a photo",
     textType: "News item for the school website",
     task: "Type the reported question; the reporting verb is given. Use if or whether for yes/no questions, statement word order, and a full stop.",
     situation: [["Asked","yesterday, when the footballer Leo Chu visited our school"],["You are reporting","today, on the school website"]],
@@ -306,6 +321,7 @@ window.CLY_S3_CONSOLIDATION = {
     }
   }, {
     title: "The new drama teacher",
+    scene: "images/scenes/drama-teacher.webp", sceneAlt: "A new drama teacher meeting students on a stage beside costumes and theatre masks",
     textType: "Email to a friend",
     task: "Type the reported question; the reporting verb is given. Use if or whether for yes/no questions, statement word order, and a full stop.",
     situation: [["Asked","last Monday, when Ms Rowe, our new drama teacher, met the class"],["You are reporting","today, in an email to a friend"]],
@@ -326,6 +342,7 @@ window.CLY_S3_CONSOLIDATION = {
   // Consolidation: reported speech. Statements and questions together, so you decide which each one is.
   reportedMixedC: [{
     title: "The bus to Ngong Ping",
+    scene: "images/scenes/ngong-ping-bus.webp", sceneAlt: "A guide talking to students on a coach as cable cars pass outside",
     textType: "Class blog post",
     task: "Some of these are statements and some are questions. Decide which each one is, then type the missing part. Change the tense, pronouns, and time or place words where they need to.",
     situation: [["Said and asked","on Saturday, on the bus to Ngong Ping"],["You are reporting","on Monday, in a class blog post"]],
@@ -343,6 +360,7 @@ window.CLY_S3_CONSOLIDATION = {
     }
   }, {
     title: "Sports day at the school gate",
+    scene: "images/scenes/school-gate.webp", sceneAlt: "Students in sports clothes arriving at the school gate while a teacher waves",
     textType: "Message to a parent",
     task: "Some of these are statements and some are questions. Decide which each one is, then type the missing part. Change the tense, pronouns, and time or place words where they need to.",
     situation: [["Said and asked","this morning, at the school gate before sports day"],["You are reporting","this evening, at home"]],
