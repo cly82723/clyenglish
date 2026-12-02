@@ -298,6 +298,8 @@ a.q-type { display: inline-block; padding: 11px 0; margin: -11px 0; }
   .row-body table { table-layout: fixed; font-size: 0.9375rem; }
   .row-body th, .row-body td { padding: 10px 6px; overflow-wrap: anywhere; hyphens: auto; }
   .row-body th:first-child, .row-body td:first-child { padding-left: 0; }
+  /* the marks table has a coloured header band, so its first column keeps an inset */
+  .row-body .cut-marks th:first-child { padding-left: 10px; }
 }
 
 /* papers that are not built yet: plain lines, not links */

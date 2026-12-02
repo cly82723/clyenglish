@@ -77,6 +77,25 @@ test("cut-offs run from 2026 back to 2013, six levels a year, each level no high
   }
 });
 
+test("Papers 1 to 4 each have the same fourteen years, and every mark matches its percentage", () => {
+  const html = pages["cutoffs.html"];
+  for (const paper of [1, 2, 3, 4]) {
+    const prefix = paper === 2 ? "y" : "p" + paper + "-y";
+    const rows = [...html.matchAll(new RegExp(String.raw`<details class="row cut-row" id="${prefix}(\d{4})"[\s\S]*?</details>`, "g"))];
+    assert.deepStrictEqual(rows.map((m) => Number(m[1])), Array.from({ length: 14 }, (_, i) => 2026 - i), "Paper " + paper);
+    for (const [row, year] of rows) {
+      const id = "Paper " + paper + " " + year;
+      const full = Number(row.match(/marks, out of (\d+)<\/caption>/)[1]);
+      const head = [...row.matchAll(/class="cut-lv">[^<]+<\/span><b>(\d+)%/g)].map((m) => Number(m[1]));
+      const body = [...row.matchAll(/<td>≈?(\d+)<\/td><td>(\d+)%<\/td>/g)].map((m) => [Number(m[1]), Number(m[2])]);
+      assert.strictEqual(head.length, 6, id);
+      assert.deepStrictEqual(body.map((b) => b[1]), head, id + " heading and table disagree");
+      assert.deepStrictEqual(head, head.slice().sort((a, b) => b - a), id + " is out of order");
+      for (const [mark, share] of body) assert.ok(Math.abs((mark / full) * 100 - share) <= 1, id + ": " + mark + "/" + full + " is not " + share + "%");
+    }
+  }
+});
+
 test("the cut-offs page says its figures are estimates and names where they come from", () => {
   const html = pages["cutoffs.html"];
   assert.ok(/Estimates, not official/.test(html));
