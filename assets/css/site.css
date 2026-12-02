@@ -661,6 +661,15 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
 /* a picture above a passage: what the text is about, before the first blank */
 .scene-pic { display: block; width: 100%; max-width: 600px; height: auto; aspect-ratio: 3 / 2; margin: 0 0 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--chest); }
 
+/* the fox reacts: a small picture in the corner of a verdict and of a finished set. It only decorates, so it is a
+   background; it stays out of the timed challenge while a paper is being sat, and the words keep the full width below it. */
+body:not(.playing) .verdict { background-repeat: no-repeat; background-position: right 10px top 6px; background-size: 60px 60px; }
+body:not(.playing) .verdict > strong:first-child { min-height: 48px; padding-right: 66px; }
+body:not(.playing) .verdict.do { background-image: url("../../images/fox-reactions/fox-right.webp"); }
+body:not(.playing) .verdict.hint { background-image: url("../../images/fox-reactions/fox-oops.webp"); }
+body:not(.playing) .verdict.hint:has(.link-btn) { background-image: url("../../images/fox-reactions/fox-hint.webp"); }
+body:not(.playing) .scoreboard.done { background: url("../../images/fox-reactions/fox-done.webp") no-repeat right 0 top 12px / 72px 72px; min-height: 96px; padding-right: 84px; }
+
 /* the score after a check */
 .scoreboard { margin: 28px 0 8px; padding: 18px 0 4px; border-top: 1px solid var(--ink); }
 .scoreboard .score { font: 700 var(--step-2)/1.15 var(--font-display); margin: 0 0 6px; font-variant-numeric: tabular-nums; }
