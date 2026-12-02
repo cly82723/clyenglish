@@ -58,5 +58,5 @@ test("cut-offs: the official table has every year from 2026 to 2013, each row ri
   assert.strictEqual(Number(range[5]), Math.max(...rows.map((r) => r.v[4])));
   assert.ok(/hkeaa\.edu\.hk\/DocLibrary\/HKDSE\/Exam_Report\/Examination_Statistics\/dseexamstat25_1\.pdf/.test(cutoffs) && /HKDSE26_ResultsReleased_en\.pdf/.test(cutoffs), "the sources are not linked");
   assert.ok(/Estimates, not official/.test(cutoffs), "the warning about the estimated cut-offs must stay");
-  assert.ok(/not Paper 2 alone/.test(cutoffs), "the table must say it is the whole subject, not Paper 2");
+  assert.ok(/not any one paper alone/.test(cutoffs), "the table must say it is the whole subject, not one paper");
 });
