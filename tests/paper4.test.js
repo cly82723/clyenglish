@@ -39,7 +39,7 @@ test("the 'I agree with you' cliché is called out, and no row uses a first name
   assert.ok(!/, Sam\?/.test(html), "a first name is used to invite a candidate");
 });
 
-test("rows are numbered 1 to 13 in order", () => {
+test("rows are numbered 1 to 7 in order", () => {
   const marks = [...html.matchAll(/<span class="row-mark" aria-hidden="true">(\d+)<\/span>/g)].map((m) => Number(m[1]));
-  assert.deepStrictEqual(marks, Array.from({ length: 13 }, (_, i) => i + 1));
+  assert.deepStrictEqual(marks, Array.from({ length: 7 }, (_, i) => i + 1));
 });

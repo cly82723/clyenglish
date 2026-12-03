@@ -31,3 +31,8 @@ test("on phones the first door shows on the first screen of Home", () => {
   const css = read("assets", "css", "story.css");
   assert.ok(/\.scene-title \{ min-height: 0; padding-top: 204px;/.test(css), "the title scene is not shortened on phones");
 });
+
+test("on a small phone the page name stays beside the menu button", () => {
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "assets", "css", "site.css"), "utf8");
+  assert.ok(/\.cover:not\(\.cover-home\) \.brand \{ flex: 1 1 0; min-width: 0; \}/.test(css));
+});

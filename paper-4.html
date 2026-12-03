@@ -67,10 +67,10 @@
       <div class="row-body">
         <p>A suggested plan for the ten minutes. The times are a guide, not a rule.</p>
         <div class="clock-run" data-clock="prep" data-total="600" data-kicker="Preparation" data-caption="of 10:00">
-          <ol>
-            <li data-from="0" data-to="120" style="--h: 150px"><div><small>0:00–2:00</small><b>Read the question and the text</b></div></li>
-            <li data-from="120" data-to="480" style="--h: 300px"><div><small>2:00–8:00</small><b>Read the bullet points. Write ideas in point form, from every side of the issue</b></div></li>
-            <li data-from="480" data-to="600" style="--h: 150px"><div><small>8:00–10:00</small><b>Look again at your first point and practise saying your opening in your head</b></div></li>
+          <ol class="clock-stages">
+            <li data-from="0" data-to="120" style="--h: 150px"><small>0:00–2:00</small><b class="stage-title">Read the question and the text</b></li>
+            <li data-from="120" data-to="480" style="--h: 300px"><small>2:00–8:00</small><b class="stage-title">Read the bullet points. Write ideas in point form, from every side of the issue</b></li>
+            <li data-from="480" data-to="600" style="--h: 150px"><small>8:00–10:00</small><b class="stage-title">Look again at your first point and practise saying your opening in your head</b></li>
           </ol>
         </div>
         <p><b>Find the topic first.</b> Scan the heading, the introduction and the discussion points, then say the topic to yourself in one line. Read the text with a purpose: you are hunting for ideas, reasons and examples.</p>
@@ -81,171 +81,122 @@
 
     <section class="discussion-clocks" aria-labelledby="discussion-clocks-h">
       <h2 class="rows-group" id="discussion-clocks-h">Speaking, in order</h2>
-      <p>The times for each part, in the order you meet them. The full advice is in the rows below.</p>
+      <p>Each part in the order you meet it, with the time and what to say.</p>
 
-      <h3>1. Start the discussion <span>first speaker only</span></h3>
+      <h3 id="open">Start the discussion <span>first speaker only</span></h3>
+      <p>If you speak first, you have about ten seconds. Greet, name the topic, choose the first question, and give your idea.</p>
       <div class="clock-run" data-clock="start" data-total="10" data-kicker="Start the discussion" data-caption="about 10 s">
-        <ol>
-          <li data-from="0" data-to="3" style="--h: 90px"><div><b>Greet the group</b></div></li>
-          <li data-from="3" data-to="5" style="--h: 90px"><div><b>Name the topic</b></div></li>
-          <li data-from="5" data-to="8" style="--h: 90px"><div><b>Choose the first question</b></div></li>
-          <li data-from="8" data-to="10" style="--h: 90px"><div><b>Give your idea</b></div></li>
+        <ol class="clock-stages">
+          <li data-from="0" data-to="3" style="--h: 96px">
+            <b class="stage-title">Greet the group</b>
+            <p>Good morning (afternoon) everyone.</p>
+          </li>
+          <li data-from="3" data-to="5" style="--h: 96px">
+            <b class="stage-title">Name the topic</b>
+            <p>Today we are here to discuss <b>the topic</b>. Or: Our topic is …</p>
+          </li>
+          <li data-from="5" data-to="8" style="--h: 96px">
+            <b class="stage-title">Choose the first question</b>
+            <p>Why don’t we start by talking about <b>the first question</b>?</p>
+          </li>
+          <li data-from="8" data-to="10" style="--h: 96px">
+            <b class="stage-title">Give your idea</b>
+            <p>I believe that <b>your idea</b>.</p>
+          </li>
         </ol>
       </div>
+      <p><b>Watch the grammar:</b> “discuss” takes its object directly. Say “discuss the topic”, not “discuss about the topic”.</p>
 
-      <h3>2. One turn <span>then again: at least twice</span></h3>
+      <h3 id="timing">One turn <span>then again: at least twice</span></h3>
+      <p>The group discussion lasts 8 minutes for four candidates and 6 minutes for three. Plan your turns, so no one speaks for too long or too little.</p>
       <div class="clock-run" data-clock="turn" data-total="40" data-kicker="One turn" data-caption="of about 40 s">
-        <ol>
-          <li data-from="0" data-to="15" style="--h: 150px"><div><small>0:00–0:15</small><b>Respond: who said it, what they said, and why you agree or disagree</b></div></li>
-          <li data-from="15" data-to="40" style="--h: 240px"><div><small>0:15–0:40</small><b>Give your idea, a reason, and an example</b></div></li>
-          <li data-from="40" data-to="40" style="--h: 110px"><div><small>End of your turn</small><b>Invite someone with a clear question, or move to the next one</b></div></li>
+        <ol class="clock-stages">
+          <li id="respond" data-from="0" data-to="15" style="--h: 150px">
+            <small>0:00–0:15</small>
+            <b class="stage-title">Respond: who said it, what they said, and why you agree or disagree</b>
+            <p>Spend the first 15 seconds of a turn on <b>who, what, why</b>. Then use about 25 seconds for your own argument.</p>
+            <p>In the exam everyone is Candidate A, B, C or D. Say “Candidate B made a good point about …”, not a first name. Talk and look at the group, not the examiners.</p>
+            <p><b>Skip the bare “I agree with you”.</b> It is a cliché. Name the idea you agree with, and add to it in the same breath.</p>
+            <h4>Agreeing</h4>
+            <ul>
+            <li>I see your point about <b>their idea</b>. I would add that …</li>
+            <li>I see eye to eye with you on <b>what you share</b>, because … <span class="soft">(it is “eye”, not “eyes”)</span></li>
+            <li>Definitely! It is true that <b>their idea</b>. On top of that, …</li>
+            </ul>
+            <h4>Disagreeing</h4>
+            <ul>
+            <li>I understand that <b>their idea</b>. For example, ChatGPT may be used for copying answers. However, I think <b>your idea</b>.</li>
+            <li>You may have a point, but I am not sure it is the best idea, because <b>reason</b>.</li>
+            <li>I understand what you are saying, but I am afraid I disagree, because <b>reason</b>.</li>
+            </ul>
+            <p>Always give the reason after you disagree. A disagreement with no reason is only an opinion.</p>
+          </li>
+          <li id="own" data-from="15" data-to="40" style="--h: 240px">
+            <small>0:15–0:40</small>
+            <b class="stage-title">Give your idea, a reason, and an example</b>
+            <p>Open with a stance phrase, then give the <b>reason</b>, then an example, an experience or evidence.</p>
+            <ul>
+            <li>Personally, …</li>
+            <li>It seems to me that …</li>
+            <li>I strongly believe that …</li>
+            <li>In my opinion, … / In my point of view, …</li>
+            <li>It is my belief that …</li>
+            <li>One reason is that … (a full sentence: subject, verb, object)</li>
+            </ul>
+            <p><b>A turn is about five or six sentences:</b> react to someone, give your idea, give a reason, give an example, then invite someone else. Then stop. It is your part of the discussion, not a speech on the whole topic, and examiners are not impressed by a candidate who takes over.</p>
+            <p>Stronger speakers in 2026 backed their ideas with real examples. See the row on the markers’ report.</p>
+          </li>
+          <li id="invite" data-from="40" data-to="40" style="--h: 110px">
+            <small>End of your turn</small>
+            <b class="stage-title">Invite someone with a clear question, or move to the next one</b>
+            <h4>Invite a candidate</h4>
+            <p>Finishing your turn with an invitation tells the others it is their turn. Use a letter and a specific question, and vary the wording.</p>
+            <ul>
+            <li>How do you feel about <b>the point</b>, Candidate B?</li>
+            <li>What are your views on <b>the point</b>?</li>
+            <li>Do you have any ideas on <b>the point</b>?</li>
+            <li>Could you suggest … / Would you agree that … / What is your point of view on …?</li>
+            </ul>
+            <p>Avoid ending every turn with a general “What do you guys think?”. It is common, but it does not say whom you are asking or what you want to hear about.</p>
+            <h4>Move to the next question</h4>
+            <ul>
+            <li>Other than <b>the old question</b>, how about we share views on <b>the new question</b>?</li>
+            <li>Since we have talked about <b>a one-line summary</b>, why don’t we move on to <b>the new question</b>?</li>
+            </ul>
+            <p>A short summary of what was said before you move on shows that you were listening.</p>
+            <p>If you reach the last “anything else” point, bring in something a Hong Kong teenager cares about and link it to the topic: health, family, the future, costs, the environment, studies.</p>
+          </li>
         </ol>
       </div>
-      <p>Speak at least twice, for 20 seconds or more each time. The discussion lasts 8 minutes for four candidates and 6 minutes for three. These turn lengths are your teacher’s suggestions.</p>
+      <p>Speak at least <b>twice</b>, for 20 seconds or more each time. These turn lengths are your teacher’s suggestions. Do not rush: one 2026 Level 5 sample was described as occasionally too rapid.</p>
 
-      <h3>3. The one-minute response <span>after the discussion, on your own</span></h3>
+      <h3 id="one-minute">The one-minute response <span>after the discussion, on your own</span></h3>
+      <p>Each candidate answers one question alone, for one minute, with no extra preparation. The examiner chooses the question for each candidate, and the questions are open: many answers are fine if you give a reason and an example.</p>
       <div class="clock-run" data-clock="response" data-total="60" data-kicker="One-minute response" data-caption="of 1:00">
-        <ol>
-          <li data-from="0" data-to="10" style="--h: 130px"><div><small>Under 10 s</small><b>Start: repeat the question in your own words</b></div></li>
-          <li data-from="10" data-to="55" style="--h: 280px"><div><small>About 45 s</small><b>Middle: your opinion, with examples and personal experience</b></div></li>
-          <li data-from="55" data-to="60" style="--h: 90px"><div><small>Under 5 s</small><b>End: “That is why I think … Thank you very much.”</b></div></li>
+        <ol class="clock-stages">
+          <li data-from="0" data-to="10" style="--h: 130px">
+            <small>Under 10 s</small>
+            <b class="stage-title">Start: repeat the question in your own words</b>
+            <p>“Thank you for your question. I think … ”</p>
+          </li>
+          <li data-from="10" data-to="55" style="--h: 280px">
+            <small>About 45 s</small>
+            <b class="stage-title">Middle: your opinion, with examples and personal experience</b>
+            <p><b>A frame:</b> the main idea, a reason, an effect, an example from your own life, then the opposite view or a second reason.</p>
+          </li>
+          <li data-from="55" data-to="60" style="--h: 96px">
+            <small>Under 5 s</small>
+            <b class="stage-title">End</b>
+            <p>“That is why I think … Thank you very much.”</p>
+          </li>
         </ol>
       </div>
+      <p>The opening and closing lines are your teacher’s template, and they are optional. In the practice clips below, most speakers go straight to their answer, so do not let a memorised opening eat your time.</p>
     </section>
-
-    <details class="row" id="open" name="rows">
-      <summary>
-        <span class="row-mark" aria-hidden="true">2</span>
-        <span class="row-head"><span class="row-title">Start the discussion</span></span>
-      </summary>
-      <div class="row-body">
-        <p>If you speak first, you have about ten seconds. Greet, name the topic, choose the first question, and give your idea.</p>
-        <ol>
-          <li>Good morning (afternoon) everyone.</li>
-          <li>Today we are here to discuss <b>the topic</b>. Or: Our topic is …</li>
-          <li>Why don’t we start by talking about <b>the first question</b>?</li>
-          <li>I believe that <b>your idea</b>.</li>
-        </ol>
-        <p><b>Watch the grammar:</b> “discuss” takes its object directly. Say “discuss the topic”, not “discuss about the topic”.</p>
-      </div>
-    </details>
-
-    <details class="row" id="respond" name="rows">
-      <summary>
-        <span class="row-mark" aria-hidden="true">3</span>
-        <span class="row-head"><span class="row-title">Respond to others</span></span>
-      </summary>
-      <div class="row-body">
-        <p>Spend the first 15 seconds of a turn on <b>who, what, why</b>: who said it, what they said, and why you agree or disagree. Then use about 25 seconds for your own argument.</p>
-        <p>In the exam everyone is Candidate A, B, C or D. Say “Candidate B made a good point about …”, not a first name. Talk and look at the group, not the examiners.</p>
-        <p><b>Skip the bare “I agree with you”.</b> It is a cliché. Name the idea you agree with, and add to it in the same breath.</p>
-        <h3>Agreeing</h3>
-        <ul>
-          <li>I see your point about <b>their idea</b>. I would add that …</li>
-          <li>I see eye to eye with you on <b>what you share</b>, because … <span class="soft">(it is “eye”, not “eyes”)</span></li>
-          <li>Definitely! It is true that <b>their idea</b>. On top of that, …</li>
-        </ul>
-        <h3>Disagreeing</h3>
-        <ul>
-          <li>I understand that <b>their idea</b>. For example, ChatGPT may be used for copying answers. However, I think <b>your idea</b>.</li>
-          <li>You may have a point, but I am not sure it is the best idea, because <b>reason</b>.</li>
-          <li>I understand what you are saying, but I am afraid I disagree, because <b>reason</b>.</li>
-        </ul>
-        <p>Always give the reason after you disagree. A disagreement with no reason is only an opinion.</p>
-      </div>
-    </details>
-
-    <details class="row" id="own" name="rows">
-      <summary>
-        <span class="row-mark" aria-hidden="true">4</span>
-        <span class="row-head"><span class="row-title">Give your own ideas</span></span>
-      </summary>
-      <div class="row-body">
-        <p>Open with a stance phrase, then give the <b>reason</b>, then an example, an experience or evidence.</p>
-        <ul>
-          <li>Personally, …</li>
-          <li>It seems to me that …</li>
-          <li>I strongly believe that …</li>
-          <li>In my opinion, … / In my point of view, …</li>
-          <li>It is my belief that …</li>
-          <li>One reason is that … (a full sentence: subject, verb, object)</li>
-        </ul>
-        <p><b>A turn is about five or six sentences:</b> react to someone, give your idea, give a reason, give an example, then invite someone else. Then stop. It is your part of the discussion, not a speech on the whole topic, and examiners are not impressed by a candidate who takes over.</p>
-        <p>Speak at least <b>twice</b>, and for no less than 20 seconds each time. Stronger speakers in 2026 backed their ideas with real examples. See the row on the markers’ report.</p>
-      </div>
-    </details>
-
-    <details class="row" id="invite" name="rows">
-      <summary>
-        <span class="row-mark" aria-hidden="true">5</span>
-        <span class="row-head"><span class="row-title">Invite others and move on</span></span>
-      </summary>
-      <div class="row-body">
-        <h3>Invite a candidate</h3>
-        <p>Finishing your turn with an invitation tells the others it is their turn. Use a letter and a specific question, and vary the wording.</p>
-        <ul>
-          <li>How do you feel about <b>the point</b>, Candidate B?</li>
-          <li>What are your views on <b>the point</b>?</li>
-          <li>Do you have any ideas on <b>the point</b>?</li>
-          <li>Could you suggest … / Would you agree that … / What is your point of view on …?</li>
-        </ul>
-        <p>Avoid ending every turn with a general “What do you guys think?”. It is common, but it does not say whom you are asking or what you want to hear about.</p>
-        <h3>Move to the next question</h3>
-        <ul>
-          <li>Other than <b>the old question</b>, how about we share views on <b>the new question</b>?</li>
-          <li>Since we have talked about <b>a one-line summary</b>, why don’t we move on to <b>the new question</b>?</li>
-        </ul>
-        <p>A short summary of what was said before you move on shows that you were listening.</p>
-        <p>If you reach the last “anything else” point, bring in something a Hong Kong teenager cares about and link it to the topic: health, family, the future, costs, the environment, studies.</p>
-      </div>
-    </details>
-
-    <details class="row" id="timing" name="rows">
-      <summary>
-        <span class="row-mark" aria-hidden="true">6</span>
-        <span class="row-head"><span class="row-title">How long to speak</span></span>
-      </summary>
-      <div class="row-body">
-        <p>The group discussion lasts 8 minutes for four candidates and 6 minutes for three. Plan your turns, so no one speaks for too long or too little.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">In a turn</th><th scope="col">Time</th></tr></thead>
-            <tbody>
-              <tr><td>Respond to another candidate: who, what, why</td><td>about 15 seconds</td></tr>
-              <tr><td>Give your argument with an example, experience or evidence</td><td>about 25 seconds</td></tr>
-              <tr><td>Your shortest turn</td><td>20 seconds or more, twice or more</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>These turn lengths are your teacher’s suggestions. Do not rush: one 2026 Level 5 sample was described as occasionally too rapid.</p>
-      </div>
-    </details>
-
-    <details class="row" id="one-minute" name="rows">
-      <summary>
-        <span class="row-mark" aria-hidden="true">7</span>
-        <span class="row-head"><span class="row-title">The one-minute response</span></span>
-      </summary>
-      <div class="row-body">
-        <p>Each candidate answers one question alone, for one minute, with no extra preparation. The examiner chooses the question for each candidate, and the questions are open: many answers are fine if you give a reason and an example.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Part</th><th scope="col">Say</th><th scope="col">Time</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Start</th><td>“Thank you for your question. I think … ” Repeat the question in your own words.</td><td>under 10 s</td></tr>
-              <tr><th scope="row">Middle</th><td>Explain your opinion. Use examples and personal experience.</td><td>about 45 s</td></tr>
-              <tr><th scope="row">End</th><td>“That is why I think … Thank you very much.”</td><td>under 5 s</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><b>For the middle, a frame:</b> the main idea, a reason, an effect, an example from your own life, then the opposite view or a second reason.</p>
-        <p>The opening and closing lines are your teacher’s template, and they are optional. In the practice clips below, most speakers go straight to their answer, so do not let a memorised opening eat your time.</p>
-      </div>
-    </details>
 
     <details class="row" id="marked" name="rows">
       <summary>
-        <span class="row-mark" aria-hidden="true">8</span>
+        <span class="row-mark" aria-hidden="true">2</span>
         <span class="row-head"><span class="row-title">What is marked</span></span>
       </summary>
       <div class="row-body">
@@ -267,7 +218,7 @@
 
     <details class="row" id="words" name="rows">
       <summary>
-        <span class="row-mark" aria-hidden="true">9</span>
+        <span class="row-mark" aria-hidden="true">3</span>
         <span class="row-head"><span class="row-title">Words that come up in the exam</span></span>
       </summary>
       <div class="row-body">
@@ -284,7 +235,7 @@
 
     <details class="row" id="markers" name="rows">
       <summary>
-        <span class="row-mark" aria-hidden="true">10</span>
+        <span class="row-mark" aria-hidden="true">4</span>
         <span class="row-head"><span class="row-title">What the markers said in 2026</span></span>
       </summary>
       <div class="row-body">
@@ -309,7 +260,7 @@
 
     <details class="row" id="clip-advertising" name="rows">
       <summary>
-        <span class="row-mark" aria-hidden="true">11</span>
+        <span class="row-mark" aria-hidden="true">5</span>
         <span class="row-head"><span class="row-kicker">Practice clip 1</span><span class="row-title">Does advertising help society?</span></span>
       </summary>
       <div class="row-body">
@@ -354,7 +305,7 @@
 
     <details class="row" id="clip-bamboo" name="rows">
       <summary>
-        <span class="row-mark" aria-hidden="true">12</span>
+        <span class="row-mark" aria-hidden="true">6</span>
         <span class="row-head"><span class="row-kicker">Practice clip 2</span><span class="row-title">Bamboo scaffolding in Hong Kong</span></span>
       </summary>
       <div class="row-body">
@@ -399,7 +350,7 @@
 
     <details class="row" id="clip-tips" name="rows">
       <summary>
-        <span class="row-mark" aria-hidden="true">13</span>
+        <span class="row-mark" aria-hidden="true">7</span>
         <span class="row-head"><span class="row-kicker">Expert tips</span><span class="row-title">Young Post: ten short clips</span></span>
       </summary>
       <div class="row-body">
