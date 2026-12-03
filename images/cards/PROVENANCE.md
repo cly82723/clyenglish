@@ -3,7 +3,7 @@
 The pictures on the home menu and on the Paper 2 skill cards, 324px tall (cards show them 108 to 116px
 tall), saved as WebP. All were made with Higgsfield `gpt_image_2_6`, quality high, with `images/share/senior.jpg` as the
 reference for the fox, except `vocab.webp` and `challenge.webp`, which are cut from their share cards with the title
-painted out. `paper-3.webp` is the fox in headphones (job 827d6ba4-5992-483f-bbc9-be83244b6073).
+painted out.
 
 ## Meme poses (home menu)
 
@@ -13,6 +13,7 @@ New drawings of the fox in a familiar reaction pose. No original meme frame or c
 |---|---|---|---|
 | paper-1.webp | Paper 1 | squinting at a torn sheet | f13800a0-a9dc-410f-9133-dbe2d26e87f8 |
 | paper-2.webp | Paper 2 | tongue out, pencil to head, notepad | c2f808c1-ad3d-4f29-90a8-7f659325b251 |
+| paper-3.webp | Paper 3 | head only, giant ear catching music notes | 19477ec5-d237-4ac2-82a4-03f11fc16bce |
 | grammar.webp | S.3 and S.4 Grammar | arms up in front of flames | 4909d48c-c3d3-4b5d-8e80-a47f0231383c |
 
 ## Skill cards (mint ground, trimmed to the fox)
