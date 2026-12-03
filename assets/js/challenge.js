@@ -484,6 +484,13 @@
     league.call("start").then(play, function (err) { problem(err, function () { home(); }); });
   }
 
+  // The cloze paper's clock is a ring that empties, like a phone's timer. The proofreading paper keeps its own clock.
+  function ringTime(left) {
+    var arc = CLY.s("circle", { class: "arc", cx: "32", cy: "32", r: "29", pathLength: "100" });
+    var ring = CLY.s("svg", { class: "time-ring", viewBox: "0 0 64 64", "aria-hidden": "true" }, CLY.s("circle", { class: "track", cx: "32", cy: "32", r: "29" }), arc);
+    return { el: h("p", { class: "time ringed" }, ring, h("span", { class: "visually-hidden" }, "Time left: "), left), arc: arc };
+  }
+
   function play(d) {
     var ch = d.challenge, answers = d.saved || {}, deadline = Date.now() + d.remainingMs;
     paperFormat = ch.format;
@@ -500,15 +507,16 @@
       var sheet = P.sheet(ch, answers, changed);
       var done15 = h("span", { class: "progress-count" });
       var drain = h("i");
+      var ring = ch.format === "cloze" ? ringTime(left) : null;
       var bar = h("div", { class: "clock-bar" + (sheet.boxButton ? " has-box" : ""), role: "region", "aria-label": "Time and handing in" },
-        h("p", { class: "time" }, h("span", { class: "visually-hidden" }, "Time left: "), left),
+        ring ? ring.el : h("p", { class: "time" }, h("span", { class: "visually-hidden" }, "Time left: "), left),
         h("p", { class: "clock-meta" }, timeNote, done15, status),
         sheet.boxButton || null,
         h("button", { type: "button", class: "btn", onclick: function () { confirmHandIn(topSpot); } }, "Hand in"),
         saveAlert,
         topSpot,
         sheet.boxPanel || null,
-        h("span", { class: "time-drain", "aria-hidden": "true" }, drain));
+        ring ? null : h("span", { class: "time-drain", "aria-hidden": "true" }, drain));
       var countDone = function () { done15.textContent = sheet.progress(); };
 
       function changed() {
@@ -538,7 +546,9 @@
       function tickClock() {
         var ms = deadline - Date.now();
         left.textContent = clock(ms);
-        drain.style.transform = "scaleX(" + Math.max(0, Math.min(1, ms / LIMIT_MS)) + ")";
+        var share = Math.max(0, Math.min(1, ms / LIMIT_MS));
+        if (ring) ring.arc.style.strokeDashoffset = String(100 * (1 - share));
+        else drain.style.transform = "scaleX(" + share + ")";
         bar.classList.toggle("short", ms <= 60000);
         WARN_AT_MS.forEach(function (at) {
           if (ms <= at && !warned[at]) { warned[at] = true; timeNote.textContent = at <= 60000 ? "Last minute!" : ch.format === "cloze" ? Math.ceil(at / 60000) + " min left" : minutes(at) + " left"; }

@@ -93,6 +93,14 @@ tr.you > td { background: var(--chest); }
 .time-drain i { display: block; height: 100%; background: var(--leaf); transform-origin: left; transition: transform 250ms linear; }
 .clock-bar.short .time-drain i { background: var(--avoid); }
 @media (prefers-reduced-motion: reduce) { .time-drain i { transition: none; } }
+/* the cloze paper's ring: the time in the middle, and the circle around it emptying */
+.clock-bar .time.ringed { position: relative; display: grid; place-items: center; flex: none; width: 64px; height: 64px; min-width: 0; font-size: 1.0625rem; }
+.time-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.time-ring circle { fill: none; stroke-width: 5; }
+.time-ring .track { stroke: var(--edge); }
+.time-ring .arc { stroke: var(--leaf); stroke-dasharray: 100; stroke-linecap: round; transition: stroke-dashoffset 250ms linear; }
+.clock-bar.short .time-ring .arc { stroke: var(--avoid); }
+@media (prefers-reduced-motion: reduce) { .time-ring .arc { transition: none; } }
 #challenge .paper h2 { font-size: var(--step-2); }
 /* Focus moves to this heading so screen readers announce the result; it isn't a control, so no ring. */
 .handed-in h2:focus { outline: none; }

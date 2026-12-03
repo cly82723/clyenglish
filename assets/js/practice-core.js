@@ -202,5 +202,88 @@
     seen.observe(sb);
   }
 
-  window.CLY = { hop: hop, scene: scene, steps: steps, keepInView: keepInView, h: h, s: s, bold: bold, clear: clear, go: go, scrollTo: scrollTo, normalise: normalise, shuffled: shuffled, Checks: Checks, scoreboard: scoreboard, Fresh: Fresh, replay: replay, blank: blank, reduceMotion: reduceMotion };
+  /* ---------- The fox on a path: one step for each question answered, with a flag at the end ---------- */
+
+  function pathShare(done, total) { return total > 0 ? Math.max(0, Math.min(1, done / total)) : 0; }
+  // returns { el, set(done) }. It stays at the foot of the screen while its exercise is on screen (site.css).
+  function path(total) {
+    var fill = h("i", { class: "fp-fill" });
+    var fox = h("img", { src: "images/brand/cly-mark-152.png", alt: "", width: "32", height: "32" });
+    var runner = h("span", { class: "fp-runner" }, fox);
+    var count = h("span", { class: "fp-count", "aria-hidden": "true" });
+    var el = h("div", { class: "fox-path", role: "img" }, h("span", { class: "fp-track" }, fill, runner, h("span", { class: "fp-flag" })), count);
+    var last = null;
+    return { el: el, set: function (done) {
+      var n = Math.max(0, Math.min(total, done)), share = pathShare(n, total);
+      runner.style.transform = "translateX(" + share * 100 + "%)";
+      fill.style.transform = "scaleX(" + share + ")";
+      count.textContent = n + " / " + total;
+      el.setAttribute("aria-label", n + " of " + total + " answered");
+      if (last !== null && n > last) replay(fox, "fp-hop");   // a hop for each new step, never for a redraw
+      last = n;
+    } };
+  }
+
+  /* ---------- Swiping a card: right or left, following the finger ---------- */
+
+  var SWIPE_FAR = 90;      // px: far enough to count on its own
+  var SWIPE_FLICK = 0.5;   // px per ms: a flick counts from a shorter way
+  var SWIPE_MIN = 24;
+  var FLY_MS = 180;
+  function swipeVerdict(dx, vx) {
+    var flick = Math.abs(vx) >= SWIPE_FLICK;
+    if (flick && vx * dx < 0) return null;   // flicked back: a change of mind
+    if (Math.abs(dx) < SWIPE_MIN || (!flick && Math.abs(dx) < SWIPE_FAR)) return null;
+    return dx > 0 ? "got" : "again";
+  }
+  // o.ready(): may the card be swiped away yet? o.done("got" | "again")
+  function swipe(card, o) {
+    var from = null, last = null, dx = 0, vx = 0, dragged = false;
+    function rest() { card.style.transition = ""; card.style.transform = ""; card.removeAttribute("data-swipe"); }
+    card.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      from = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      last = { x: e.clientX, t: e.timeStamp };
+      dx = 0; vx = 0; dragged = false;
+    });
+    card.addEventListener("pointermove", function (e) {
+      if (!from || e.pointerId !== from.id) return;
+      dx = e.clientX - from.x;
+      if (!dragged) {
+        // a mostly upward drag is the page scrolling, not a swipe
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - from.y)) return;
+        dragged = true;
+        card.setPointerCapture(e.pointerId);
+      }
+      if (e.timeStamp > last.t) vx = (e.clientX - last.x) / (e.timeStamp - last.t);
+      last = { x: e.clientX, t: e.timeStamp };
+      var ready = o.ready(), shown = ready ? dx : dx * 0.25;   // before the flip it only gives a little
+      card.style.transition = "none";
+      card.style.transform = "translateX(" + shown + "px) rotate(" + shown / 30 + "deg)";
+      card.setAttribute("data-swipe", ready && Math.abs(dx) >= SWIPE_FAR ? (dx > 0 ? "got" : "again") : "");
+    });
+    function end(e) {
+      if (!from || e.pointerId !== from.id) return;
+      from = null;
+      if (!dragged) return;
+      var verdict = e.type === "pointerup" && o.ready() ? swipeVerdict(dx, vx) : null;
+      if (!verdict) return rest();
+      if (reduceMotion) { rest(); return o.done(verdict); }
+      card.style.transition = "transform " + FLY_MS + "ms ease-out, opacity " + FLY_MS + "ms ease-out";
+      card.style.transform = "translateX(" + (verdict === "got" ? 120 : -120) + "%) rotate(" + (verdict === "got" ? 8 : -8) + "deg)";
+      card.style.opacity = "0";
+      setTimeout(function () { o.done(verdict); }, FLY_MS);
+    }
+    card.addEventListener("pointerup", end);
+    card.addEventListener("pointercancel", end);
+    // the click that ends a drag is not a tap on the card
+    card.addEventListener("click", function (e) {
+      if (!dragged) return;
+      dragged = false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+  }
+
+  window.CLY = { path: path, pathShare: pathShare, swipe: swipe, swipeVerdict: swipeVerdict, hop: hop, scene: scene, steps: steps, keepInView: keepInView, h: h, s: s, bold: bold, clear: clear, go: go, scrollTo: scrollTo, normalise: normalise, shuffled: shuffled, Checks: Checks, scoreboard: scoreboard, Fresh: Fresh, replay: replay, blank: blank, reduceMotion: reduceMotion };
 })();

@@ -228,6 +228,7 @@
     var solved = function (i) { return answers[i] === questions[i].answer; };
     var count = h("p", { class: "count", "aria-live": "polite" });
     var summary = h("div", { "aria-live": "polite" });
+    var trail = CLY.path(questions.length);
     var boxes = questions.map(function () { return h("div", { class: "question" }); });
     var actions = h("div", { class: "actions" }, h("button", { type: "button", class: "btn-quiet", onclick: reset }, "Start again"));
 
@@ -276,6 +277,7 @@
       count.hidden = !n;
       count.textContent = !n ? "" : solvedCount + " of " + questions.length + " solved" + (n > solvedCount ? " · " + (n - solvedCount) + " still to fix" : "");
       actions.hidden = !n;
+      trail.set(n);   // a step for each question answered, right or not yet
     }
     function drawSummary() {
       clear(summary);
@@ -304,6 +306,7 @@
     boxes.forEach(function (b) { root.appendChild(b); });
     root.appendChild(summary);
     root.appendChild(actions);
+    root.appendChild(trail.el);
     questions.forEach(function (q, i) { drawQuestion(i); });
     drawProgress(); drawSummary();
   }
@@ -334,6 +337,8 @@
     var checks = new CLY.Checks(ids, function (id) { return accepted[id].indexOf(normalise(inputs[id] || "")) >= 0; }, tried);
     var fields = {}, tags = {}, notes = [];
     var results = h("div", { "aria-live": "polite" });
+    var trail = CLY.path(ids.length);
+    var walk = function () { trail.set(ids.filter(tried).length); };
 
     var chips = h("ul", { class: "chips" }, bank.map(function (v) {
       var b = h("button", { type: "button", class: "chip", "aria-pressed": "false", onclick: function () {
@@ -349,7 +354,7 @@
       var p = h("p", null, parts.map(function (part) {
         if (typeof part !== "number") return part;
         var f = CLY.blank(part, { label: "Blank " + part + (practice ? ", verb: " + blanks[part].verb : ""), oninput: function (e) {
-          inputs[part] = e.target.value; checks.clearMark(part); f.mark(null); if (checks.checked) drawResults();
+          inputs[part] = e.target.value; checks.clearMark(part); f.mark(null); walk(); if (checks.checked) drawResults();
           if (store) store.set(inputs);
         } });
         if (practice) f.appendChild(h("span", { class: "base", "aria-hidden": "true" }, "(" + blanks[part].verb + ")"));
@@ -418,7 +423,7 @@
       ids.forEach(function (id) { fields[id].input.value = ""; fields[id].mark(null); });
       chips.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("used"); c.setAttribute("aria-pressed", "false"); });
       checkBtn.textContent = "Check answers";
-      drawResults();
+      drawResults(); walk();
       CLY.scrollTo(root);
     }
 
@@ -433,6 +438,8 @@
     root.appendChild(h("div", { class: "passage" }, paras));
     root.appendChild(h("div", { class: "actions" }, checkBtn, tenseBtn, h("button", { type: "button", class: "btn-quiet", onclick: reset }, "Start again")));
     root.appendChild(results);
+    root.appendChild(trail.el);
+    walk();
   }
 
   // ---------- Lesson visuals ----------
@@ -975,6 +982,7 @@
     };
     var count = h("p", { class: "count", "aria-live": "polite" });
     var results = h("div", { "aria-live": "polite" });
+    var trail = CLY.path(allKeys.length);
 
     // Only a note that is new (or has a new hint) draws in; the rest stay still when the page redraws.
     function noteClass(key, state) {
@@ -995,6 +1003,7 @@
       var answered = matchKeys.filter(function (k) { return k in picks; }).length +
         set.transforms.filter(function (t, ti) { return t.blanks.every(function (_, bi) { return (inputs["t" + ti + "-" + bi] || "").trim(); }); }).length;
       count.textContent = answered + " of " + allKeys.length + " answered";
+      trail.set(answered);
     }
 
     function drawItem(gi, i, n) {
@@ -1118,6 +1127,7 @@
     var checkBtn = h("button", { type: "button", class: "btn", onclick: check }, "Check answers");
     root.appendChild(h("div", { class: "actions" }, checkBtn, h("button", { type: "button", class: "btn-quiet", onclick: reset }, "Start again")));
     root.appendChild(results);
+    root.appendChild(trail.el);
     drawAll();
   }
 

@@ -141,6 +141,9 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 .week-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 1.0625rem; color: var(--ink); text-underline-offset: 0.2em; }
 .week-links a[hidden], .week-streak[hidden] { display: none; }
 .week-streak { font-weight: 600; font-size: 1rem; color: var(--leaf-deep); }
+/* the streak fox: asleep until a streak is alive */
+.week { padding-right: 108px; min-height: 108px; }
+.week-fox { position: absolute; right: 8px; top: 50%; width: 92px; height: 92px; margin-top: -46px; object-fit: contain; }
 
 .page > .stickers:first-child { margin-top: 0; }
 .page .hello h2 { font-size: var(--step-2); }

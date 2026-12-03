@@ -394,6 +394,13 @@ A sentence in its CREI tint, led by a square letter badge (C, R, E, I). Used in 
 - **Analysis:** a ruled list (Content / Organisation / Language) under a 2px ink rule, then a mint "To reach Level N" box.
 - **Quoted lines:** quote paper with a level mark, and the source in small slate type.
 
+### Motion that answers the student (since 2026-12-03)
+- **Fox path:** grammar quizzes, tense clozes, conditional matching and sentence rewrites carry a slim path at the foot of the screen; the fox takes one step per answer towards a flag. Never on proofreading, never on the timed challenge.
+- **Swipe flashcards:** once flipped, a card follows the finger; right is "Got it", left is "Again". The buttons stay.
+- **Ring timer:** the cloze paper's 15 minutes show as a ring that empties, red in the last minute. The proofreading paper keeps its own clock.
+- **Streak fox:** beside "This week's challenge", asleep until a streak is alive.
+- With reduced motion, nothing glides or hops; positions simply update.
+
 ### Home: fox, continue, directory
 - **Fox and tip:** the logo fox (tap to hop, 0.38s; it tilts slightly under a mouse) speaks a tip in a mint bubble: the tip, the wrong line with a cross and the right line with a tick (the changed words underlined in red and green), and "Practise this" plus an "Another tip" button.
 - **Continue:** a 1px pencil-edge card naming the last page ("Part B › Story").

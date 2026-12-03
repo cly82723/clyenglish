@@ -133,9 +133,14 @@
           queue.shift();
           draw();
         });
+        // once flipped, the card can be swiped: the swipe presses the same button a tap would
+        CLY.swipe(flip, { ready: function () { return !got.disabled; }, done: function (verdict) {
+          if (flip.isConnected) (verdict === "got" ? got : again).click();
+        } });
         root.appendChild(flip);
         root.appendChild(h("p", { class: "fc-actions" }, again, got));
         root.appendChild(h("p", { class: "fc-left" }, queue.length + (queue.length === 1 ? " card" : " cards") + " left in this round"));
+        root.appendChild(h("p", { class: "fc-left" }, "After flipping, you can swipe: right for Got it, left for Again."));
         flip.focus({ preventScroll: true });
       }
     }
