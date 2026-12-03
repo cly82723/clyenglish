@@ -35,6 +35,12 @@ test("every directory card has its picture, and the picture is decoration only",
   }
 });
 
+test("Paper 1 is shown as coming soon, as a card that is not a link", () => {
+  const soon = directory.match(/<div class="soon-card">.*?<[/]div>/)[0];
+  assert.ok(soon.includes("<b>Paper 1</b>") && soon.includes("Coming soon") && !soon.includes("<a "), soon);
+  assert.ok(fs.existsSync(path.join(root, soon.match(/src="([^"]+)"/)[1])));
+});
+
 test("students are told plainly that the teacher can see them leave the page", () => {
   const source = read("assets/js/challenge.js");
   assert.ok(!source.includes("is recorded"), "the old wording is still there");

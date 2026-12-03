@@ -35,7 +35,7 @@
     return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
   }
   function rowFor(page) {
-    var rows = document.querySelectorAll(".steps .step-link[href]");
+    var rows = document.querySelectorAll(".steps .step-link[href], .pic-cards .pic-card[href]");
     for (var i = 0; i < rows.length; i++) {
       if (pageOf(rows[i].getAttribute("href")) === page) return rows[i].querySelector(".row-title") || rows[i];
     }
