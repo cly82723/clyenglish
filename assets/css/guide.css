@@ -447,6 +447,14 @@ a.q-type { display: inline-block; padding: 11px 0; margin: -11px 0; }
 .fc-card { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1000px; text-align: left; -webkit-tap-highlight-color: transparent; font: inherit; font-size: 1.0625rem; line-height: 1.5; color: var(--ink); }
 .fc-inner { display: grid; transform-style: preserve-3d; transition: transform 0.4s var(--spring); }
 .fc-card.is-flipped .fc-inner { transform: rotateY(180deg); }
+/* swiping: sideways belongs to the card, up and down still scroll the page */
+.fc-card { position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.fc-card img { -webkit-user-drag: none; }
+.fc-card[data-swipe="got"]::after, .fc-card[data-swipe="again"]::after {
+  position: absolute; top: 12px; z-index: 1; padding: 6px 14px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 800 1rem/1 var(--font-display);
+}
+.fc-card[data-swipe="got"]::after { content: "Got it"; left: 12px; }
+.fc-card[data-swipe="again"]::after { content: "Again"; right: 12px; }
 .fc-face {
   grid-area: 1 / 1; min-height: 280px; padding: 22px 20px; background: var(--paper); color: var(--ink);
   border: 1px solid var(--ink); border-radius: 16px; box-shadow: 2px 8px 22px rgb(var(--shade-rgb) / 0.14);

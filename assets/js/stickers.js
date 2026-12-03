@@ -187,8 +187,10 @@
     return "Your streak: " + streak.n + (streak.n === 1 ? " week." : " weeks in a row.");
   }
 
+  function streakFox(streak, now) { return streakLine(streak, now) ? "awake" : "asleep"; }
+
   var pure = {
-    aims: AIMS, nextAims: nextAims, weekForms: weekForms, streakLine: streakLine,
+    aims: AIMS, nextAims: nextAims, weekForms: weekForms, streakLine: streakLine, streakFox: streakFox,
     countedWeeks: countedWeeks, leagueIds: leagueIds, streakId: streakId, weeksToNextStreak: weeksToNextStreak, streakEnds: streakEnds,
     hasRun: hasRun, allRead: allRead, isNewStudent: isNewStudent, practiceIds: practiceIds, addOnce: addOnce, merge: merge,
     lastMinute: lastMinute, collectorIds: collectorIds, pageName: pageName,
@@ -454,8 +456,10 @@
     if (!week) return;
     var forms = weekForms(state.pages), line = week.querySelector("[data-week-streak]");
     week.querySelectorAll("[data-week-form]").forEach(function (a) { a.hidden = forms.indexOf(a.getAttribute("data-week-form")) < 0; });
-    line.textContent = streakLine(state.streak, Date.now());
-    line.hidden = !line.textContent;
+    var now = Date.now();
+    line.textContent = streakLine(state.streak, now) || "Start a streak to wake the fox.";
+    line.hidden = false;
+    week.querySelector("[data-week-fox]").src = "images/fox/streak-" + streakFox(state.streak, now) + ".webp";
   }
 
   /* ---------- Zooming in: a badge and its words, large, in a card over the page ---------- */

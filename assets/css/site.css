@@ -672,6 +672,23 @@ td s { text-decoration-color: var(--avoid); color: var(--ink-soft); }
 /* a picture above a passage: what the text is about, before the first blank */
 .scene-pic { display: block; width: 100%; max-width: 600px; height: auto; aspect-ratio: 3 / 2; margin: 0 0 16px; border: 1px solid var(--edge); border-radius: 14px; background: var(--chest); }
 
+/* the fox on a path: stays at the foot of the screen while its exercise is on screen, and takes one step per answer */
+.fox-path { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 6px 12px; background: var(--paper); border-top: 1px solid var(--edge); }
+.fp-track { position: relative; flex: 1; height: 34px; margin-right: 20px; }
+.fp-track::before, .fp-fill { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 4px; border-radius: 4px; background: var(--chest); }
+.fp-fill { background: var(--leaf); transform: scaleX(0); transform-origin: left; }
+.fp-runner { position: absolute; left: 0; right: 0; top: 1px; pointer-events: none; }
+.fp-runner img { display: block; width: 32px; height: 32px; margin-left: -16px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px var(--edge); }
+.fp-flag { position: absolute; right: -18px; top: 4px; width: 2px; height: 24px; background: var(--ink); }
+.fp-flag::after { content: ""; position: absolute; left: 2px; top: 0; width: 14px; height: 14px; background: var(--leaf); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.fp-count { font: 700 0.9375rem/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .fp-runner, .fp-fill { transition: transform 0.35s var(--ease-out); }
+  .fp-runner img.fp-hop { animation: fp-step 0.35s var(--ease-out); }
+  @keyframes fp-step { 50% { transform: translateY(-7px); } }
+}
+@media print { .fox-path { display: none; } }
+
 /* the fox reacts: a small picture in the corner of a verdict and of a finished set. It only decorates, so it is a
    background; it stays out of the timed challenge while a paper is being sat, and the words keep the full width below it. */
 body:not(.playing) .verdict { background-repeat: no-repeat; background-position: right 10px top 6px; background-size: 60px 60px; }

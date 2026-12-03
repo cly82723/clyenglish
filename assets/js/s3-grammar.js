@@ -279,6 +279,7 @@
     var typed = saved.typed || {}, tries = saved.tries || {}, done = saved.done || {}, firstTry = saved.firstTry || {};
     var kind = saved.kind || {}, kindWrong = saved.kindWrong || {};
     var boxes = {}, summary = h("div", { "aria-live": "polite" }), fresh = new CLY.Fresh();
+    var trail = CLY.path(ids.length);
     // set.whole: the student types the whole new sentence instead of only the missing part
     var marking = function (id) { return set.whole ? wholeSentence(set.items[id]) : set.items[id]; };
     var save = function () { if (store) store.set({ typed: typed, tries: tries, done: done, firstTry: firstTry, kind: kind, kindWrong: kindWrong }); };
@@ -358,6 +359,7 @@
     }
 
     function drawSummary() {
+      trail.set(ids.filter(function (id) { return done[id] || tries[id]; }).length);
       clear(summary);
       if (ids.some(function (id) { return !done[id]; })) return;
       var first = ids.filter(function (id) { return firstTry[id]; }).length;
@@ -390,6 +392,7 @@
     ids.forEach(draw);
     root.appendChild(summary);
     root.appendChild(h("div", { class: "actions" }, h("button", { type: "button", class: "btn-quiet", onclick: reset }, "Start again")));
+    root.appendChild(trail.el);
     drawSummary();
   }
 
@@ -413,7 +416,12 @@
     var score = h("p", { class: "practice-score", "aria-live": "polite" }), filled = h("p");
     var answers = h("div", { class: "practice-answers", "aria-live": "polite" }), actions = h("div", { class: "actions" });
     var save = function () { if (store) store.set({ typed: typed, checked: checked, showing: showing }); };
-    var countFilled = function () { filled.textContent = ids.filter(function (id) { return (typed[id] || "").trim(); }).length + " / " + ids.length + " filled"; };
+    var trail = CLY.path(ids.length);
+    var countFilled = function () {
+      var n = ids.filter(function (id) { return (typed[id] || "").trim(); }).length;
+      filled.textContent = n + " / " + ids.length + " filled";
+      trail.set(n);
+    };
 
     function check() {
       checked = true;
@@ -477,6 +485,7 @@
     root.appendChild(score);
     root.appendChild(actions);
     root.appendChild(answers);
+    root.appendChild(trail.el);
     countFilled();
     drawActions();
     drawAnswers();
