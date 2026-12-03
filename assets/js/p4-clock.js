@@ -24,7 +24,7 @@
   var SVG = "http://www.w3.org/2000/svg";
   var RADIUS = 52;
   var ROUND = 2 * Math.PI * RADIUS;
-  var GAP = 24;   // the reading line sits this far under the stuck dial
+  var GAP = 24;   // on a short screen the reading line stays at least this far under a dial stacked on top
 
   function shape(tag, attrs, parent) {
     var el = document.createElementNS(SVG, tag);
@@ -43,7 +43,7 @@
 
   function build(run) {
     var total = Number(run.getAttribute("data-total"));
-    var items = Array.prototype.slice.call(run.querySelectorAll("ol > li"));
+    var items = Array.prototype.slice.call(run.querySelectorAll(".clock-stages > li"));
     var dial = document.createElement("div");
     dial.className = "clock-dial";
     dial.setAttribute("aria-hidden", "true");
@@ -78,8 +78,8 @@
       var box = li.getBoundingClientRect();
       return { top: box.top, height: box.height, from: Number(li.getAttribute("data-from")), to: Number(li.getAttribute("data-to")) };
     });
-    clock.run.style.setProperty("--dial", clock.dial.offsetHeight + "px");
-    var line = clock.dial.offsetHeight + GAP;
+    // the middle of the screen, where the eyes are
+    var line = Math.max(window.innerHeight / 2, clock.dial.offsetHeight + GAP);
     var now = read(stages, line);
     var share = now.time / clock.total;
     var started = line >= stages[0].top;

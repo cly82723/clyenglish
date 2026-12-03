@@ -566,17 +566,16 @@ html[data-lite] .fc-inner { transition-duration: 0.2s; }
 
 /* ---------- Paper 4: timed lists, with a dial that follows the scroll (p4-clock.js) ---------- */
 .clock-run { margin: 14px 0 20px; }
-.clock-run ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.clock-run li { padding: 12px 14px; border: 2px solid var(--edge); border-radius: 14px; background: var(--paper); }
-.clock-run li > div { display: grid; gap: 4px; }
-/* while its time is running, a card's words wait just under the dial instead of scrolling away behind it */
-.clock-run.live li > div { position: sticky; top: calc(var(--dial, 134px) + 14px); }
-.clock-run li small { font: 700 0.875rem/1.3 var(--font-display); color: var(--sky); }
-.clock-run li b { font-weight: 400; font-size: 1.125rem; line-height: 1.45; }
-/* only with the dial: each card is as tall as its share of the time, so scrolling past it takes that long */
-.clock-run.live li { min-height: var(--h); }
-.clock-run li.now { border-color: var(--fox); background: var(--chest); }
-.clock-run li.done { color: var(--ink-soft); }
+.clock-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.clock-run .clock-stages > li { margin: 0; padding: 14px 16px; border: 2px solid var(--edge); border-radius: 14px; background: var(--paper); }
+.clock-stages > li > :last-child { margin-bottom: 0; }
+.clock-stages small { display: block; margin-bottom: 4px; font: 700 0.875rem/1.3 var(--font-display); color: var(--sky); }
+.clock-stages .stage-title { display: block; margin-bottom: 8px; font: 700 1.125rem/1.4 var(--font-display); }
+.clock-stages h4 { margin: 18px 0 6px; font: 700 1rem/1.3 var(--font-display); }
+.clock-stages ul { margin: 0 0 14px; padding-left: 1.3em; }
+.clock-run.live .clock-stages > li { min-height: var(--h); }
+.clock-run .clock-stages > li.now { border-color: var(--fox); background: var(--chest); }
+.clock-run .clock-stages > li.done { color: var(--ink-soft); }
 .clock-dial { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-bottom: 12px; background: var(--paper); border-bottom: 2px solid var(--rule); }
 .clock-dial svg { flex: none; width: 112px; height: 112px; }
 .clock-dial svg circle { fill: none; }
@@ -591,4 +590,10 @@ html[data-lite] .fc-inner { transition-duration: 0.2s; }
 .discussion-clocks { margin: 0 0 28px; }
 .discussion-clocks h3 { margin: 28px 0 0; }
 .discussion-clocks h3 span { display: block; font: 400 0.9375rem/1.4 var(--font-body); color: var(--ink-soft); letter-spacing: 0; }
-@media print { .clock-dial { display: none; } .clock-run.live li { min-height: 0; } }
+/* iPad and PC: the dial waits beside the cards at the middle of the screen, so nothing is read off the top edge */
+@media (min-width: 761px) {
+  .clock-run.live { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .clock-run.live .clock-dial { top: max(12px, calc(50vh - 130px)); flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; padding: 0; border-bottom: 0; background: none; }
+  .clock-run.live .clock-dial svg { width: 156px; height: 156px; }
+}
+@media print { .clock-dial { display: none; } .clock-run.live { display: block; } .clock-run.live .clock-stages > li { min-height: 0; } }

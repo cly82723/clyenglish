@@ -8,11 +8,11 @@ const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "paper-4.html"), "utf8");
 const clocks = require(path.join(root, "assets", "js", "p4-clock.js"));
 
-const runs = [...html.matchAll(/<div class="clock-run" data-clock="([^"]+)" data-total="(\d+)"[^>]*>([\s\S]*?)<\/ol>/g)]
+const runs = [...html.matchAll(/<div class="clock-run" data-clock="([^"]+)" data-total="(\d+)"[^>]*>([\s\S]*?)<\/ol>\r?\n\s*<\/div>/g)]
   .map(([, id, total, body]) => ({
     id,
     total: Number(total),
-    stages: [...body.matchAll(/<li data-from="(\d+)" data-to="(\d+)"/g)].map((m) => ({ from: Number(m[1]), to: Number(m[2]) })),
+    stages: [...body.matchAll(/<li(?: id="[a-z-]+")? data-from="(\d+)" data-to="(\d+)"/g)].map((m) => ({ from: Number(m[1]), to: Number(m[2]) })),
   }));
 
 test("the four clocks are in the order a candidate meets them", () => {
@@ -36,10 +36,23 @@ test("each clock's stages run forward from 0 to its total without gaps", () => {
   }
 });
 
-test("each card keeps its words in one wrapper, so they can stay on screen under the dial", () => {
-  const cards = [...html.matchAll(/<li data-from="\d+" data-to="\d+"[^>]*>(.*?)<\/li>/g)];
+test("every timed card has a title, and its words scroll with the page", () => {
+  const cards = html.split(/<li(?: id="[a-z-]+")? data-from=/).slice(1);
   assert.strictEqual(cards.length, 13);
-  for (const [, body] of cards) assert.ok(/^<div>.*<\/div>$/.test(body), body);
+  for (const card of cards) assert.ok(/class="stage-title"/.test(card.slice(0, 300)), card.slice(0, 80));
+  const css = fs.readFileSync(path.join(root, "assets", "css", "guide.css"), "utf8");
+  assert.ok(!/clock-stages[^{}]*\{[^}]*position:\s*sticky/.test(css), "words being read must not be pinned");
+});
+
+test("the speaking tips sit with their timers, in the order of speaking", () => {
+  const section = html.slice(html.indexOf('class="discussion-clocks"'), html.indexOf("</section>", html.indexOf('class="discussion-clocks"')));
+  const order = ['id="open"', "Good morning (afternoon) everyone.", "Watch the grammar", 'id="timing"', 'id="respond"', "Disagreeing", 'id="own"', "five or six sentences", 'id="invite"', "Move to the next question", 'id="one-minute"', "A frame:", "memorised opening"];
+  order.reduce((last, text) => {
+    const at = section.indexOf(text);
+    assert.ok(at > last, text + " is missing or out of order");
+    return at;
+  }, -1);
+  assert.ok(!section.includes("<details"), "the tips should be open beside the timer");
 });
 
 test("the time follows how far down its stage the reading line is", () => {

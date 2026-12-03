@@ -1478,7 +1478,9 @@ body:has(.hub) .back-cover { max-width: 1040px; }
 @media (max-width: 760px) {
   .cover { padding-top: 12px; row-gap: 8px; }   /* the brand and the tabs sit closer */
   .brand { gap: 12px; }
-  .brand img { width: 48px; height: 48px; }
+  /* on a small phone the page's name wraps beside the menu button instead of dropping to a line of its own */
+  .cover:not(.cover-home) .brand { flex: 1 1 0; min-width: 0; }
+  .brand img { flex: none; width: 48px; height: 48px; }
   .brand-name { font-size: 1.35rem; }
   .brand-sub { font-size: 0.875rem; margin-top: 2px; }
 
