@@ -397,7 +397,7 @@ A sentence in its CREI tint, led by a square letter badge (C, R, E, I). Used in 
 ### Home: fox, continue, directory
 - **Fox and tip:** the logo fox (tap to hop, 0.38s; it tilts slightly under a mouse) speaks a tip in a mint bubble: the tip, the wrong line with a cross and the right line with a tick (the changed words underlined in red and green), and "Practise this" plus an "Another tip" button.
 - **Continue:** a 1px pencil-edge card naming the last page ("Part B › Story").
-- **Directory:** Senior then Junior, each form as a square mark followed by 44px pill links.
+- **Directory (picture cards since 2026-12-03):** Junior then Senior, each heading followed by 108px notecards in the style of the share cards: 16px corners, pencil-ink border, mint ground, the name and one short line on the left, the fox doing that thing on the right (`images/cards/`, decoration only). One column on narrow screens, two where a card has 220px; an odd card out takes the whole row. The name is real text, never part of the picture.
 - **Climbing sentence:** one sentence stepped Level 2 → 5** by the student, the changed words drawn with the highlighter.
 
 ### Practice pages (Grammar, Vocab)

@@ -1236,15 +1236,22 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
 /* the directory: every form, every guide, one tap away */
 .directory { margin: 36px 0 0; }
 .directory > h2 { font-size: var(--step-3); margin: 0 0 18px; }
-.directory ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.directory li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.directory .form-mark { width: 5em; margin-right: 6px; }
+.directory ul { list-style: none; margin: 0; padding: 0; }
+.directory li { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 20px; }
+.directory .form-mark { grid-column: 1 / -1; font-size: 1.125rem; }
+/* a notecard for each place: the name on the left, the fox doing that thing on the right.
+   The mint is the pictures' own background, so their edges don't show. */
 .directory li a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
-  font: 600 1rem/1.2 var(--font-display); color: var(--ink); text-decoration: none;
-  border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--paper);
+  display: flex; justify-content: space-between; height: 108px; overflow: hidden;
+  color: var(--ink); text-decoration: none; background: #e0fde8; border: 1px solid var(--ink); border-radius: 16px;
+  box-shadow: 2px 6px 16px rgb(var(--shade-rgb) / 0.14);
 }
-@media (hover: hover) { .directory li a:hover { background: var(--chest); border-color: var(--ink); } }
+.directory li a > span { display: grid; align-content: center; gap: 4px; min-width: 0; padding-left: 16px; }
+.directory li a b { font: 800 1.1875rem/1.15 var(--font-display); letter-spacing: -0.01em; }
+.directory li a small { font-size: 0.875rem; line-height: 1.3; }
+.directory li a img { flex: none; width: auto; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
+.directory li a:last-child:nth-of-type(odd) { grid-column: 1 / -1; }   /* an odd one out takes the whole row */
+@media (hover: hover) { .directory li a:hover { box-shadow: 2px 10px 22px rgb(var(--shade-rgb) / 0.26); } .directory li a:hover b { text-decoration: underline; text-underline-offset: 0.2em; } }
 
 /* one sentence, rewritten from Level 2 to 5**: the student climbs, the highlighter marks what changed */
 .levelup { margin: 48px 0 0; border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }
@@ -1448,7 +1455,6 @@ body:has(.hub) .back-cover { max-width: 1040px; }
   .label dd { padding: 0; border: 0; background: none; font-size: 0.875rem; color: var(--ink-soft); }
   .label dd + dt + dd::before { content: "·"; margin: 0 8px; }
 
-  .directory li a { padding: 0 13px; }
 }
 
 /* ---------- Motion details ---------- */

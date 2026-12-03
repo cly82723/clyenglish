@@ -19,9 +19,19 @@ test("the home directory has a Junior row and a Senior row holding every feature
 test("every directory link names its level in its label, for screen readers", () => {
   for (const row of directory.match(/<li>.*?<[/]li>/g)) {
     const level = row.match(/class="form-mark">([A-Za-z]+)</)[1];
-    for (const link of row.match(/<a [^>]*>[^<]*<[/]a>/g)) {
+    for (const link of row.match(/<a [^>]*>.*?<[/]a>/g)) {
       assert.ok(link.includes('aria-label="' + level + " secondary"), "no level in: " + link);
     }
+  }
+});
+
+test("every directory card has its picture, and the picture is decoration only", () => {
+  const cards = directory.match(/<a [^>]*>.*?<[/]a>/g);
+  assert.strictEqual(cards.length, 7);
+  for (const card of cards) {
+    const picture = card.match(/<img src="(images\/cards\/[a-z0-9-]+\.webp)" alt="" width="\d+" height="\d+">/);
+    assert.ok(picture, "no picture in: " + card);
+    assert.ok(fs.existsSync(path.join(root, picture[1])), picture[1]);
   }
 });
 
