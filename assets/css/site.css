@@ -1109,7 +1109,11 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
 @media (max-width: 700px) {
   .back-cover {
     padding-top: calc(var(--print-h, 56.25vw) + 20px);
-    background: var(--paper) var(--print-s, none) center top / 100% auto no-repeat;
+    /* the picture melts into the paper above and below it, so it has no hard edge */
+    background:
+      linear-gradient(to bottom, var(--paper), rgb(var(--paper-rgb) / 0) 56px, rgb(var(--paper-rgb) / 0) calc(var(--print-h, 56.25vw) - 72px), var(--paper) var(--print-h, 56.25vw), rgb(var(--paper-rgb) / 0) var(--print-h, 56.25vw)),
+      var(--print-s, none) center top / 100% auto no-repeat,
+      var(--paper);
   }
 }
 
