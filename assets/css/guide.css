@@ -335,6 +335,22 @@ a.q-type { display: inline-block; padding: 11px 0; margin: -11px 0; }
 @media (hover: hover) { .step-link:hover .row-title { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; } }
 .step-link:focus-visible { outline-offset: 2px; }
 @media (max-width: 760px) { .step-link > .row-eg { display: none; } }
+
+/* a hub's topics as notecards without pictures: one card for each unit, its topics listed inside */
+.card-rows { display: grid; gap: 14px; }
+.unit-card {
+  padding: 0 14px 2px; background: #e0fde8; border: 1px solid var(--ink); border-radius: 16px;
+  box-shadow: 2px 6px 16px rgb(var(--shade-rgb) / 0.14);
+}
+.card-rows .unit-card > .rows-group { margin: 16px 0 6px; }
+.card-rows .unit-card > .step-link { border-top: 1px solid rgb(var(--ink-rgb) / 0.18); border-bottom: 0; }
+.card-rows .row-mark { background: var(--paper); }
+@media (min-width: 761px) {
+  .card-rows { display: block; columns: 2; column-gap: 18px; }
+  .unit-card { break-inside: avoid; margin-bottom: 18px; padding: 4px 20px; }
+  .column.rows:not(.step-page) .card-rows .step-link { padding: 16px 0; }
+  .column.rows:not(.step-page) .card-rows .step-link .row-title { font-size: var(--step-1); }
+}
 .step-back { margin: 0 0 14px; font: 600 0.9375rem/1.3 var(--font-display); }
 .step-back a { color: var(--sky); }
 .step-back a::before { content: "\2190\00a0"; }
@@ -547,3 +563,32 @@ html[data-lite] .fc-inner { transition-duration: 0.2s; }
 .try-this { margin: 14px 0 0; padding: 10px 12px; background: var(--chest); border-radius: 8px; }
 .try-this > :first-child { margin-top: 0; }
 .try-this > :last-child { margin-bottom: 0; }
+
+/* ---------- Paper 4: timed lists, with a dial that follows the scroll (p4-clock.js) ---------- */
+.clock-run { margin: 14px 0 20px; }
+.clock-run ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.clock-run li { padding: 12px 14px; border: 2px solid var(--edge); border-radius: 14px; background: var(--paper); }
+.clock-run li > div { display: grid; gap: 4px; }
+/* while its time is running, a card's words wait just under the dial instead of scrolling away behind it */
+.clock-run.live li > div { position: sticky; top: calc(var(--dial, 134px) + 14px); }
+.clock-run li small { font: 700 0.875rem/1.3 var(--font-display); color: var(--sky); }
+.clock-run li b { font-weight: 400; font-size: 1.125rem; line-height: 1.45; }
+/* only with the dial: each card is as tall as its share of the time, so scrolling past it takes that long */
+.clock-run.live li { min-height: var(--h); }
+.clock-run li.now { border-color: var(--fox); background: var(--chest); }
+.clock-run li.done { color: var(--ink-soft); }
+.clock-dial { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 16px; padding: 10px 0; margin-bottom: 12px; background: var(--paper); border-bottom: 2px solid var(--rule); }
+.clock-dial svg { flex: none; width: 112px; height: 112px; }
+.clock-dial svg circle { fill: none; }
+.clock-dial svg .track { stroke: var(--chest); stroke-width: 14; }
+.clock-dial svg .fill { stroke: var(--fox); stroke-width: 14; }
+.clock-dial svg .cut { stroke: var(--paper); stroke-width: 4; }
+.clock-dial svg .knob { fill: var(--ink); stroke: var(--paper); stroke-width: 3; }
+.clock-dial span { display: block; }
+.clock-kicker { font: 700 0.9375rem/1.3 var(--font-display); color: var(--sky); }
+.clock-digits { font: 800 3.25rem/1.05 var(--font-display); font-variant-numeric: tabular-nums; }
+.clock-total { font-size: 0.875rem; color: var(--ink-soft); }
+.discussion-clocks { margin: 0 0 28px; }
+.discussion-clocks h3 { margin: 28px 0 0; }
+.discussion-clocks h3 span { display: block; font: 400 0.9375rem/1.4 var(--font-body); color: var(--ink-soft); letter-spacing: 0; }
+@media print { .clock-dial { display: none; } .clock-run.live li { min-height: 0; } }

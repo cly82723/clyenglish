@@ -401,6 +401,9 @@ A sentence in its CREI tint, led by a square letter badge (C, R, E, I). Used in 
 - **Skill cards (Paper 2 and Paper 3):** every skill has its own card of the same kind (`.pic-card`, 116px) that opens its page directly, each with the fox doing that skill, grouped under plain headings. A finished lesson shows its Done tick on the card; each group reads its own `data-done-key`. Part A and Part B keep a small link to their hub pages under their cards.
 - **Home order (since 2026-12-03):** title, then today's word beside the fox's tip, then badges, then the directory. No separate weekly challenge block; from 1024px the sheets stretch to the page width and the directory runs three across. The writing drill and the sentence ladder live on Paper 2 (ladder above the cards, drill below).
 - **Paper 4 card:** a two-frame yapping loop in the rough look of an old GIF, with a still picture under reduced motion.
+- **Unit cards (S.3 Grammar):** one picture-free card for each unit with its topics listed inside (`.card-rows`, `.unit-card`), two columns from 761px.
+- **Scroll clocks (Paper 4):** a timed list under a sticky dial (`.clock-run`, `p4-clock.js`). The time follows the reader's scroll, each card's height is its share of the time, and its words wait under the dial while it runs. The current card is marked by an orange border and mint ground, never a size change. With reduced motion or no script it is a plain timed list.
+- **Phone foot picture:** it fades into the paper above and below, with no hard edge.
 - **Hub pages from 761px:** the sheet is one page of ruled paper with a margin line; skill cards are 176px, two across, and hub rows use larger titles. Lesson pages stay plain.
 - **Climbing sentence:** one sentence stepped Level 2 → 5** by the student, the changed words drawn with the highlighter.
 
