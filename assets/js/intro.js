@@ -1,7 +1,6 @@
 /* CLY English — the opening on the home page (index.html): the fox runs across a field, leaps, curls into a ball,
-   spins and unfolds as the logo, which then lands on the notebook's cover. The first time it plays in full (about
-   4 seconds); on later visits only the spin, unfolding and landing (about 2 seconds); once in a visit. A tap or any
-   key skips it. It never plays with reduced motion or data saving, on a link to part of the page, or when arriving
+   spins and unfolds as the logo, which then lands on the notebook's cover. It plays in full (about 4 seconds) on a
+   first visit only. A tap or any key skips it. It never plays with reduced motion or data saving, on a link to part of the page, or when arriving
    from another page of this site, and if the video can't start quickly the page simply appears.
    Loaded in the head, so the cover is up before the page is first painted.
    To watch it again: index.html?intro=full or ?intro=short */
@@ -9,7 +8,7 @@
   "use strict";
 
   var SEEN_VISIT = "cly:intro";          // sessionStorage: played in this visit
-  var SEEN_EVER = "cly:intro-seen";      // localStorage: the full run has been seen on this device
+  var SEEN_EVER = "cly:intro-seen";      // localStorage: it has been seen on this device
   var WAIT_FOR_VIDEO_MS = 1500;
   var LONGEST_MS = 7000;                 // whatever goes wrong, the page is never covered for longer
   var SETTLE_MS = 140, FLY_MS = 560, LAND_MS = 260;
@@ -22,7 +21,7 @@
     if (env.reduceMotion) return "";
     if (forced) return forced[1];
     if (env.saveData || env.hash || env.fromSite || env.seenVisit !== null && env.seenVisit !== undefined) return "";
-    return env.seenEver ? "short" : "full";
+    return env.seenEver ? "" : "full";
   }
 
   window.CLY_INTRO = { decide: decide };

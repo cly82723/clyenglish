@@ -41,8 +41,8 @@ test("Paper 1 is shown as coming soon, as a card that is not a link", () => {
   assert.ok(fs.existsSync(path.join(root, soon.match(/src="([^"]+)"/)[1])));
 });
 
-test("Home runs today's word and tip, then badges, then the cards, with no separate challenge links", () => {
-  const order = ['data-word-card', 'class="tip-day"', 'id="stickers"', 'id="directory"'].map((s) => html.indexOf(s));
+test("Home runs today's word, the tip, then badges, then the cards, with no separate challenge links", () => {
+  const order = ['data-skill-button', 'class="tip-day"', 'id="stickers"', 'id="directory"'].map((s) => html.indexOf(s));
   assert.ok(order.every((at) => at > 0), "a part of the home page is missing: " + order);
   assert.deepStrictEqual(order, [...order].sort((a, b) => a - b));
   assert.ok(!html.includes("league-call") && !html.includes('class="levelup"') && !html.includes("data-drill"));
