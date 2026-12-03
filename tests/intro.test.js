@@ -12,9 +12,9 @@ vm.runInNewContext(read("assets/js/intro.js"), { window });
 const decide = window.CLY_INTRO.decide;
 const first = { search: "", hash: "", reduceMotion: false, saveData: false, fromSite: false, seenVisit: null, seenEver: null };
 
-test("opening: in full the first time, short on later visits, once in a visit", () => {
+test("opening: in full on a first visit, and never again on that device", () => {
   assert.strictEqual(decide(first), "full");
-  assert.strictEqual(decide({ ...first, seenEver: "1" }), "short");
+  assert.strictEqual(decide({ ...first, seenEver: "1" }), "");
   assert.strictEqual(decide({ ...first, seenEver: "1", seenVisit: "1" }), "");
 });
 

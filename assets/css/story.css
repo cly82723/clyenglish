@@ -1,7 +1,6 @@
-/* CLY English — the home page as a scroll story (index.html only). Builds on site.css and motion.css.
-   An exercise book made of real 3D faces stays in view and turns as the page scrolls; fox stickers and loose
-   sheets drift past at three depths. story.js moves them; with reduced motion they stand still and the page is
-   a plain stack of sheets. The stage is decoration: everything a student needs is in the sheets. */
+/* CLY English — the home page (index.html only). Builds on site.css and motion.css.
+   One exercise book made of real 3D faces stands beside the title and moves only when it is tapped: the cover
+   opens on today's word, and the page changes for the next one. Below it, plain sheets of paper. */
 
 /* ---------- The tab row stays at the top of the story ---------- */
 
@@ -21,44 +20,26 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 .cover-home .brand img { width: 44px; height: 44px; box-shadow: none; }
 .cover-home .brand-name { font-size: 1.25rem; }
 
-/* ---------- The stage: fixed behind the sheets, in front of the headline ---------- */
-
-.stage {
-  position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
-  perspective: 1500px; perspective-origin: 62% 46%;
-}
-/* A wash of colour over the cover picture, behind the headline and the stage. It follows the stage in the page,
-   so it can change with the scene, and with the form a student points at. */
-.stage-tint { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgb(var(--tint, 214 236 247) / 0.46); transition: background-color 0.7s ease; }
-.stage[data-scene="forms"] + .stage-tint { --tint: 232 245 236; }
-.stage[data-scene="league"] + .stage-tint { --tint: 255 228 200; }
-.stage[data-scene="learn"] + .stage-tint { --tint: 246 250 255; }
-.stage[data-form="s3"] + .stage-tint { --tint: 220 239 226; }
-.stage[data-form="s4"] + .stage-tint { --tint: 220 232 247; }
-.stage[data-form="s5"] + .stage-tint { --tint: 255 241 227; }
-.stage[data-form="s6"] + .stage-tint { --tint: 236 228 244; }
-/* the book has a plain cover, as a real exercise book does: one colour for each form, never a picture */
-.stage[data-form="s3"] { --book-cover: var(--leaf); }
-.stage[data-form="s4"] { --book-cover: var(--sky); }
-.stage[data-form="s5"] { --book-cover: var(--crei-impact); }
-.stage[data-form="s6"] { --book-cover: var(--ink); }
+/* A wash of colour over the cover picture, behind everything on the page. */
+.stage-tint { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgb(214 236 247 / 0.46); }
 
 /* ---------- The exercise book: six faces and a cover on a hinge ---------- */
 
+/* the notebook belongs to the first screen and scrolls away with it */
+.desk { position: absolute; inset: 0; pointer-events: none; perspective: 1500px; }
 .book {
   --bw: clamp(170px, 21vw, 310px);          /* width; height and thickness follow from it */
   --bh: calc(var(--bw) * 1.36);
   --bd: calc(var(--bw) * 0.11);
-  position: absolute; left: 73%; top: 54%;
+  position: absolute; left: 80%; top: 50%;
   width: var(--bw); height: var(--bh);
   margin: calc(var(--bh) / -2) 0 0 calc(var(--bw) / -2);
   transform-style: preserve-3d;
-  /* story.js sets these as the page scrolls; the fallbacks are the pose it rests in without the script */
-  transform:
-    translate3d(calc(var(--x, 0) * 1vw), calc(var(--y, 2) * 1vh), 0)
-    rotateX(calc(var(--rx, 10) * 1deg)) rotateY(calc(var(--ry, -34) * 1deg)) rotateZ(calc(var(--rz, -5) * 1deg))
-    scale(var(--s, 1));
+  transform: rotateX(6deg) rotateY(-16deg) rotateZ(-3deg);   /* shut, turned a little to show its thickness */
+  pointer-events: auto; cursor: pointer;
 }
+/* opened: it slides right by about half the cover, so cover and page are both in view */
+.book.open { --open: -158; transform: translate3d(calc(var(--bw) * 0.45), 0, 0) rotateX(6deg) rotateY(8deg); }
 .book-face { position: absolute; inset: 0; backface-visibility: hidden; }
 .book-back { transform: translateZ(calc(var(--bd) / -2)) rotateY(180deg); background: var(--leaf-deep); border-radius: 10px 4px 4px 10px; }
 .book-spine { inset: 0 auto 0 calc(var(--bd) / -2); width: var(--bd); transform: rotateY(-90deg); background: var(--book-spine); backface-visibility: visible; }
@@ -81,25 +62,23 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 .word-word { font: 800 calc(var(--bw) * 0.092)/1.15 var(--font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .word-eg { font: 400 calc(var(--bw) * 0.062)/1.35 var(--font-body); overflow-wrap: anywhere; }
 .word-topic { justify-self: start; padding: 0.2em 0.7em; border: 1px solid var(--edge); border-radius: 999px; font: 600 calc(var(--bw) * 0.048)/1.2 var(--font-display); color: var(--ink-soft); }
-/* the notebook is the one thing on the stage that can be tapped */
-.book { pointer-events: auto; cursor: pointer; opacity: var(--o, 1); }
-/* packed away: it cannot be tapped through the bag */
-.book.away { pointer-events: none; }
-/* opening and shutting on a tap takes a moment; following the scroll does not */
-.book.turning, .book.turning .book-front { transition: transform 0.8s var(--spring), opacity 0.3s var(--ease-colour); }
-@media (prefers-reduced-motion: no-preference) { .book, .floater { will-change: transform; } }
+@media (prefers-reduced-motion: no-preference) {
+  .book, .book-front { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .book { will-change: transform; }
+}
 /* "Next word": the four lines of the page fade up together, so a student sees the word has changed (story.js adds
    .new-word). Off in lite mode and with reduced motion, where the words simply change. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-lite]) .book-page.new-word > * { animation: word-in 0.2s var(--ease-out) both; }
+  html:not([data-lite]) .book.new-word .book-page > * { animation: word-in 0.2s var(--ease-out) both; }
 }
 @keyframes word-in { from { opacity: 0; transform: translateY(3px); } }
-/* the same skill in plain text, with its link, beside the headline */
+/* the same word in plain text, with its link, under the headline */
+.skill-said[hidden] { display: none; }
 .skill-peek { margin: 22px 0 0; }
 .badges-new { margin: 14px 0 0; font: 600 1rem/1.4 var(--font-display); }
 .badges-new a { display: inline-flex; align-items: center; min-height: 44px; color: var(--leaf-deep); text-underline-offset: 0.2em; }
 .skill-said { margin: 14px 0 0; max-width: 34ch; font: 600 var(--step-0)/1.5 var(--font-display); }
-.skill-said a { white-space: nowrap; }
+.skill-said a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 
 .book-front {
   position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%;
@@ -119,7 +98,7 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
    most by the spine, and by at most 15%. Off in lite mode and with reduced motion, where the cover keeps its one shade. */
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-lite]) .book-outside::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; transition: opacity 0.7s ease;
     background: linear-gradient(90deg, rgb(var(--shade-rgb)), rgb(var(--shade-rgb) / 0.7));
     opacity: clamp(0, calc(var(--open, 0) / -158 * 0.15), 0.15);
   }
@@ -133,31 +112,11 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 .book-label small { display: block; margin-top: 4%; font: 700 calc(var(--bw) * 0.052)/1.2 var(--font-display); color: var(--ink); }
 .book-outside img { width: 46%; height: auto; border-radius: 50%; background: var(--paper); }
 
-/* ---------- Things drifting past: far ones small and soft, near ones large and sharp ---------- */
-
-.floater {
-  position: absolute; top: 0; height: auto;
-  transform: translate3d(calc(var(--px, 0) * 1px - 50%), calc(var(--fy, 0) * 1px), 0) rotate(calc(var(--fr, 0) * 1deg));
-}
-/* depth is a light touch: far ones a little soft and a little faded, middle and near ones clear, so every drawing can be made out */
-.floater.far { filter: blur(1.2px); opacity: 0.82; }
-.floater.mid { filter: none; opacity: 1; }
-.sheet-paper {
-  aspect-ratio: 3 / 4; border: 1px solid var(--edge); border-radius: 3px;
-  background: repeating-linear-gradient(var(--paper) 0 11px, var(--rule) 11px 12px);
-}
-/* before the script places them, and for anyone without it, they stay out of sight */
-.no-js .floaters, .floater:not([style]) { visibility: hidden; }
-
-/* ---------- The scenes: one screen each ---------- */
+/* ---------- The title, then the sheets one after another ---------- */
 
 .story { position: relative; }
-.scene {
-  display: grid; align-content: center;
-  min-height: 100vh; min-height: 100svh;
-  max-width: 1240px; margin: 0 auto; padding: 72px var(--gutter) 64px;
-}
-/* a sheet of the book: the same white paper every other page is printed on, above the stage */
+.scene { max-width: 1240px; margin: 0 auto; padding: 16px var(--gutter); }
+/* a sheet of the book: the same white paper every other page is printed on */
 .scene .page {
   position: relative; z-index: 2; width: min(100%, 580px);
   padding: 32px clamp(20px, 3vw, 40px) 36px;
@@ -166,140 +125,57 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 .page > :first-child { margin-top: 0; }
 .page .directory { margin-top: 0; }
 
-/* the headline sits behind the book, so the book crosses it */
-.scene-title { position: relative; z-index: 0; }
+.scene-title { position: relative; z-index: 0; display: grid; align-content: center; padding-block: 72px 64px; }
+/* the words are only as wide as themselves, so the notebook beside them can be tapped */
+.scene-title h1, .scene-line, .scene-sub, .skill-peek, .badges-new { position: relative; justify-self: start; }
 .scene-title h1 { font: 800 clamp(3.4rem, 13.5vw, 12rem)/0.9 var(--font-display); letter-spacing: -0.04em; }
-/* beside the notebook the name has to stop short of it, so that all of it can be read */
-@media (min-width: 761px) { .scene-title h1 { font-size: clamp(3.4rem, 10.8vw, 10rem); } }
 .scene-line { margin: 0.2em 0 0; font: 700 clamp(1.7rem, 4.4vw, 3.8rem)/1 var(--font-display); letter-spacing: -0.03em; color: var(--leaf-deep); }
 .scene-sub { margin: 20px 0 0; font: 600 var(--step-1)/1.3 var(--font-display); color: var(--ink-soft); }
-.scroll-hint { position: absolute; left: var(--gutter); bottom: 28px; margin: 0; font: 700 1rem/1 var(--font-display); }
-.scroll-hint::after { content: ""; display: block; width: 2px; height: 34px; margin: 8px 0 0 4px; background: var(--ink); transform-origin: top; }
 
 .page > .stickers:first-child { margin-top: 0; }
 .page .hello h2 { font-size: var(--step-2); }
 .page .tip-day { margin-top: 20px; }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* three draws, then still: a hint that never stops pulls the eye from the page */
-  .scroll-hint::after { animation: hint 1.8s var(--ease-out) 3; }
-  @keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+/* one press on this page: a control goes in a little, without lifting or tilting */
+.home .held.held.held.held { transform: scale(0.97); box-shadow: none; background-image: none; transition: transform 100ms ease-out; }
+
+/* beside the notebook the name has to stop short of it, so that all of it can be read. The page of the notebook is
+   the readable copy of the word, so the words under the button are for screen readers */
+@media (min-width: 761px) {
+  .scene-title { min-height: min(78svh, 44rem); }
+  .scene-title h1 { font-size: clamp(3.4rem, 10.8vw, 10rem); }
+  .scene .page { width: 100%; }
+  .skill-said span.said-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
-/* ---------- The bag: where the notebook is packed away, and the button that takes it out again ---------- */
-
-/* Two pieces in the same place: .bag-back (the white disc, the bag's back wall, handle and inside) and the button
-   .bag (the bag's front and its flap). story.js gives both the same classes, so they move as one; only their
-   stacking differs, which lets the notebook drop in between. */
-.bag, .bag-back {
-  position: fixed; left: 16px; bottom: 16px; z-index: 6;
-  width: 56px; height: 56px; padding: 4px; border: 0; border-radius: 50%;
-  transform-origin: 50% 100%; transition: transform 0.35s var(--ease-out);
-}
-.bag-back { background: var(--paper); box-shadow: 1px 6px 18px rgb(var(--shade-rgb) / 0.25); pointer-events: none; }
-.bag { background: none; cursor: pointer; }
-.bag[hidden], .bag-back[hidden] { display: none; }
-.bag-art { position: relative; display: block; width: 100%; height: 100%; perspective: 120px; }
-.bag-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the flap hinges along its top edge, which in the drawing sits 21% of the way down */
-.bag-flap { transform-origin: 50% 21%; transition: transform 0.3s var(--ease-out), filter 0.3s var(--ease-out); }
-/* while the notebook is going in, the bag is larger and its flap is thrown right back over the top */
-.bag.packing, .bag-back.packing { transform: scale(1.6); }
-.bag.lid-up .bag-flap { transform: rotateX(160deg); filter: brightness(0.72); }
-@media (prefers-reduced-motion: no-preference) {
-  /* it arrives with a hop as the notebook starts to shut, and takes the notebook's weight when it lands */
-  .bag:not([hidden]), .bag-back:not([hidden]) { animation: bag-in 0.4s var(--ease-out); }
-  @keyframes bag-in { from { opacity: 0; transform: translateY(24px) scale(0.9); } }
-  .bag.gulp .bag-art, .bag-back.gulp .bag-art { animation: bag-gulp 0.55s var(--ease-out); transform-origin: 50% 100%; }
-  @keyframes bag-gulp {
-    0% { transform: none; }
-    28% { transform: scale(1.14, 0.8); }
-    58% { transform: scale(0.94, 1.1); }
-    80% { transform: scale(1.03, 0.97); }
-    100% { transform: none; }
-  }
-}
-
-/* Being packed: the notebook crosses in front of the page on its way to the bag. It is see-through for the trip
-   (story.js) and taps go straight through it, so it never hides a word for long or blocks a link. */
-.stage.packing { z-index: 7; }
-.bag.swallows { z-index: 8; }
-.stage.packing .book { pointer-events: none; }
-.floaters { transition: opacity 0.25s var(--ease-colour); }
-.stage.quiet .floaters { opacity: 0; }
-.stage.packing .floaters { visibility: hidden; }
-
-/* Taken out of the bag: the stage comes in front of everything, over a dimmed page; a tap anywhere puts it back. */
-.stage.front { z-index: 8; pointer-events: auto; background: rgb(var(--ink-rgb) / 0.5); }
-.stage.front .floaters { visibility: hidden; }
+/* iPads and small laptops: the notebook stands further in, so its open page stays on the screen */
+@media (min-width: 761px) and (max-width: 1279px) { .book { left: 76%; } }
 
 /* ---------- Phones first: one column, nothing wider than the screen, and no screen spent on empty space ---------- */
 
 @media (max-width: 760px) {
   .cover-home .brand { display: none; }
-  /* the stage sits behind the headline as well as the sheets, so nothing on it ever covers words */
-  .stage { z-index: 0; }
-  .stage-tint { z-index: -1; }
-  .stage.front { z-index: 8; }
-  .stage.packing { z-index: 7; }
   /* the notebook: above the headline, sized so that it and its opened cover both stay inside the screen */
-  .book { --bw: clamp(96px, 27vw, 120px); left: 64%; top: 166px; }
-  /* the opening is only as tall as its words and the notebook, so "Pick where to start" is on the first screen */
-  .scene { min-height: 0; padding: 12px var(--gutter); }
+  .book { --bw: clamp(96px, 27vw, 120px); left: 66%; top: 112px; }
+  .book.open { transform: rotateX(6deg) rotateY(8deg); }
+  /* too small to read from, so its page is plain ruled paper and the word is written under the button */
+  .book-page p { visibility: hidden; }
+  /* the opening is only as tall as its words and the notebook, so the next sheet shows on the first screen */
+  .scene { padding: 12px var(--gutter); }
   .scene-title { min-height: 0; padding-top: 204px; padding-bottom: 8px; }
   .scene-title h1 { font-size: clamp(2.8rem, 15vw, 4rem); }
   .scene-sub { margin-top: 12px; }
   .scene .page { width: 100%; padding: 22px 16px 26px; }
-  .scene:last-child { padding-bottom: 96px; }   /* room for the bag below the last sheet */
-  .scroll-hint { display: none; }
   .skill-peek { margin-top: 14px; }
-  .skill-said { font-size: 1rem; }
-  /* two stickers only, soft, and behind the sheets; nothing sits behind the headline, where it would muddy the words */
-  .floater:not(.phone) { display: none; }
-  .floater.phone { opacity: 0.55; filter: blur(0.9px); }
-  /* the word of the day, readable on a book this small: the word itself, larger, and the example only when the
-     notebook is taken out of the bag and shown big; the plain text beside the headline has the rest */
-  .word-label { font-size: max(calc(var(--bw) * 0.058), 9px); }
-  .word-word { font-size: max(calc(var(--bw) * 0.092), 15px); }
-  .word-eg, .word-topic { display: none; }
-  .stage.front .word-eg { display: block; font-size: max(calc(var(--bw) * 0.062), 10px); }
+  .skill-said { font-size: 1rem; max-width: none; justify-self: stretch; position: relative; background: var(--paper); border-radius: 14px; padding: 14px 16px 6px; }
+  .skill-said span { display: block; }
 }
 
-/* ---------- Reduced motion: nothing drifts, and the book stands once, beside the headline ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .stage { position: absolute; height: 100vh; height: 100svh; }
-  .floaters { display: none; }
-  .stage-tint { transition: none; }
-  /* a tapped notebook is simply shown open, facing the reader */
-  .book.open { --rx: 6; --ry: 14; --rz: 0; --open: -158; }
-}
-
-/* the plain-text word of the day beside the headline: each part on its own line */
-.skill-said span { display: block; }
-.skill-said a { display: inline-flex; align-items: center; min-height: 44px; }
-
-/* iPads upright: the sheet narrows so the notebook's page stays in view beside it */
-@media (min-width: 761px) and (max-width: 1023px) {
-  .scene .page { width: min(100%, 56vw); }
-}
-
-/* ---------- The first sheet: today's word beside the fox's tip ---------- */
-.word-day { background: var(--chest); border-radius: 14px; padding: 18px 20px 20px; margin-bottom: 28px; font-family: var(--font-display); }
-.word-day[hidden] { display: none; }
-.word-day p { margin: 0; }
-.wc-word { font: 800 clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -0.02em; margin-top: 8px !important; overflow-wrap: anywhere; }
-.wc-eg { font-family: var(--font-body); font-size: 1.125rem; margin-top: 12px !important; }
-.wc-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 16px !important; }
-.wc-go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.wc-go .btn-quiet { min-height: 44px; }
-
-/* ---------- Laptops and up: the sheets stretch across the screen ---------- */
+/* ---------- Laptops and up: the fox beside its tip, the cards three across ---------- */
 @media (min-width: 1024px) {
-  .scene .page { width: 100%; justify-self: stretch; }
-  .page.today { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
-  .today .word-day { margin: 0; }
-  .today-tip .tip-day { margin-top: 20px; }
+  .today-tip { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .today-tip .hello { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fox" "title"; justify-items: start; gap: 16px; margin: 0; }
+  .today-tip .tip-day { margin-top: 0; }
   .directory li { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .directory li a, .directory .soon-card { height: 156px; }
   .directory li a b, .directory .soon-card b { font-size: 1.4375rem; }

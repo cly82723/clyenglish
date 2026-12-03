@@ -80,13 +80,19 @@ const storyJs = fs.readFileSync(path.join(root, "assets", "js", "story.js"), "ut
 const withMotion = (text) => text.split("@media (prefers-reduced-motion: no-preference)").slice(1).join("\n");
 
 test("a new word fades up on the notebook page, only with motion and never in lite mode", () => {
-  const rule = withMotion(story).match(/html:not\(\[data-lite\]\) \.book-page\.new-word > \* \{ animation: word-in ([\d.]+)s/);
+  const rule = withMotion(story).match(/html:not\(\[data-lite\]\) \.book\.new-word \.book-page > \* \{ animation: word-in ([\d.]+)s/);
   assert.ok(rule, "no word-in fade for .book-page.new-word, gated on motion and not lite");
   assert.ok(Number(rule[1]) <= 0.25, "the word fade is longer than about 0.2s");
   assert.ok(!/\.new-word[^{]*\{[^}]*word-in/.test(story.split("@media (prefers-reduced-motion: no-preference)")[0]), "the fade plays outside the motion block");
-  // the first tap only opens the box below: the fade waits for the word to change, and a repeat tap restarts it
-  assert.ok(/if \(tapped\) \{[^}]*stepped \+= 1;[^}]*fresh = true;/.test(storyJs), "the fade is not tied to the word changing");
+  // the first tap only opens the notebook: the fade waits for the word to change, and a repeat tap restarts it
+  assert.ok(/if \(open\) \{[^}]*step \+= 1;[^}]*classList\.add\("new-word"\)/.test(storyJs), "the fade is not tied to the word changing");
   assert.ok(/classList\.remove\("new-word"\);[\s\S]{0,80}offsetWidth[\s\S]{0,200}classList\.add\("new-word"\)/.test(storyJs), "a repeat tap does not restart the fade");
+});
+
+test("the home notebook moves only when it is tapped", () => {
+  assert.ok(!/addEventListener\("(scroll|pointermove)"|requestAnimationFrame/.test(storyJs), "the page is animating on its own");
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.ok(!/floater|data-bag|scroll-hint|data-word-card/.test(home), "a part of the old scroll story is still on the page");
 });
 
 test("the cover darkens with its open angle, by at most 15%, only with motion and never in lite mode", () => {
