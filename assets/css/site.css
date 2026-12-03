@@ -1254,6 +1254,8 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
 .directory li img[src$="/grammar.webp"], .directory li img[src*="/paper-"] { object-position: center; }
 .directory li img[src$="/paper-1.webp"] { object-position: left center; }
 .directory li a:last-child:nth-child(even), .pic-card:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* an odd one out takes the whole row */
+/* a moving picture sits in the card like any other */
+.directory picture { display: contents; }
 /* a paper still to come: the same card, flat and not a link */
 .soon-card { border-style: dashed; box-shadow: none; }
 /* the skill cards on a paper's page */
@@ -1353,6 +1355,28 @@ mark.main-verb { text-decoration: underline; text-decoration-thickness: 2px; tex
 .site-menu .menu-sub { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0 0 4px; padding-left: 10px; }
 .site-menu .menu-sub a { padding: 0 8px; font-weight: 500; color: var(--ink-soft); }
 .playing .menu-wrap { display: none; }
+
+/* ---------- Hub pages on wider screens: one sheet of ruled paper, with larger cards and rows ---------- */
+@media (min-width: 761px) {
+  .sheet.solo:has(> .column.rows:not(.step-page)) {
+    margin-top: 18px; margin-bottom: 24px;
+    background: repeating-linear-gradient(to bottom, transparent 0 33px, rgb(26 100 196 / 0.1) 33px 34px), var(--paper);
+  }
+  /* the margin line of an exercise book */
+  .sheet.solo:has(> .column.rows:not(.step-page))::after { content: ""; position: absolute; top: 0; bottom: 0; left: 44px; width: 2px; background: rgb(26 100 196 / 0.24); pointer-events: none; }
+  .sheet.solo:has(> .column.rows:not(.step-page)) > .crumbs { background: transparent; border-bottom: 0; padding-top: 20px; }
+  .sheet.solo > .column.rows:not(.step-page) { width: 100%; max-width: 1000px; margin-inline: auto; padding-inline: 72px 40px; }
+  .column.rows:not(.step-page) > section, .column.rows:not(.step-page) > .lead { max-width: none; }
+  .column.rows:not(.step-page) .pic-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .column.rows:not(.step-page) .pic-card { height: 176px; }
+  .column.rows:not(.step-page) .pic-card b { font-size: 1.5rem; }
+  .column.rows:not(.step-page) .pic-card small { font-size: 1.0625rem; }
+  .column.rows:not(.step-page) .pic-card .step-done { font-size: 0.9375rem; }
+  .column.rows:not(.step-page) .pic-card > span { padding-left: 20px; }
+  .column.rows:not(.step-page) .step-link:not(.year-link) { padding: 22px 0; }
+  .column.rows:not(.step-page) .step-link .row-title { font-size: var(--step-2); }
+  .column.rows:not(.step-page) .step-link .row-kicker { font-size: 1rem; }
+}
 
 /* ---------- Responsive ---------- */
 

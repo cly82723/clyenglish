@@ -22,7 +22,6 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/motion.css">
 <link rel="stylesheet" href="assets/css/story.css">
-<link rel="stylesheet" href="assets/css/drills.css">
 <link rel="icon" href="images/brand/cly-icon-32.png" sizes="32x32">
 <link rel="icon" href="images/brand/cly-icon-16.png" sizes="16x16">
 <meta name="theme-color" content="#1f7a45">
@@ -112,43 +111,16 @@
     <p class="scroll-hint" aria-hidden="true">Scroll</p>
   </section>
 
-  <section class="scene" data-scene="forms">
-    <div class="page">
-      <nav class="directory" id="directory" aria-labelledby="directory-title">
-        <h2 id="directory-title">Pick where to start</h2>
-        <ul>
-          <li><span class="form-mark">Junior</span><a href="s3-grammar.html" aria-label="Junior secondary: S.3 Grammar"><span><b>S.3 Grammar</b><small>Units 1 to 4</small></span><img src="images/cards/grammar.webp" alt="" width="430" height="324"></a><a href="vocab.html" aria-label="Junior secondary: Vocab"><span><b>Vocab</b><small>Flashcards and quiz</small></span><img src="images/cards/vocab.webp" alt="" width="325" height="324"></a><a href="s3-challenge.html" aria-label="Junior secondary: Weekly challenge"><span><b>Weekly challenge</b><small>15 marks, 15 minutes</small></span><img src="images/cards/challenge.webp" alt="" width="302" height="324"></a></li>
-          <li><span class="form-mark">Senior</span><div class="soon-card"><span><b>Paper 1</b><small>Reading · Coming soon</small></span><img src="images/cards/paper-1.webp" alt="" width="430" height="324"></div><a href="paper-2.html" aria-label="Senior secondary: Paper 2"><span><b>Paper 2</b><small>Writing</small></span><img src="images/cards/paper-2.webp" alt="" width="430" height="324"></a><a href="paper-3.html" aria-label="Senior secondary: Paper 3"><span><b>Paper 3</b><small>Listening and integrated skills</small></span><img src="images/cards/paper-3.webp" alt="" width="430" height="324"></a><a href="grammar.html" aria-label="Senior secondary: S.4 Grammar"><span><b>S.4 Grammar</b><small>Tenses, passive and more</small></span><img src="images/cards/grammar.webp" alt="" width="430" height="324"></a><a href="challenge.html" aria-label="Senior secondary: S.4 Weekly challenge"><span><b>S.4 Weekly challenge</b><small>15 marks, 15 minutes</small></span><img src="images/cards/challenge.webp" alt="" width="302" height="324"></a></li>
-        </ul>
-      </nav>
-
-      <p class="resume" hidden><a href="index.html"><small>Continue where you left off</small><span></span></a></p>
-    </div>
-  </section>
-
-  <section class="scene" data-scene="league">
-    <div class="page">
-      <section class="league-call" aria-labelledby="league-title">
-        <h2 id="league-title">The weekly challenge</h2>
-        <p>One grammar challenge every week: 15 marks, 15 minutes, one go.</p>
-        <p class="league-links"><a class="btn" href="s3-challenge.html">S.3 challenge</a><a class="btn" href="challenge.html">S.4 challenge</a></p>
-      </section>
-
-      <section class="stickers" id="stickers" aria-labelledby="stickers-title" data-stickers hidden>
-        <div class="stickers-head">
-          <h2 id="stickers-title">Your badges</h2>
-          <p><span data-sticker-count></span> collected</p>
-        </div>
-        <p class="sticker-intro">Every badge is something you did: finishing a practice set, reading a guide, or doing the weekly challenge. Start with one practice set today, and do the challenge every week to hold a streak badge.</p>
-        <ul class="sticker-grid"></ul>
-        <p class="sticker-caption" aria-live="polite">Tap a badge to see how to earn it.</p>
-        <p class="sticker-note">Badges are kept on this device only. League badges come back when you sign in to the weekly challenge.</p>
-      </section>
-    </div>
-  </section>
-
   <section class="scene" data-scene="learn">
-    <div class="page">
+    <div class="page today">
+      <!-- today's word, the same one the notebook opens on (story.js fills both) -->
+      <section class="word-day" aria-labelledby="word-day-label" data-word-card hidden>
+        <p class="bubble-label" id="word-day-label">Word of the day</p>
+        <p class="wc-word"></p>
+        <p class="wc-eg"></p>
+        <p class="wc-go"><a></a><button type="button" class="btn-quiet">Next word</button></p>
+      </section>
+      <div class="today-tip">
       <section class="hello">
         <button class="fox" type="button" tabindex="-1" aria-hidden="true">
           <img src="images/brand/cly-mark-320.png" alt="" width="168" height="168">
@@ -169,44 +141,36 @@
           <p class="bubble-go"><a href="part-b.html#crei">Practise this: CREI paragraphs</a></p>
         </div>
       </section>
+      </div>
+    </div>
+  </section>
 
-      <!-- today's writing drill: drawn by drills.js from data/drills.js; without scripts there is nothing to write in -->
-      <section class="wd" id="writing-drill" aria-labelledby="wd-title" data-drill hidden></section>
-
-      <section class="levelup" aria-labelledby="levelup-title">
-        <div class="levelup-head">
-          <h2 id="levelup-title">One sentence, from Level 2 to 5**</h2>
-          <p>Should schools ban mobile phones?</p>
+  <section class="scene" data-scene="league">
+    <div class="page">
+      <section class="stickers" id="stickers" aria-labelledby="stickers-title" data-stickers hidden>
+        <div class="stickers-head">
+          <h2 id="stickers-title">Your badges</h2>
+          <p><span data-sticker-count></span> collected</p>
         </div>
-        <ol class="levelup-levels">
-          <li data-level="2">
-            <span class="lv">2</span>
-            <p class="levelup-line">I think phone is bad for student because they play it in class.</p>
-            <p class="levelup-why">The idea is there, but the grammar gets in the way.</p>
-          </li>
-          <li data-level="3">
-            <span class="lv">3</span>
-            <p class="levelup-line">In my opinion, <mark class="swipe">mobile phones</mark> are bad for <mark class="swipe">students</mark> because they always play games in class.</p>
-            <p class="levelup-why">The plurals are fixed, but “bad” and “always” still say nothing specific.</p>
-          </li>
-          <li data-level="4">
-            <span class="lv">4</span>
-            <p class="levelup-line">Mobile phones <mark class="swipe">distract</mark> students in class, as many find it hard to resist checking their messages.</p>
-            <p class="levelup-why">A precise verb, “distract”, replaces “bad”.</p>
-          </li>
-          <li data-level="5">
-            <span class="lv">5</span>
-            <p class="levelup-line"><mark class="swipe">Although phones can be useful learning tools,</mark> they often distract students, who find it hard to ignore a notification mid-lesson.</p>
-            <p class="levelup-why">It admits the other side first, then makes the point.</p>
-          </li>
-          <li data-level="5**">
-            <span class="lv" aria-label="5 double star">5**</span>
-            <p class="levelup-line"><mark class="swipe">A phone in a pocket is a lesson half-heard:</mark> even when students ignore it, every buzz pulls a little attention away.</p>
-            <p class="levelup-why">One memorable image carries the whole argument.</p>
-          </li>
-        </ol>
-        <p class="visually-hidden" aria-live="polite" data-announce></p>
+        <p class="sticker-intro">Every badge is something you did: finishing a practice set, reading a guide, or doing the weekly challenge. Start with one practice set today, and do the challenge every week to hold a streak badge.</p>
+        <ul class="sticker-grid"></ul>
+        <p class="sticker-caption" aria-live="polite">Tap a badge to see how to earn it.</p>
+        <p class="sticker-note">Badges are kept on this device only. League badges come back when you sign in to the weekly challenge.</p>
       </section>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="forms">
+    <div class="page">
+      <nav class="directory" id="directory" aria-labelledby="directory-title">
+        <h2 id="directory-title">Pick where to start</h2>
+        <ul>
+          <li><span class="form-mark">Junior</span><a href="s3-grammar.html" aria-label="Junior secondary: S.3 Grammar"><span><b>S.3 Grammar</b><small>Units 1 to 4</small></span><img src="images/cards/grammar.webp" alt="" width="430" height="324"></a><a href="vocab.html" aria-label="Junior secondary: Vocab"><span><b>Vocab</b><small>Flashcards and quiz</small></span><img src="images/cards/vocab.webp" alt="" width="325" height="324"></a><a href="s3-challenge.html" aria-label="Junior secondary: Weekly challenge"><span><b>Weekly challenge</b><small>15 marks, 15 minutes</small></span><img src="images/cards/challenge.webp" alt="" width="302" height="324"></a></li>
+          <li><span class="form-mark">Senior</span><div class="soon-card"><span><b>Paper 1</b><small>Reading · Coming soon</small></span><img src="images/cards/paper-1.webp" alt="" width="430" height="324"></div><a href="paper-2.html" aria-label="Senior secondary: Paper 2"><span><b>Paper 2</b><small>Writing</small></span><img src="images/cards/paper-2.webp" alt="" width="430" height="324"></a><a href="paper-3.html" aria-label="Senior secondary: Paper 3"><span><b>Paper 3</b><small>Listening and integrated skills</small></span><img src="images/cards/paper-3.webp" alt="" width="430" height="324"></a><a href="paper-4.html" aria-label="Senior secondary: Paper 4"><span><b>Paper 4</b><small>Speaking</small></span><picture><source srcset="images/cards/paper-4-still.webp" media="(prefers-reduced-motion: reduce)"><img src="images/cards/paper-4.webp" alt="" width="324" height="324"></picture></a><a href="grammar.html" aria-label="Senior secondary: S.4 Grammar"><span><b>S.4 Grammar</b><small>Tenses, passive and more</small></span><img src="images/cards/grammar.webp" alt="" width="430" height="324"></a><a href="challenge.html" aria-label="Senior secondary: S.4 Weekly challenge"><span><b>S.4 Weekly challenge</b><small>15 marks, 15 minutes</small></span><img src="images/cards/challenge.webp" alt="" width="302" height="324"></a></li>
+        </ul>
+      </nav>
+
+      <p class="resume" hidden><a href="index.html"><small>Continue where you left off</small><span></span></a></p>
     </div>
   </section>
 </main>
@@ -217,8 +181,6 @@
 <script src="assets/js/data/tips.js"></script>
 <script src="assets/js/data/words.js"></script>
 <script src="assets/js/home.js"></script>
-<script src="assets/js/data/drills.js"></script>
-<script src="assets/js/drills.js"></script>
 <script src="assets/js/stickers.js"></script>
 <script src="assets/js/motion.js"></script>
 <script src="assets/js/story.js"></script>

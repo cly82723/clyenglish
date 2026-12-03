@@ -13,7 +13,7 @@ const PAGES = [
 
 test("the Paper 3 hub lists the five B2 skills in order, each with its tick id, and Part A is coming soon", () => {
   const hub = read("paper-3.html");
-  const rows = [...hub.matchAll(/<a class="row step-link" href="([^"]+)" data-step-link="([^"]+)"/g)].map((m) => [m[2], m[1]]);
+  const rows = [...hub.matchAll(/<a class="pic-card" href="([^"]+)" data-step-link="([^"]+)"/g)].map((m) => [m[2], m[1]]);
   assert.deepStrictEqual(rows, PAGES);
   assert.ok(hub.includes('data-done-key="cly:p3b2-done"'));
   assert.ok(/Part A · Listening<\/b> <span>Coming soon/.test(hub));

@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/motion.css">
 <link rel="stylesheet" href="assets/css/guide.css">
+<link rel="stylesheet" href="assets/css/drills.css">
 <link rel="icon" href="images/brand/cly-icon-32.png" sizes="32x32">
 <link rel="icon" href="images/brand/cly-icon-16.png" sizes="16x16">
 <meta name="theme-color" content="#1f7a45">
@@ -49,6 +50,41 @@
     <h1 class="title">Paper 2: Writing</h1>
     <p class="lead">Every skill is one tap away. Pick one.</p>
 
+    <section class="levelup" aria-labelledby="levelup-title">
+        <div class="levelup-head">
+          <h2 id="levelup-title">One sentence, from Level 2 to 5**</h2>
+          <p>Should schools ban mobile phones?</p>
+        </div>
+        <ol class="levelup-levels">
+          <li data-level="2">
+            <span class="lv">2</span>
+            <p class="levelup-line">I think phone is bad for student because they play it in class.</p>
+            <p class="levelup-why">The idea is there, but the grammar gets in the way.</p>
+          </li>
+          <li data-level="3">
+            <span class="lv">3</span>
+            <p class="levelup-line">In my opinion, <mark class="swipe">mobile phones</mark> are bad for <mark class="swipe">students</mark> because they always play games in class.</p>
+            <p class="levelup-why">The plurals are fixed, but “bad” and “always” still say nothing specific.</p>
+          </li>
+          <li data-level="4">
+            <span class="lv">4</span>
+            <p class="levelup-line">Mobile phones <mark class="swipe">distract</mark> students in class, as many find it hard to resist checking their messages.</p>
+            <p class="levelup-why">A precise verb, “distract”, replaces “bad”.</p>
+          </li>
+          <li data-level="5">
+            <span class="lv">5</span>
+            <p class="levelup-line"><mark class="swipe">Although phones can be useful learning tools,</mark> they often distract students, who find it hard to ignore a notification mid-lesson.</p>
+            <p class="levelup-why">It admits the other side first, then makes the point.</p>
+          </li>
+          <li data-level="5**">
+            <span class="lv" aria-label="5 double star">5**</span>
+            <p class="levelup-line"><mark class="swipe">A phone in a pocket is a lesson half-heard:</mark> even when students ignore it, every buzz pulls a little attention away.</p>
+            <p class="levelup-why">One memorable image carries the whole argument.</p>
+          </li>
+        </ol>
+        <p class="visually-hidden" aria-live="polite" data-announce></p>
+      </section>
+
     <h2 class="rows-group">Part A · the short task</h2>
     <nav class="steps pic-cards" aria-label="Part A skills" data-done-key="cly:parta-done">
       <a class="pic-card" href="part-a-read.html" data-step-link="read"><span><b class="row-title">Read the task</b><small>Use every point</small><span class="step-done" hidden>Done</span></span><img src="images/cards/p2-read.webp" alt="" width="401" height="324"></a>
@@ -70,10 +106,13 @@
 
     <h2 class="rows-group">Language and practice</h2>
     <nav class="pic-cards" aria-label="Language and practice">
-      <a class="pic-card" href="toolkit.html"><span><b class="row-title">Toolkit</b><small>Openings, linking, vocabulary</small></span><img src="images/cards/p2-toolkit.webp" alt="" width="364" height="324"></a>
+      <a class="pic-card" href="toolkit.html"><span><b class="row-title">Toolkit</b><small>Openings, linking, vocabulary</small></span><img src="images/cards/p2-toolkit.webp" alt="" width="430" height="324"></a>
       <a class="pic-card" href="text-types.html"><span><b class="row-title">Text types</b><small>How each one is written</small></span><img src="images/cards/p2-text-types.webp" alt="" width="416" height="324"></a>
       <a class="pic-card" href="questions.html"><span><b class="row-title">Past questions</b><small>2026 back to 2013</small></span><img src="images/cards/p2-past.webp" alt="" width="398" height="324"></a>
     </nav>
+
+    <!-- today's writing drill: drawn by drills.js from data/drills.js; without scripts there is nothing to write in -->
+      <section class="wd" id="writing-drill" aria-labelledby="wd-title" data-drill hidden></section>
   </main>
 </div>
 
@@ -85,6 +124,9 @@
 </footer>
 <script src="assets/js/partb-hub.js"></script>
 <script src="assets/js/opener.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/data/drills.js"></script>
+<script src="assets/js/drills.js"></script>
 <script src="assets/js/stickers.js"></script>
 <script src="assets/js/motion.js"></script>
 <script src="assets/js/site.js"></script>

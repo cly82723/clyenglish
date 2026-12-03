@@ -60,6 +60,7 @@
   function writeWord(spoken) {
     if (!words.length) return;
     var w = words[(now.getDate() - 1 + stepped) % words.length];
+    writeCard(w);
     page.label.textContent = stepped ? "Another word" : "Word of the day";
     page.word.textContent = w.word;
     page.eg.textContent = w.strong;
@@ -74,6 +75,17 @@
     said.appendChild(line("With it: ", w.strong));
     said.appendChild(link);
     said.hidden = false;
+  }
+  var card = document.querySelector("[data-word-card]");
+  function writeCard(w) {
+    if (!card) return;
+    card.querySelector(".bubble-label").textContent = stepped ? "Another word" : "Word of the day";
+    card.querySelector(".wc-word").textContent = w.word;
+    card.querySelector(".wc-eg").textContent = w.strong;
+    var more = card.querySelector(".wc-go a");
+    more.href = w.href;
+    more.textContent = "More " + w.topic + " words";
+    card.hidden = false;
   }
   writeWord(false);
 
@@ -117,6 +129,8 @@
     turn();
     soon();
   }
+  // the card's own button moves on at once: there is no box to open first
+  if (card) card.querySelector(".wc-go button").addEventListener("click", function () { tapped = true; nextWord(); });
   book.addEventListener("click", function (e) { e.stopPropagation(); show(fromBag); });
   if (button) button.addEventListener("click", function () { show(packed); });
   if (bag) bag.addEventListener("click", function () { show(true); });

@@ -174,11 +174,7 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 .scroll-hint { position: absolute; left: var(--gutter); bottom: 28px; margin: 0; font: 700 1rem/1 var(--font-display); }
 .scroll-hint::after { content: ""; display: block; width: 2px; height: 34px; margin: 8px 0 0 4px; background: var(--ink); transform-origin: top; }
 
-.league-call h2 { font-size: var(--step-3); margin: 0 0 12px; }
-.league-call p { margin: 0; }
-.league-links { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 16px; }
-.league-links .btn { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.page .stickers { margin-top: 36px; }
+.page > .stickers:first-child { margin-top: 0; }
 .page .hello h2 { font-size: var(--step-2); }
 .page .tip-day { margin-top: 20px; }
 
@@ -284,6 +280,30 @@ html.is-scrolled .cover-home { border-bottom-color: rgb(var(--ink-rgb) / 0.16); 
 /* iPads upright: the sheet narrows so the notebook's page stays in view beside it */
 @media (min-width: 761px) and (max-width: 1023px) {
   .scene .page { width: min(100%, 56vw); }
+}
+
+/* ---------- The first sheet: today's word beside the fox's tip ---------- */
+.word-day { background: var(--chest); border-radius: 14px; padding: 18px 20px 20px; margin-bottom: 28px; font-family: var(--font-display); }
+.word-day[hidden] { display: none; }
+.word-day p { margin: 0; }
+.wc-word { font: 800 clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -0.02em; margin-top: 8px !important; overflow-wrap: anywhere; }
+.wc-eg { font-family: var(--font-body); font-size: 1.125rem; margin-top: 12px !important; }
+.wc-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 16px !important; }
+.wc-go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.wc-go .btn-quiet { min-height: 44px; }
+
+/* ---------- Laptops and up: the sheets stretch across the screen ---------- */
+@media (min-width: 1024px) {
+  .scene .page { width: 100%; justify-self: stretch; }
+  .page.today { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .today .word-day { margin: 0; }
+  .today-tip .tip-day { margin-top: 20px; }
+  .directory li { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .directory li a, .directory .soon-card { height: 156px; }
+  .directory li a b, .directory .soon-card b { font-size: 1.4375rem; }
+  .directory li a small, .directory .soon-card small { font-size: 1rem; }
+  .directory .form-mark { font-size: 1.375rem; }
+  .directory li a:last-child:nth-child(even) { grid-column: auto; }
 }
 
 /* ---------- The opening (intro.js): the fox runs, curls up and spins into the logo, which lands on the notebook ---------- */
