@@ -170,7 +170,25 @@
     };
   }
 
+  // The badges a student can set out to earn, easiest first: no secrets, and no streaks, which are held rather than earned.
+  var AIMS = ["first-set", "first-challenge", "three-in-a-row", "second-try", "five-days", "sniffer", "step-by-step", "hehe-again",
+    "low-cortisol", "ten-sets", "tip-collector", "to-the-top", "saved-it", "climber", "thinking", "whole-exercise", "personal-best",
+    "comeback", "shake-it-off", "last-minute", "full-marks", "top-five", "final-lap", "potato", "call-me", "six-seven"];
+  var AIMS_SHOWN = 3;
+  function nextAims(earned) { return AIMS.filter(function (id) { return !earned[id]; }).slice(0, AIMS_SHOWN); }
+  // Which weekly challenges to offer on Home: the ones this device has opened, or both if it has opened neither.
+  var FORMS = ["s3-challenge", "challenge"];
+  function weekForms(pages) {
+    var seen = FORMS.filter(function (f) { return pages.indexOf(f) >= 0; });
+    return seen.length ? seen : FORMS.slice();
+  }
+  function streakLine(streak, now) {
+    if (!streak || !(streak.n >= 1) || now >= streak.ends) return "";
+    return "Your streak: " + streak.n + (streak.n === 1 ? " week." : " weeks in a row.");
+  }
+
   var pure = {
+    aims: AIMS, nextAims: nextAims, weekForms: weekForms, streakLine: streakLine,
     countedWeeks: countedWeeks, leagueIds: leagueIds, streakId: streakId, weeksToNextStreak: weeksToNextStreak, streakEnds: streakEnds,
     hasRun: hasRun, allRead: allRead, isNewStudent: isNewStudent, practiceIds: practiceIds, addOnce: addOnce, merge: merge,
     lastMinute: lastMinute, collectorIds: collectorIds, pageName: pageName,
@@ -369,6 +387,26 @@
   /* ---------- The sheet on the home page ---------- */
 
   var sheet = document.querySelector("[data-stickers]");
+  var showAll = false;   // Home starts short: the badges earned, then the next three to aim for
+  var allButton = sheet && sheet.querySelector("[data-sticker-all]");
+  if (allButton) allButton.addEventListener("click", function () { showAll = !showAll; draw(); });
+
+  function drawNext() {
+    var box = sheet.querySelector("[data-sticker-next]"), list = box.querySelector("ul");
+    var ids = showAll ? [] : nextAims(state.earned);
+    list.textContent = "";
+    ids.forEach(function (id) {
+      var b = BY_ID[id], li = document.createElement("li"), words = document.createElement("p");
+      var name = document.createElement("strong");
+      li.innerHTML = blank(b);
+      name.textContent = b[1];
+      words.appendChild(name);
+      words.appendChild(document.createTextNode(b[2]));
+      li.appendChild(words);
+      list.appendChild(li);
+    });
+    box.hidden = !ids.length;
+  }
   function draw() {
     if (!sheet) return;
     var grid = sheet.querySelector(".sticker-grid"), caption = sheet.querySelector(".sticker-caption"), count = sheet.querySelector("[data-sticker-count]");
@@ -396,10 +434,28 @@
       });
       var li = document.createElement("li");
       li.appendChild(btn);
+      li.hidden = !showAll && !earned;
       grid.appendChild(li);
     });
     count.textContent = have + " of " + BADGES.length;
+    sheet.classList.toggle("short", !showAll);
+    grid.hidden = !showAll && !have;
+    caption.hidden = !showAll && !have;
+    allButton.textContent = showAll ? "Show fewer" : "See all " + BADGES.length + " badges";
+    allButton.setAttribute("aria-expanded", String(showAll));
+    drawNext();
     sheet.hidden = false;
+  }
+
+  /* ---------- This week's challenge, near the top of Home ---------- */
+
+  var week = document.querySelector("[data-week]");
+  function drawWeek() {
+    if (!week) return;
+    var forms = weekForms(state.pages), line = week.querySelector("[data-week-streak]");
+    week.querySelectorAll("[data-week-form]").forEach(function (a) { a.hidden = forms.indexOf(a.getAttribute("data-week-form")) < 0; });
+    line.textContent = streakLine(state.streak, Date.now());
+    line.hidden = !line.textContent;
   }
 
   /* ---------- Zooming in: a badge and its words, large, in a card over the page ---------- */
@@ -492,6 +548,7 @@
   };
 
   draw();
+  drawWeek();
   // One open of the site counts once, not once per page: a browser session is the unit. If the browser won't say
   // whether this session has been counted, it isn't, so a student can't run up the number by reloading.
   var counted = true;

@@ -162,6 +162,15 @@ html[data-turn="morph"]::view-transition-old(sheet) { z-index: 1; animation: lit
   transition: opacity 0.2s var(--ease-colour);
 }
 .sticker-intro { margin: 14px 0 0; max-width: 60ch; }
+/* the short sheet: what has been earned, then the next three with their names, and the rest behind one button */
+.sticker-grid[hidden], .sticker-grid li[hidden], .sticker-caption[hidden], .sticker-next[hidden] { display: none; }
+.stickers.short .sticker-intro, .stickers.short .sticker-note { display: none; }
+.sticker-next h3 { margin: 18px 0 0; font-size: var(--step-1); }
+.sticker-next ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.sticker-next li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; }
+.sticker-next .sticker-art { border: 1.5px dashed var(--ring); max-width: 100%; }
+.sticker-next p { margin: 0; display: grid; line-height: 1.35; font-size: 1rem; }
+.sticker-more { margin: 18px 0 0; }
 .sticker-caption { margin: 14px 0 0; min-height: 1.65em; }
 .stickers .sticker-note { margin: 6px 0 0; color: var(--ink-soft); font-size: 1rem; }
 @media (prefers-reduced-motion: no-preference) {

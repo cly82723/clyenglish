@@ -70,6 +70,13 @@
     <h1>CLY English</h1>
     <p class="scene-line">One level higher.</p>
     <p class="scene-sub">English practice from S.3 to the HKDSE</p>
+    <!-- for a returning student: where they left off (home.js), then this week's challenge (stickers.js) -->
+    <p class="resume" hidden><a href="index.html"><small>Continue where you left off</small><span></span></a></p>
+    <div class="week" data-week>
+      <p class="week-title">This week’s challenge</p>
+      <p class="week-links"><a href="s3-challenge.html" data-week-form="s3-challenge">S.3 challenge</a><a href="challenge.html" data-week-form="challenge">S.4 challenge</a></p>
+      <p class="week-streak" data-week-streak hidden></p>
+    </div>
     <p class="skill-peek"><button type="button" class="btn-quiet" data-skill-button>Open today’s word</button></p>
     <p class="skill-said" aria-live="polite" data-skill-said hidden></p>
     <!-- for new students only: stickers.js shows it until their fifth day on the site, or until they tap it -->
@@ -113,6 +120,11 @@
         <p class="sticker-intro">Every badge is something you did: finishing a practice set, reading a guide, or doing the weekly challenge. Start with one practice set today, and do the challenge every week to hold a streak badge.</p>
         <ul class="sticker-grid"></ul>
         <p class="sticker-caption" aria-live="polite">Tap a badge to see how to earn it.</p>
+        <div class="sticker-next" data-sticker-next hidden>
+          <h3>Next to aim for</h3>
+          <ul></ul>
+        </div>
+        <p class="sticker-more"><button type="button" class="btn-quiet" data-sticker-all aria-expanded="false">See all badges</button></p>
         <p class="sticker-note">Badges are kept on this device only. League badges come back when you sign in to the weekly challenge.</p>
       </section>
     </div>
@@ -127,8 +139,6 @@
           <li><span class="form-mark">Senior</span><div class="soon-card"><span><b>Paper 1</b><small>Reading · Coming soon</small></span><img src="images/cards/paper-1.webp" alt="" width="430" height="324"></div><a href="paper-2.html" aria-label="Senior secondary: Paper 2"><span><b>Paper 2</b><small>Writing</small></span><img src="images/cards/paper-2.webp" alt="" width="430" height="324"></a><a href="paper-3.html" aria-label="Senior secondary: Paper 3"><span><b>Paper 3</b><small>Listening and integrated skills</small></span><img src="images/cards/paper-3.webp" alt="" width="430" height="324"></a><a href="paper-4.html" aria-label="Senior secondary: Paper 4"><span><b>Paper 4</b><small>Speaking</small></span><picture><source srcset="images/cards/paper-4-still.webp" media="(prefers-reduced-motion: reduce)"><img src="images/cards/paper-4.webp" alt="" width="324" height="324"></picture></a><a href="grammar.html" aria-label="Senior secondary: S.4 Grammar"><span><b>S.4 Grammar</b><small>Tenses, passive and more</small></span><img src="images/cards/grammar.webp" alt="" width="430" height="324"></a><a href="challenge.html" aria-label="Senior secondary: S.4 Weekly challenge"><span><b>S.4 Weekly challenge</b><small>15 marks, 15 minutes</small></span><img src="images/cards/challenge.webp" alt="" width="302" height="324"></a></li>
         </ul>
       </nav>
-
-      <p class="resume" hidden><a href="index.html"><small>Continue where you left off</small><span></span></a></p>
     </div>
   </section>
 </main>

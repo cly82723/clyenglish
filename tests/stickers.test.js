@@ -341,3 +341,29 @@ test("a score that arrives as text still counts as full marks, and is never coun
   assert.ok(ids.includes("full-marks"));
   assert.ok(ids.includes("top-five"));
 });
+
+/* ---------- The short sheet on Home, and the weekly challenge line ---------- */
+
+test("the next three badges to aim for are ones not yet earned, easiest first, never a secret or a streak", () => {
+  assert.deepStrictEqual(S.nextAims({}), ["first-set", "first-challenge", "three-in-a-row"]);
+  assert.deepStrictEqual(S.nextAims({ "first-set": 1, "three-in-a-row": 2 }), ["first-challenge", "second-try", "five-days"]);
+  const all = {};
+  S.aims.forEach((id) => { all[id] = 1; });
+  assert.deepStrictEqual(S.nextAims(all), []);
+  assert.ok(S.aims.every((id) => !S.secret.includes(id) && !id.startsWith("streak-")));
+});
+
+test("the challenge line shows the form whose challenge this device has opened, or both", () => {
+  assert.deepStrictEqual(S.weekForms([]), ["s3-challenge", "challenge"]);
+  assert.deepStrictEqual(S.weekForms(["index", "s3-challenge"]), ["s3-challenge"]);
+  assert.deepStrictEqual(S.weekForms(["challenge"]), ["challenge"]);
+  assert.deepStrictEqual(S.weekForms(["challenge", "s3-challenge"]), ["s3-challenge", "challenge"]);
+});
+
+test("a streak is shown only while it is alive", () => {
+  assert.strictEqual(S.streakLine({ n: 3, ends: 2000 }, 1000), "Your streak: 3 weeks in a row.");
+  assert.strictEqual(S.streakLine({ n: 1, ends: 2000 }, 1000), "Your streak: 1 week.");
+  assert.strictEqual(S.streakLine({ n: 3, ends: 500 }, 1000), "");
+  assert.strictEqual(S.streakLine({ n: 0, ends: 2000 }, 1000), "");
+  assert.strictEqual(S.streakLine(null, 1000), "");
+});
