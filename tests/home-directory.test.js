@@ -13,7 +13,7 @@ test("the home directory has a Junior row and a Senior row holding every feature
   const forms = [...directory.matchAll(/class="form-mark">([A-Za-z.0-9]+)</g)].map((m) => m[1]);
   assert.deepStrictEqual(forms, ["Junior", "Senior"]);
   assert.ok(!/<h3|class="tracks"/.test(directory), "track headings or columns are still there");
-  for (const h of ["s3-grammar.html", "vocab.html", "s3-challenge.html", "paper-2.html", "paper-3.html", "grammar.html", "challenge.html"]) assert.ok(directory.includes('href="' + h + '"'), h + " is not on the home directory");
+  for (const h of ["s3-grammar.html", "vocab.html", "s3-challenge.html", "paper-2.html", "paper-3.html", "paper-4.html", "grammar.html", "challenge.html"]) assert.ok(directory.includes('href="' + h + '"'), h + " is not on the home directory");
 });
 
 test("every directory link names its level in its label, for screen readers", () => {
@@ -27,7 +27,7 @@ test("every directory link names its level in its label, for screen readers", ()
 
 test("every directory card has its picture, and the picture is decoration only", () => {
   const cards = directory.match(/<a [^>]*>.*?<[/]a>/g);
-  assert.strictEqual(cards.length, 7);
+  assert.strictEqual(cards.length, 8);
   for (const card of cards) {
     const picture = card.match(/<img src="(images\/cards\/[a-z0-9-]+\.webp)" alt="" width="\d+" height="\d+">/);
     assert.ok(picture, "no picture in: " + card);
@@ -39,6 +39,15 @@ test("Paper 1 is shown as coming soon, as a card that is not a link", () => {
   const soon = directory.match(/<div class="soon-card">.*?<[/]div>/)[0];
   assert.ok(soon.includes("<b>Paper 1</b>") && soon.includes("Coming soon") && !soon.includes("<a "), soon);
   assert.ok(fs.existsSync(path.join(root, soon.match(/src="([^"]+)"/)[1])));
+});
+
+test("Home runs today's word and tip, then badges, then the cards, with no separate challenge links", () => {
+  const order = ['data-word-card', 'class="tip-day"', 'id="stickers"', 'id="directory"'].map((s) => html.indexOf(s));
+  assert.ok(order.every((at) => at > 0), "a part of the home page is missing: " + order);
+  assert.deepStrictEqual(order, [...order].sort((a, b) => a - b));
+  assert.ok(!html.includes("league-call") && !html.includes('class="levelup"') && !html.includes("data-drill"));
+  const p2 = read("paper-2.html");
+  assert.ok(p2.indexOf('class="levelup"') < p2.indexOf("pic-cards"), "the sentence ladder sits above the Paper 2 cards");
 });
 
 test("students are told plainly that the teacher can see them leave the page", () => {

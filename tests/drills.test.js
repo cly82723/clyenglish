@@ -41,11 +41,11 @@ test("the feedback address is empty or a real email address", () => {
   assert.ok(drills.feedbackEmail === "" || /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(drills.feedbackEmail), "not an email address: " + drills.feedbackEmail);
 });
 
-test("Home shows the drill, and the models open whether or not the student writes", () => {
-  const home = read("index.html"), js = read("assets/js/drills.js");
-  assert.ok(/<section class="wd"[^>]*data-drill/.test(home), "Home has no drill section");
+test("Paper 2 shows the drill, and the models open whether or not the student writes", () => {
+  const home = read("paper-2.html"), js = read("assets/js/drills.js");
+  assert.ok(/<section class="wd"[^>]*data-drill/.test(home), "Paper 2 has no drill section");
   assert.ok(home.indexOf("assets/js/data/drills.js") < home.indexOf("assets/js/drills.js"), "the drill data must load before drills.js");
-  assert.ok(home.includes("assets/css/drills.css"), "Home does not load drills.css");
+  assert.ok(home.includes("assets/css/drills.css"), "Paper 2 does not load drills.css");
   assert.ok(js.includes("See the model answers"), "no button for the model answers");
   assert.ok(!/models[^\n]*disabled/.test(js), "the model answers must never be locked");
 });

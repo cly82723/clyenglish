@@ -200,7 +200,7 @@
     ["low-cortisol", "Low cortisol", "Hand in the weekly challenge in the first 48 hours of the week, with all the time in the world.", "#e8f5ec", "tick"],
     ["step-by-step", "Step by step", "Read all five steps of the Part B guide.", "#e8f5ec", "steps"],
     ["final-lap", "I guess, bro", "Read every section of the S.6 final reminders.", "#6b4596", "flag"],
-    ["to-the-top", "Oh god", "Climb the home-page sentence from Level 2 to Level 5**.", "#1a64c4", "flag"],
+    ["to-the-top", "Oh god", "Climb the Paper 2 sentence from Level 2 to Level 5**.", "#1a64c4", "flag"],
     ["tip-collector", "Thinker", "Read ten of the fox's tips.", "#ffe4c8", "bulb"],
     ["five-days", "Five days", "Open CLY English on five different days.", "#fff1e3", "calendar"],
     ["three-in-a-row", "Three in a row", "Open CLY English three days running.", "#dce8f7", "sun"],
