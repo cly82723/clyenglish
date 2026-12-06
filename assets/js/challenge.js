@@ -166,6 +166,10 @@
         h("p", null, "We've emailed a 6-digit code to ", h("strong", null, address), ". It can take a minute to arrive, so check your spam folder too. The code works for 10 minutes."),
         field("league-code", "Code", code, go), msg,
         h("p", { class: "actions-line" }, resend, " · ", h("button", { type: "button", class: "link-btn", onclick: function () { signIn(); } }, "Use a different email")));
+      // A code filled in by the keyboard's email suggestion (or pasted) signs in straight away.
+      code.addEventListener("input", function () {
+        if (/^\d{6}$/.test(code.value.replace(/\s/g, "")) && !go.disabled) go.click();
+      });
       el.appendChild(h("section", null, form));
       wait();
       code.focus({ preventScroll: true });
